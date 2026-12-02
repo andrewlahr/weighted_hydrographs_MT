@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>BigHole.HogBack</title>
+
+<script src="site_libs/header-attrs-2.30/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+.tocify-subheader {
+  display: inline;
+}
+.tocify-subheader .tocify-item {
+  font-size: 0.95em;
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Weighted hydrographs</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="methods.html">Methods</a>
+</li>
+<li>
+  <a href="results.html">Results by site</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Among sites
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="BrownTrout_among_sites.html">Brown trout</a>
+    </li>
+    <li>
+      <a href="RainbowTrout_among_sites.html">Rainbow trout</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="species_comparison.html">Species comparison</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">BigHole.HogBack</h1>
+<h3 class="subtitle">Brown trout: daily flow effects across the life
+cycle</h3>
+
+</div>
+
+
+<div class="site-picker" style="margin:1em 0;padding:.6em .8em;border:1px solid #ddd;border-radius:6px;">
+<strong>Species:</strong>
+<div class="btn-group btn-group-sm" role="group" style="margin-left:.5em;">
+<a class="btn btn-primary active" href="BrownTrout_site_BigHole_HogBack.html">Brown trout</a>
+<a class="btn btn-default" href="RainbowTrout_site_BigHole_HogBack.html">Rainbow trout</a>
+</div>
+<label for="sitePicker_BrownTrout" style="margin-left:1.5em;"><strong>Brown trout site:</strong></label>
+<select id="sitePicker_BrownTrout" style="margin-left:.5em;padding:.3em;"
+ onchange="if(this.value){window.location.href=this.value;}">
+  <option value="BrownTrout_site_Beaverhead_FishAndGame.html">Beaverhead.FishAndGame</option>
+  <option value="BrownTrout_site_Beaverhead_Hildreth.html">Beaverhead.Hildreth</option>
+  <option value="BrownTrout_site_BigHole_HogBack.html" selected>BigHole.HogBack</option>
+  <option value="BrownTrout_site_BigHole_Melrose.html">BigHole.Melrose</option>
+  <option value="BrownTrout_site_Bighorn_Bighorn.html">Bighorn.Bighorn</option>
+  <option value="BrownTrout_site_Bighorn_MallardsLanding.html">Bighorn.MallardsLanding</option>
+  <option value="BrownTrout_site_Bitterroot_BellCrossing.html">Bitterroot.BellCrossing</option>
+  <option value="BrownTrout_site_Bitterroot_Darby.html">Bitterroot.Darby</option>
+  <option value="BrownTrout_site_Blackfoot_Johnsrud.html">Blackfoot.Johnsrud</option>
+  <option value="BrownTrout_site_Blackfoot_ScottyBrown.html">Blackfoot.ScottyBrown</option>
+  <option value="BrownTrout_site_Boulder_B2.html">Boulder.B2</option>
+  <option value="BrownTrout_site_Madison_Norris.html">Madison.Norris</option>
+  <option value="BrownTrout_site_Madison_PineButte.html">Madison.PineButte</option>
+  <option value="BrownTrout_site_Madison_Varney.html">Madison.Varney</option>
+  <option value="BrownTrout_site_Missouri_Cascade.html">Missouri.Cascade</option>
+  <option value="BrownTrout_site_Missouri_Craig.html">Missouri.Craig</option>
+  <option value="BrownTrout_site_RockCreek_FishAndGame.html">RockCreek.FishAndGame</option>
+  <option value="BrownTrout_site_Ruby_SilverSprings.html">Ruby.SilverSprings</option>
+  <option value="BrownTrout_site_Ruby_Vigilante.html">Ruby.Vigilante</option>
+  <option value="BrownTrout_site_Shields_ConvictGrade.html">Shields.ConvictGrade</option>
+  <option value="BrownTrout_site_Smith_EagleCreek.html">Smith.EagleCreek</option>
+  <option value="BrownTrout_site_Yellowstone_CorwinSprings.html">Yellowstone.CorwinSprings</option>
+  <option value="BrownTrout_site_Yellowstone_MillCreek.html">Yellowstone.MillCreek</option>
+</select>
+<span style="margin-left:1em;color:#666;font-size:90%;">23 site(s)</span>
+</div>
+<blockquote>
+<p><strong>Which life stages are findings for brown trout at this
+site.</strong> A <em>validated</em> stage’s curve predicts recruit-years
+the model did not see. Every other curve on this page is
+<strong>arithmetic</strong>: computed correctly from the data, but with
+no evidence that it holds outside the years it was fitted to. Read it as
+a description of this record and a hypothesis to test, not as a finding.
+<a href="methods.html#arithmetic">What arithmetic curves are good for,
+and why they fail</a>.</p>
+<ul>
+<li><strong>spawning year</strong> (lag 3): <strong>weak</strong> – CV
+gain over spawners alone +0.10, adjusted p 0.196. <em>Predicts held-out
+years better than spawners alone, but not better than wrong-year
+alignments usually do – possibly a real, small effect this record cannot
+confirm.</em></li>
+<li><strong>age-0 year</strong> (lag 2, the IPM’s lag):
+<strong>weak</strong> – CV gain over spawners alone +0.19, adjusted p
+0.196. <em>Predicts held-out years better than spawners alone, but not
+better than wrong-year alignments usually do – possibly a real, small
+effect this record cannot confirm.</em></li>
+<li><strong>age-1 year</strong> (lag 1): <strong>overfit</strong> – CV
+gain over spawners alone -0.17, adjusted p 0.457. <em>The flow terms
+make predictions for held-out years WORSE than spawners alone – the
+curve is most likely fitting noise.</em></li>
+</ul>
+</blockquote>
+<div id="the-response-and-the-flow-record" class="section level2">
+<h2>1. The response, and the flow record</h2>
+<p>Brown trout recruitment is log(recruits / spawners) with a 3-year
+recruit lag, against the <code>NAdults</code> node of the
+<strong>null</strong> (flow-naive) brown trout IPM posterior. Using the
+flow-informed fit would put flow on both sides of the regression.</p>
+<table>
+<caption>The record behind every curve on this page.</caption>
+<thead>
+<tr class="header">
+<th align="left">Item</th>
+<th align="left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">recruit-years used (every stage)</td>
+<td align="left">23</td>
+</tr>
+<tr class="even">
+<td align="left">flow years</td>
+<td align="left">28 (1998-2025)</td>
+</tr>
+<tr class="odd">
+<td align="left">flow modes kept (K)</td>
+<td align="left">6</td>
+</tr>
+<tr class="even">
+<td align="left">floor per mode</td>
+<td align="left">3.57%</td>
+</tr>
+<tr class="odd">
+<td align="left">flow variation the modes carry</td>
+<td align="left">83.7%</td>
+</tr>
+<tr class="even">
+<td align="left">IPM-selected flow lag</td>
+<td align="left">2</td>
+</tr>
+<tr class="odd">
+<td align="left">year-to-year carry-over of flow</td>
+<td align="left">0.34</td>
+</tr>
+<tr class="even">
+<td align="left">shares its hydrograph with</td>
+<td align="left">-</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>Item</em>: what is
+described.   <em>Value</em>: its value here.
+</div>
+<p><em>Rows:</em> <strong>recruit-years used</strong> – years with fish
+data and a complete hydrograph for every stage; <strong>flow modes kept
+(K)</strong> – the shapes of year-to-year flow variation the curves are
+built from (section 2); <strong>floor per mode</strong> – the smallest
+share of flow variation a mode may carry and be kept (2 years’ worth of
+the record); <strong>IPM-selected flow lag</strong> – the lag the IPM’s
+own variable selection picked, on summer flow; <strong>year-to-year
+carry-over</strong> – correlation of one year’s mean flow anomaly with
+the next year’s (high = the stage curves partly echo each other);
+<strong>shares its hydrograph with</strong> – another reach read from
+the same gage.</p>
+<div class="float">
+<img src="figures/BrownTrout/01_f1a__BigHole_HogBack.png"
+alt="How much of log(R/S) is real variation between years (blue), and how much is the IPM being unsure (red)." />
+<div class="figcaption">How much of log(R/S) is real variation between
+years (blue), and how much is the IPM being unsure (red).</div>
+</div>
+<div class="float">
+<img src="figures/BrownTrout/01_f1b__BigHole_HogBack.png"
+alt="The response through time, with posterior uncertainty." />
+<div class="figcaption">The response through time, with posterior
+uncertainty.</div>
+</div>
+<div class="float">
+<img src="figures/BrownTrout/01_f1c__BigHole_HogBack.png"
+alt="Stock and recruitment from the null IPM." />
+<div class="figcaption">Stock and recruitment from the null IPM.</div>
+</div>
+<div class="float">
+<img src="figures/BrownTrout/02_f2a__BigHole_HogBack.png"
+alt="Daily discharge, standardized to log anomalies." />
+<div class="figcaption">Daily discharge, standardized to log
+anomalies.</div>
+</div>
+<p>Flow is standardized in three steps, in this order: logs, because
+discharge is multiplicative; minus each day’s mean across years, so a
+positive value means wetter <em>than that date usually is</em>; then
+divided by <strong>one</strong> global standard deviation, so a wobble
+in a stable week is not made to count as much as a doubling in June.</p>
+</div>
+<div id="this-rivers-flow-modes" class="section level2">
+<h2>2. This river’s flow modes</h2>
+<p>The handful of shapes in which this river’s years differ from each
+other, found from flow alone, before any fish data are used. Each is
+drawn as the hydrograph of a year 2 SD high (blue) or low (red) on that
+mode. The same modes are used for every life stage on this page – and
+for both species at this river – so “mode 2 matters in the age-0 year
+but not the spawning year” is a statement about one thing.</p>
+<div class="float">
+<img src="figures/BrownTrout/02_f2e_modes__BigHole_HogBack.png"
+alt="The flow modes, drawn as hydrographs." />
+<div class="figcaption">The flow modes, drawn as hydrographs.</div>
+</div>
+<div class="float">
+<img src="figures/BrownTrout/02_f2f_scores__BigHole_HogBack.png"
+alt="Which years load on each mode." />
+<div class="figcaption">Which years load on each mode.</div>
+</div>
+<div class="float">
+<img src="figures/BrownTrout/02_f2d__BigHole_HogBack.png"
+alt="Where this river’s flow varies from year to year." />
+<div class="figcaption">Where this river’s flow varies from year to
+year.</div>
+</div>
+<p>The last figure is the limit on everything below it: beta(t) can only
+be learned on days when flow differs between years. Where that line sits
+well under 1 – autumn and winter on most regulated rivers – a flat curve
+means <em>no information</em>, not <em>no effect</em>.</p>
+</div>
+<div id="the-weighted-hydrograph-across-the-life-cycle"
+class="section level2">
+<h2>3. The weighted hydrograph across the life cycle</h2>
+<p>beta(t) is a weight for every day: the change in log(recruits /
+spawners) when that day is one standard deviation wetter than usual. It
+is estimated separately for 3 hydrograph years of the same cohort –
+spawning year, age-0 year, age-1 year – and laid end to end, so a life
+stage that crosses 1 January (incubation, first winter) reads as one
+stretch instead of two halves in different calendar years.</p>
+<div class="float">
+<img src="figures/BrownTrout/08_lifecycle__BigHole_HogBack.png"
+alt="beta(t) across the life cycle. Black: this population alone. Blue: partially pooled with all populations. Gold dashed: penalized-spline estimator. Labels: the gate result per stage." />
+<div class="figcaption">beta(t) across the life cycle. Black: this
+population alone. Blue: partially pooled with all populations. Gold
+dashed: penalized-spline estimator. Labels: the gate result per
+stage.</div>
+</div>
+<blockquote>
+<p>Life-history windows are shaded with <strong>provisional</strong>
+dates until they are replaced with cited values. The stage curves are
+fitted one stage at a time here; where flow carries over from one year
+to the next (carry-over in the table above), neighbouring stages partly
+echo each other. The pooled model on the <a
+href="BrownTrout_among_sites.html">Among sites</a> page fits the stages
+jointly.</p>
+</blockquote>
+</div>
+<div id="which-flow-modes-at-which-life-stage" class="section level2">
+<h2>4. Which flow modes, at which life stage</h2>
+<p>Each curve above is a weighted sum of this river’s flow modes. The
+weights are <strong>averaged over models</strong>: every subset of modes
+is fitted, models within 4 AICc of the best are kept, and each mode’s
+coefficient is averaged with Akaike weights, counting as zero in models
+that leave it out. A mode the data do not support is shrunk toward zero
+rather than kept at full size. <code>w</code> is a mode’s importance:
+the summed weight of the models that contain it.</p>
+<div class="float">
+<img src="figures/BrownTrout/03_components__BigHole_HogBack.png"
+alt="beta(t) for each stage (black) and each mode’s piece of it (colours)." />
+<div class="figcaption">beta(t) for each stage (black) and each mode’s
+piece of it (colours).</div>
+</div>
+<div class="float">
+<img src="figures/BrownTrout/03_component_grid__BigHole_HogBack.png"
+alt="Each mode’s piece, with its own 80% interval. Rows: modes; columns: stages." />
+<div class="figcaption">Each mode’s piece, with its own 80% interval.
+Rows: modes; columns: stages.</div>
+</div>
+<div class="float">
+<img src="figures/BrownTrout/03_mode_effects__BigHole_HogBack.png"
+alt="Effect on log(R/S) of a year 1 SD high on each mode, by stage." />
+<div class="figcaption">Effect on log(R/S) of a year 1 SD high on each
+mode, by stage.</div>
+</div>
+<table>
+<caption>Modes with importance &gt;= 0.5. All modes are in
+output/tables/fpc_components.csv.</caption>
+<colgroup>
+<col width="15%" />
+<col width="5%" />
+<col width="21%" />
+<col width="15%" />
+<col width="6%" />
+<col width="6%" />
+<col width="14%" />
+<col width="14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">stage</th>
+<th align="left">mode</th>
+<th align="right">% of flow variation</th>
+<th align="right">effect per SD</th>
+<th align="right">lo 80</th>
+<th align="right">hi 80</th>
+<th align="right">importance w</th>
+<th align="right">P(direction)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">spawning year</td>
+<td align="left">FPC6</td>
+<td align="right">3.83</td>
+<td align="right">0.30</td>
+<td align="right">0.06</td>
+<td align="right">0.53</td>
+<td align="right">0.93</td>
+<td align="right">0.95</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 year</td>
+<td align="left">FPC3</td>
+<td align="right">12.96</td>
+<td align="right">-0.36</td>
+<td align="right">-0.56</td>
+<td align="right">-0.16</td>
+<td align="right">1.00</td>
+<td align="right">0.99</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 year</td>
+<td align="left">FPC6</td>
+<td align="right">3.83</td>
+<td align="right">0.14</td>
+<td align="right">-0.09</td>
+<td align="right">0.37</td>
+<td align="right">0.54</td>
+<td align="right">0.78</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>stage</em>: the hydrograph
+year of a cohort’s life the curve is fitted to, named by the life stage
+the cohort is in during that calendar year (Methods 2).   <em>mode</em>:
+a flow mode (functional principal component). FPC1, FPC2, … = this
+river’s own modes, numbered by the share of its flow variation they
+carry; M1, M2, … = one species’ common modes across its rivers (06); J1,
+J2, … = joint modes across both species’ rivers (09). FPC2 at one river
+is a different shape from FPC2 at another.   <em>% of flow
+variation</em>: share of the river’s year-to-year flow variation this
+mode carries, from the flow record alone.   <em>effect per SD</em>:
+change in log(recruits/spawner) for a year 1 SD high on this mode’s
+score, averaged over models (Methods 5).   <em>lo 80</em>: lower end of
+the 80% interval; includes IPM (between-draw) and model (within-draw and
+between-model) uncertainty.   <em>hi 80</em>: upper end of the 80%
+interval; includes IPM (between-draw) and model (within-draw and
+between-model) uncertainty.   <em>importance w</em>: summed weight of
+the averaged models that include this mode (0-1); near 1 = every
+plausible model uses it. Not a p-value: a mode can have w = 1 and a
+small effect.   <em>P(direction)</em>: probability the effect has the
+sign shown (normal approximation to its total uncertainty); 0.5 = sign
+unknown, 0.95 = confident about the sign.
+</div>
+<details>
+<summary>
+The averaged models, top five per stage
+</summary>
+<table>
+<caption>Stock is in every model.</caption>
+<thead>
+<tr class="header">
+<th align="left">stage</th>
+<th align="right">rank</th>
+<th align="left">modes</th>
+<th align="right">AICc</th>
+<th align="right">delta</th>
+<th align="right">weight</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">spawning year</td>
+<td align="right">1</td>
+<td align="left">FPC6</td>
+<td align="right">49.29</td>
+<td align="right">0.00</td>
+<td align="right">0.22</td>
+</tr>
+<tr class="even">
+<td align="left">spawning year</td>
+<td align="right">2</td>
+<td align="left">FPC2 + FPC6</td>
+<td align="right">50.38</td>
+<td align="right">1.09</td>
+<td align="right">0.13</td>
+</tr>
+<tr class="odd">
+<td align="left">spawning year</td>
+<td align="right">3</td>
+<td align="left">FPC1 + FPC2 + FPC5 + FPC6</td>
+<td align="right">50.74</td>
+<td align="right">1.46</td>
+<td align="right">0.11</td>
+</tr>
+<tr class="even">
+<td align="left">spawning year</td>
+<td align="right">4</td>
+<td align="left">FPC5 + FPC6</td>
+<td align="right">51.05</td>
+<td align="right">1.76</td>
+<td align="right">0.09</td>
+</tr>
+<tr class="odd">
+<td align="left">spawning year</td>
+<td align="right">5</td>
+<td align="left">FPC2 + FPC5 + FPC6</td>
+<td align="right">51.42</td>
+<td align="right">2.13</td>
+<td align="right">0.08</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 year</td>
+<td align="right">1</td>
+<td align="left">FPC3</td>
+<td align="right">46.29</td>
+<td align="right">0.00</td>
+<td align="right">0.29</td>
+</tr>
+<tr class="odd">
+<td align="left">age-0 year</td>
+<td align="right">2</td>
+<td align="left">FPC2 + FPC3</td>
+<td align="right">46.87</td>
+<td align="right">0.58</td>
+<td align="right">0.22</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 year</td>
+<td align="right">3</td>
+<td align="left">FPC3 + FPC5</td>
+<td align="right">47.97</td>
+<td align="right">1.68</td>
+<td align="right">0.13</td>
+</tr>
+<tr class="odd">
+<td align="left">age-0 year</td>
+<td align="right">4</td>
+<td align="left">FPC3 + FPC4</td>
+<td align="right">49.13</td>
+<td align="right">2.84</td>
+<td align="right">0.07</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 year</td>
+<td align="right">5</td>
+<td align="left">FPC3 + FPC6</td>
+<td align="right">49.14</td>
+<td align="right">2.85</td>
+<td align="right">0.07</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 year</td>
+<td align="right">1</td>
+<td align="left">FPC6</td>
+<td align="right">50.89</td>
+<td align="right">0.00</td>
+<td align="right">0.22</td>
+</tr>
+<tr class="even">
+<td align="left">age-1 year</td>
+<td align="right">2</td>
+<td align="left">(stock only)</td>
+<td align="right">51.47</td>
+<td align="right">0.58</td>
+<td align="right">0.17</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 year</td>
+<td align="right">3</td>
+<td align="left">FPC5 + FPC6</td>
+<td align="right">52.09</td>
+<td align="right">1.20</td>
+<td align="right">0.12</td>
+</tr>
+<tr class="even">
+<td align="left">age-1 year</td>
+<td align="right">4</td>
+<td align="left">FPC5</td>
+<td align="right">52.78</td>
+<td align="right">1.88</td>
+<td align="right">0.09</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 year</td>
+<td align="right">5</td>
+<td align="left">FPC2</td>
+<td align="right">53.37</td>
+<td align="right">2.48</td>
+<td align="right">0.07</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>stage</em>: the hydrograph
+year of a cohort’s life the curve is fitted to, named by the life stage
+the cohort is in during that calendar year (Methods 2).   <em>rank</em>:
+position of the model by AICc (1 = best).   <em>modes</em>: the flow
+modes in that model; spawner abundance is in every model.  
+<em>AICc</em>: small-sample Akaike information criterion: fit penalized
+for the number of parameters; lower is better.   <em>delta</em>: AICc
+minus the best model’s AICc; models with delta &lt;= 4 are averaged.  
+<em>weight</em>: Akaike weight among the averaged models (they sum to
+1): the relative support for each model.
+</div>
+</details>
+</div>
+<div id="validation-which-stages-are-findings" class="section level2">
+<h2>5. Validation: which stages are findings?</h2>
+<table style="width:100%;">
+<caption>The gate, per stage and model form. cv_gain and p_adj decide;
+verdict says why a curve does or does not pass.</caption>
+<colgroup>
+<col width="10%" />
+<col width="2%" />
+<col width="10%" />
+<col width="5%" />
+<col width="8%" />
+<col width="8%" />
+<col width="12%" />
+<col width="5%" />
+<col width="5%" />
+<col width="4%" />
+<col width="5%" />
+<col width="5%" />
+<col width="13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">stage</th>
+<th align="right">lag</th>
+<th align="left">form</th>
+<th align="right">n_years</th>
+<th align="right">r2_insample</th>
+<th align="right">r2_blocked</th>
+<th align="right">r2_blocked_stock</th>
+<th align="right">cv_gain</th>
+<th align="right">p_value</th>
+<th align="right">p_adj</th>
+<th align="right">p_floor</th>
+<th align="left">verdict</th>
+<th align="right">cor_fpc_penalized</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">spawning year</td>
+<td align="right">3</td>
+<td align="left">beta:fpc</td>
+<td align="right">23</td>
+<td align="right">0.687</td>
+<td align="right">0.243</td>
+<td align="right">0.145</td>
+<td align="right">0.099</td>
+<td align="right">0.065</td>
+<td align="right">0.196</td>
+<td align="right">0.065</td>
+<td align="left">weak</td>
+<td align="right">0.352</td>
+</tr>
+<tr class="even">
+<td align="left">spawning year</td>
+<td align="right">3</td>
+<td align="left">beta:penalized</td>
+<td align="right">23</td>
+<td align="right">0.473</td>
+<td align="right">-0.046</td>
+<td align="right">0.145</td>
+<td align="right">-0.191</td>
+<td align="right">0.283</td>
+<td align="right">0.565</td>
+<td align="right">0.065</td>
+<td align="left">overfit</td>
+<td align="right">0.352</td>
+</tr>
+<tr class="odd">
+<td align="left">spawning year</td>
+<td align="right">3</td>
+<td align="left">seasonal</td>
+<td align="right">23</td>
+<td align="right">0.507</td>
+<td align="right">0.178</td>
+<td align="right">0.145</td>
+<td align="right">0.033</td>
+<td align="right">0.348</td>
+<td align="right">0.696</td>
+<td align="right">0.065</td>
+<td align="left">weak</td>
+<td align="right">0.352</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 year</td>
+<td align="right">2</td>
+<td align="left">beta:fpc</td>
+<td align="right">23</td>
+<td align="right">0.652</td>
+<td align="right">0.336</td>
+<td align="right">0.145</td>
+<td align="right">0.191</td>
+<td align="right">0.087</td>
+<td align="right">0.196</td>
+<td align="right">0.065</td>
+<td align="left">weak</td>
+<td align="right">0.660</td>
+</tr>
+<tr class="odd">
+<td align="left">age-0 year</td>
+<td align="right">2</td>
+<td align="left">beta:penalized</td>
+<td align="right">23</td>
+<td align="right">0.585</td>
+<td align="right">-0.076</td>
+<td align="right">0.145</td>
+<td align="right">-0.221</td>
+<td align="right">0.109</td>
+<td align="right">0.326</td>
+<td align="right">0.065</td>
+<td align="left">overfit</td>
+<td align="right">0.660</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 year</td>
+<td align="right">2</td>
+<td align="left">seasonal</td>
+<td align="right">23</td>
+<td align="right">0.581</td>
+<td align="right">0.235</td>
+<td align="right">0.145</td>
+<td align="right">0.090</td>
+<td align="right">0.109</td>
+<td align="right">0.326</td>
+<td align="right">0.065</td>
+<td align="left">weak</td>
+<td align="right">0.660</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 year</td>
+<td align="right">1</td>
+<td align="left">beta:fpc</td>
+<td align="right">23</td>
+<td align="right">0.541</td>
+<td align="right">-0.020</td>
+<td align="right">0.145</td>
+<td align="right">-0.165</td>
+<td align="right">0.457</td>
+<td align="right">0.457</td>
+<td align="right">0.065</td>
+<td align="left">overfit</td>
+<td align="right">0.242</td>
+</tr>
+<tr class="even">
+<td align="left">age-1 year</td>
+<td align="right">1</td>
+<td align="left">beta:penalized</td>
+<td align="right">23</td>
+<td align="right">0.426</td>
+<td align="right">-0.208</td>
+<td align="right">0.145</td>
+<td align="right">-0.352</td>
+<td align="right">0.522</td>
+<td align="right">0.565</td>
+<td align="right">0.065</td>
+<td align="left">overfit</td>
+<td align="right">0.242</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 year</td>
+<td align="right">1</td>
+<td align="left">seasonal</td>
+<td align="right">23</td>
+<td align="right">0.469</td>
+<td align="right">-0.129</td>
+<td align="right">0.145</td>
+<td align="right">-0.273</td>
+<td align="right">0.435</td>
+<td align="right">0.696</td>
+<td align="right">0.065</td>
+<td align="left">overfit</td>
+<td align="right">0.242</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>stage</em>: the hydrograph
+year of a cohort’s life the curve is fitted to, named by the life stage
+the cohort is in during that calendar year (Methods 2).   <em>lag</em>:
+calendar years from that hydrograph to the year the recruits are counted
+(recruit year minus flow year).   <em>form</em>: the estimator: beta:fpc
+= weighted hydrograph built from the river’s flow modes (the main
+estimator); beta:penalized = a penalized spline in day of year (the
+check); seasonal = four seasonal means (the pre-registered anchor).  
+<em>n_years</em>: recruit-years in the fit: years with fish data and a
+complete hydrograph for every stage.   <em>r2_insample</em>: R-squared
+on the years the model was fitted to; always optimistic, and higher with
+more terms whether or not they mean anything.   <em>r2_blocked</em>:
+cross-validated R-squared: each block of consecutive years predicted by
+a model fitted without it (model averaging redone inside every fold).
+Negative = worse than predicting the average year.  
+<em>r2_blocked_stock</em>: the same for spawner abundance alone, with no
+flow.   <em>cv_gain</em>: r2_blocked minus r2_blocked_stock: what flow
+adds to predicting unseen years beyond density dependence. Must be &gt;
+0 to pass.   <em>p_value</em>: share of wrong-year alignments of the
+same fish and flow series (every circular shift, forward and reversed)
+that fit at least as well in sample as the real one.   <em>p_adj</em>:
+p_value adjusted for trying several stages (Holm) or, for survival,
+several lags. Must be &lt;= 0.10 to pass.   <em>p_floor</em>: the
+smallest p_adj this many years can produce; above 0.10 the river cannot
+pass whatever its data say.   <em>verdict</em>: validated = passes both
+tests; weak = predicts unseen years but not beyond chance alignments;
+too short = record too short for the permutation test; overfit = flow
+makes predictions of unseen years worse (Methods 10).  
+<em>cor_fpc_penalized</em>: correlation over the 365 days between the
+flow-mode curve and the penalized-spline curve; near 1 = the two
+estimators put the effect in the same place.
+</div>
+<p><strong>The four verdicts</strong>, and what each curve is good
+for:</p>
+<ul>
+<li><strong>validated</strong> – predicts held-out years better than
+spawners alone, AND better than the same series lined up with the wrong
+years.</li>
+<li><strong>weak</strong> – predicts held-out years better than spawners
+alone, but not better than wrong-year alignments usually do – possibly a
+real, small effect this record cannot confirm.</li>
+<li><strong>too short</strong> – too few years for the permutation test
+to reach the threshold whatever the data say – no verdict is possible
+from this river alone.</li>
+<li><strong>overfit</strong> – the flow terms make predictions for
+held-out years WORSE than spawners alone – the curve is most likely
+fitting noise.</li>
+</ul>
+<p>Only a <em>validated</em> curve is a finding about this river. The
+others are <strong>arithmetic</strong> – least squares always returns
+coefficients, and averaging them always returns a curve – so they
+describe where this record, as it stands, puts weight, and nothing more.
+They remain useful: as a hypothesis to test with more years or another
+river, as this river’s contribution to the pooled models (which weigh
+each river by how much its data say, and are validated on their own),
+and as a diagnosis of <em>why</em> the river cannot answer the question.
+<a href="methods.html#arithmetic">Methods, section 10</a> says more.</p>
+<div id="what-this-record-can-still-tell-you-pass-or-fail"
+class="section level3">
+<h3>What this record can still tell you, pass or fail</h3>
+<p>Failing the gate means this record cannot show that flow matters at
+that stage. It can still show how <strong>big</strong> an effect could
+be. Each row below is one season of one stage from the seasonal anchor
+(nothing chosen from the data): the change in recruits per spawner for a
+1-SD wetter season, its 80% range, and what that range says about a
+<strong>20% change</strong> – the smallest change worth detecting.</p>
+<p>Of 12 stage x season cells here: <strong>0</strong> 20%+ change,
+<strong>3</strong> a change, size unclear, <strong>9</strong> can’t
+tell, <strong>0</strong> rules out a 20% change.</p>
+<table>
+<caption>What this record says about a 20% change, per stage and
+season.</caption>
+<colgroup>
+<col width="11%" />
+<col width="5%" />
+<col width="17%" />
+<col width="19%" />
+<col width="25%" />
+<col width="19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">stage</th>
+<th align="left">season</th>
+<th align="left">change (80% range)</th>
+<th align="left">what the record says</th>
+<th align="left">detectable change (80% power)</th>
+<th align="left">power for a 20% change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">spawning year</td>
+<td align="left">winter</td>
+<td align="left">+24% (-2% to +56%)</td>
+<td align="left">can’t tell</td>
+<td align="left">67%</td>
+<td align="left">17%</td>
+</tr>
+<tr class="even">
+<td align="left">spawning year</td>
+<td align="left">runoff</td>
+<td align="left">-19% (-38% to +6%)</td>
+<td align="left">can’t tell</td>
+<td align="left">81%</td>
+<td align="left">14%</td>
+</tr>
+<tr class="odd">
+<td align="left">spawning year</td>
+<td align="left">summer</td>
+<td align="left">+36% (+2% to +80%)</td>
+<td align="left">a change, size unclear</td>
+<td align="left">85%</td>
+<td align="left">13%</td>
+</tr>
+<tr class="even">
+<td align="left">spawning year</td>
+<td align="left">autumn</td>
+<td align="left">+18% (-6% to +50%)</td>
+<td align="left">can’t tell</td>
+<td align="left">68%</td>
+<td align="left">17%</td>
+</tr>
+<tr class="odd">
+<td align="left">age-0 year</td>
+<td align="left">winter</td>
+<td align="left">+15% (-8% to +45%)</td>
+<td align="left">can’t tell</td>
+<td align="left">64%</td>
+<td align="left">18%</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 year</td>
+<td align="left">runoff</td>
+<td align="left">-30% (-45% to -9%)</td>
+<td align="left">a change, size unclear</td>
+<td align="left">74%</td>
+<td align="left">15%</td>
+</tr>
+<tr class="odd">
+<td align="left">age-0 year</td>
+<td align="left">summer</td>
+<td align="left">+56% (+19% to +106%)</td>
+<td align="left">a change, size unclear</td>
+<td align="left">82%</td>
+<td align="left">13%</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 year</td>
+<td align="left">autumn</td>
+<td align="left">+3% (-19% to +31%)</td>
+<td align="left">can’t tell</td>
+<td align="left">70%</td>
+<td align="left">16%</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 year</td>
+<td align="left">winter</td>
+<td align="left">-8% (-28% to +18%)</td>
+<td align="left">can’t tell</td>
+<td align="left">72%</td>
+<td align="left">15%</td>
+</tr>
+<tr class="even">
+<td align="left">age-1 year</td>
+<td align="left">runoff</td>
+<td align="left">+9% (-19% to +45%)</td>
+<td align="left">can’t tell</td>
+<td align="left">87%</td>
+<td align="left">13%</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 year</td>
+<td align="left">summer</td>
+<td align="left">-6% (-29% to +23%)</td>
+<td align="left">can’t tell</td>
+<td align="left">83%</td>
+<td align="left">13%</td>
+</tr>
+<tr class="even">
+<td align="left">age-1 year</td>
+<td align="left">autumn</td>
+<td align="left">+22% (-5% to +57%)</td>
+<td align="left">can’t tell</td>
+<td align="left">72%</td>
+<td align="left">15%</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>stage</em>: the hydrograph
+year of a cohort’s life the curve is fitted to, named by the life stage
+the cohort is in during that calendar year (Methods 2).  
+<em>season</em>: calendar quarter: winter Jan-Mar, runoff Apr-Jun,
+summer Jul-Sep, autumn Oct-Dec.   <em>change (80% range)</em>: estimated
+change in recruits per spawner for a 1-SD wetter-than-normal season, and
+its 80% range (includes IPM uncertainty).   <em>what the record
+says</em>: where that range sits against +/-20%: ‘rules out a 20%
+change’ = the whole range is smaller than that; ‘20%+ change’ = the
+whole range is beyond it; ‘a change, size unclear’ = excludes no change
+but crosses the line; ‘can’t tell’ = includes no change and crosses the
+line.   <em>detectable change (80% power)</em>: the change this record
+would detect 80% of the time (a 5% two-sided test of that one season);
+smaller = a more precise record.   <em>power for a 20% change</em>: the
+chance this record would detect a change of exactly 20% (fixed in
+advance, not the estimated change).
+</div>
+<p>A <strong>rules out</strong> row is a useful result even where the
+stage failed the gate: it says flow in that season does not change
+recruitment that much here. A <strong>can’t tell</strong> row with a
+large detectable change says this river’s record is simply too noisy or
+too short for that question – the pooled models (Among sites page) are
+where it can be answered.</p>
+<p><code>cv_gain</code> is the blocked cross-validated R-squared of the
+flow model minus that of spawner abundance alone: what flow adds, out of
+sample, beyond density dependence. Folds hold out runs of 5 consecutive
+years, and for the flow-mode form the model averaging is redone inside
+every fold. <code>p_value</code> comes from rotating the response
+against the flow record (and the time-reversed record), which keeps each
+series’ own autocorrelation; <code>p_adj</code> is Holm-adjusted across
+the 3 stages, and <code>p_floor</code> is the smallest value it could
+reach with this many years. <code>cor_fpc_penalized</code> is the
+agreement in shape between the flow-mode curve and a penalized spline
+fitted to the same data: where it is low, the daily shape is coming from
+the estimator.</p>
+<div class="float">
+<img
+src="figures/BrownTrout/05_estimator_agreement__BigHole_HogBack.png"
+alt="Flow modes (black) and penalized spline (gold), same data." />
+<div class="figcaption">Flow modes (black) and penalized spline (gold),
+same data.</div>
+</div>
+<div class="float">
+<img src="figures/BrownTrout/06_basis_check__BigHole_HogBack.png"
+alt="This river’s own modes against the modes shared by all rivers." />
+<div class="figcaption">This river’s own modes against the modes shared
+by all rivers.</div>
+</div>
+</div>
+</div>
+<div id="season-by-life-stage" class="section level2">
+<h2>6. Season by life stage</h2>
+<p>The pre-registered, low-resolution version of the same question: four
+calendar seasons in each of the 3 hydrograph years, nothing tuned.</p>
+<table>
+<caption>This population alone: effect on log(R/S) of a 1-SD wetter
+season.</caption>
+<thead>
+<tr class="header">
+<th align="left">stage</th>
+<th align="left">season</th>
+<th align="right">effect</th>
+<th align="right">lo 80</th>
+<th align="right">hi 80</th>
+<th align="right">P(direction)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">spawning year</td>
+<td align="left">winter</td>
+<td align="right">0.21</td>
+<td align="right">-0.02</td>
+<td align="right">0.45</td>
+<td align="right">0.87</td>
+</tr>
+<tr class="even">
+<td align="left">spawning year</td>
+<td align="left">runoff</td>
+<td align="right">-0.21</td>
+<td align="right">-0.48</td>
+<td align="right">0.06</td>
+<td align="right">0.84</td>
+</tr>
+<tr class="odd">
+<td align="left">spawning year</td>
+<td align="left">summer</td>
+<td align="right">0.31</td>
+<td align="right">0.02</td>
+<td align="right">0.59</td>
+<td align="right">0.92</td>
+</tr>
+<tr class="even">
+<td align="left">spawning year</td>
+<td align="left">autumn</td>
+<td align="right">0.17</td>
+<td align="right">-0.07</td>
+<td align="right">0.41</td>
+<td align="right">0.82</td>
+</tr>
+<tr class="odd">
+<td align="left">age-0 year</td>
+<td align="left">winter</td>
+<td align="right">0.14</td>
+<td align="right">-0.08</td>
+<td align="right">0.37</td>
+<td align="right">0.79</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 year</td>
+<td align="left">runoff</td>
+<td align="right">-0.35</td>
+<td align="right">-0.60</td>
+<td align="right">-0.10</td>
+<td align="right">0.96</td>
+</tr>
+<tr class="odd">
+<td align="left">age-0 year</td>
+<td align="left">summer</td>
+<td align="right">0.45</td>
+<td align="right">0.17</td>
+<td align="right">0.72</td>
+<td align="right">0.98</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 year</td>
+<td align="left">autumn</td>
+<td align="right">0.03</td>
+<td align="right">-0.22</td>
+<td align="right">0.27</td>
+<td align="right">0.56</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 year</td>
+<td align="left">winter</td>
+<td align="right">-0.08</td>
+<td align="right">-0.33</td>
+<td align="right">0.17</td>
+<td align="right">0.66</td>
+</tr>
+<tr class="even">
+<td align="left">age-1 year</td>
+<td align="left">runoff</td>
+<td align="right">0.08</td>
+<td align="right">-0.20</td>
+<td align="right">0.37</td>
+<td align="right">0.64</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 year</td>
+<td align="left">summer</td>
+<td align="right">-0.07</td>
+<td align="right">-0.34</td>
+<td align="right">0.21</td>
+<td align="right">0.62</td>
+</tr>
+<tr class="even">
+<td align="left">age-1 year</td>
+<td align="left">autumn</td>
+<td align="right">0.20</td>
+<td align="right">-0.05</td>
+<td align="right">0.45</td>
+<td align="right">0.85</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>stage</em>: the hydrograph
+year of a cohort’s life the curve is fitted to, named by the life stage
+the cohort is in during that calendar year (Methods 2).  
+<em>season</em>: calendar quarter: winter Jan-Mar, runoff Apr-Jun,
+summer Jul-Sep, autumn Oct-Dec.   <em>effect</em>: change in
+log(recruits/spawner) for a year whose mean flow anomaly over that
+season or window is 1 SD above normal.   <em>lo 80</em>: lower end of
+the 80% interval; includes IPM (between-draw) and model (within-draw and
+between-model) uncertainty.   <em>hi 80</em>: upper end of the 80%
+interval; includes IPM (between-draw) and model (within-draw and
+between-model) uncertainty.   <em>P(direction)</em>: probability the
+effect has the sign shown (normal approximation to its total
+uncertainty); 0.5 = sign unknown, 0.95 = confident about the sign.
+</div>
+<div class="float">
+<img src="figures/BrownTrout/07_seasonal__BigHole_HogBack.png"
+alt="Pooled across all populations (black) with this population’s estimate (blue)." />
+<div class="figcaption">Pooled across all populations (black) with this
+population’s estimate (blue).</div>
+</div>
+<div class="float">
+<img src="figures/BrownTrout/02_f2c__BigHole_HogBack.png"
+alt="Correlation between the four seasons within a year. Above |0.7| the seasons cannot be separated." />
+<div class="figcaption">Correlation between the four seasons within a
+year. Above |0.7| the seasons cannot be separated.</div>
+</div>
+</div>
+<div id="under-partial-pooling" class="section level2">
+<h2>7. Under partial pooling</h2>
+<p>The same life-cycle curve when this population borrows strength from
+the others: the Montana-wide curve (grey) plus this river’s own
+departure from it, shrunk toward zero by as much as its data are
+uncertain.</p>
+<div class="float">
+<img src="figures/BrownTrout/07_lifecycle_sites__BigHole_HogBack.png"
+alt="Partially pooled life-cycle curve, 80% interval." />
+<div class="figcaption">Partially pooled life-cycle curve, 80%
+interval.</div>
+</div>
+</div>
+<div id="release" class="section level2">
+<h2>8. 1 SD more water for a week, two weeks, four weeks</h2>
+<p>beta(t) is the effect of <strong>one</strong> day +1 SD wetter than
+normal. The model is linear in the daily flow anomaly, so its sum over a
+window is, exactly, the effect of <strong>every day of that
+window</strong> being +1 SD wetter: the <strong>effect size</strong> on
+log(R/S), which converts to a <strong>% change in recruits per
+spawner</strong> as 100 x (exp(effect) - 1). Here that is done for the
+7, 14, 28 days centred on every date of the year.</p>
+<p>At this river +1 SD is flow 54% above typical on every day (the
+river’s global SD is 0.43 on the log scale) – the dashed line in the top
+panel. Each panel below is one window length. One window of wetter flow
+falls in several cohorts’ lives at once, so there is one line per
+cohort, named by the stage the window falls in.</p>
+<div class="float">
+<img src="figures/BrownTrout/08b_release__BigHole_HogBack.png"
+alt="Typical flow (top). Below: the effect on log(R/S) (left axis) and % change in recruits per spawner (right axis) if every day of the window centred on each date is +1 SD wetter, 80% intervals. Faded: beyond the record, or missed by the flow modes." />
+<div class="figcaption">Typical flow (top). Below: the effect on
+log(R/S) (left axis) and % change in recruits per spawner (right axis)
+if every day of the window centred on each date is +1 SD wetter, 80%
+intervals. Faded: beyond the record, or missed by the flow modes.</div>
+</div>
+<p><strong>Read it with four cautions.</strong></p>
+<ol style="list-style-type: decimal">
+<li><strong>A window sum is only as good as its stage curve.</strong> It
+is arithmetic on beta(t) – no new data, no new test – so it carries that
+stage’s gate verdict. Here: spawning year <strong>weak</strong>, age-0
+year <strong>weak</strong>, age-1 year <strong>overfit</strong>. Only a
+validated stage’s sums describe this river; the others are
+arithmetic.</li>
+<li><strong>Timing is only as sharp as the flow modes.</strong> beta(t)
+cannot change faster than the modes do, so the 7-day sum is close to 7 x
+beta(t) and the three widths differ mostly in size. Where wet years are
+wet all year, the record cannot say which month mattered, and the best
+date drifts to wherever the leading mode is largest – often the runoff
+peak. Check it: <strong>spline says</strong> below is the same window
+from the penalized spline (not built from the modes), and the <a
+href="BrownTrout_among_sites.html#release">Among sites page</a> has the
+pooled curve, which uses every river’s years to place the timing. Where
+they disagree, trust the date least.</li>
+<li><strong>+1 SD on every day is not a typical wet window.</strong> A
+typically wet season (the 1-SD seasons of sections 5 and 6) is 1 SD of
+the season’s <em>average</em>; a whole window +1 SD above normal is
+rarer, more so the longer the window. <strong>years that wet</strong>
+says how often the record had one. ‘Rules out a 20% change’ is about
+this much water for that long, not about whether flow at that stage
+matters.</li>
+<li><strong>Faded = do not read.</strong> Either fewer than 10% of the
+record’s years had a window that wet (beyond the record), or this
+river’s flow modes reproduce less than 50% of the year-to-year variation
+over it, so beta(t) there is held near zero by the basis, and a narrow
+interval would be false precision. Faded windows are left out of the
+table.</li>
+</ol>
+<table>
+<caption>The date where +1 SD more water helps most (best) and hurts
+most (worst), per stage and window length. Picked from 365 dates, so the
+estimate leans away from zero; read the date as ‘around when’.</caption>
+<colgroup>
+<col width="7%" />
+<col width="4%" />
+<col width="2%" />
+<col width="3%" />
+<col width="8%" />
+<col width="16%" />
+<col width="14%" />
+<col width="12%" />
+<col width="6%" />
+<col width="10%" />
+<col width="8%" />
+<col width="5%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">stage</th>
+<th align="left">verdict</th>
+<th align="right">days</th>
+<th align="left">date</th>
+<th align="left">dates</th>
+<th align="left">effect on log(R/S) (80% range)</th>
+<th align="left">% change in R/S (80% range)</th>
+<th align="left">what the record says</th>
+<th align="left">spline says</th>
+<th align="left">acre-feet in +1 SD</th>
+<th align="left">years that wet</th>
+<th align="left">modes see</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">spawning year</td>
+<td align="left">weak</td>
+<td align="right">7</td>
+<td align="left">best</td>
+<td align="left">12 Apr - 18 Apr</td>
+<td align="left">+0.084 (+0.012 to +0.157)</td>
+<td align="left">+8.8% (+1.2% to +17.0%)</td>
+<td align="left">rules out a 20% change</td>
+<td align="left">+0.1%</td>
+<td align="left">8,811</td>
+<td align="left">21%</td>
+<td align="left">86%</td>
+</tr>
+<tr class="even">
+<td align="left">spawning year</td>
+<td align="left">weak</td>
+<td align="right">7</td>
+<td align="left">worst</td>
+<td align="left">12 May - 18 May</td>
+<td align="left">-0.085 (-0.151 to -0.019)</td>
+<td align="left">-8.2% (-14.1% to -1.9%)</td>
+<td align="left">rules out a 20% change</td>
+<td align="left">-0.2%</td>
+<td align="left">16,155</td>
+<td align="left">21%</td>
+<td align="left">92%</td>
+</tr>
+<tr class="odd">
+<td align="left">spawning year</td>
+<td align="left">weak</td>
+<td align="right">14</td>
+<td align="left">best</td>
+<td align="left">12 Apr - 25 Apr</td>
+<td align="left">+0.161 (+0.026 to +0.296)</td>
+<td align="left">+17.5% (+2.6% to +34.5%)</td>
+<td align="left">a change, size unclear</td>
+<td align="left">+0.0%</td>
+<td align="left">19,341</td>
+<td align="left">18%</td>
+<td align="left">94%</td>
+</tr>
+<tr class="even">
+<td align="left">spawning year</td>
+<td align="left">weak</td>
+<td align="right">14</td>
+<td align="left">worst</td>
+<td align="left">09 May - 22 May</td>
+<td align="left">-0.149 (-0.265 to -0.032)</td>
+<td align="left">-13.8% (-23.3% to -3.2%)</td>
+<td align="left">a change, size unclear</td>
+<td align="left">-0.3%</td>
+<td align="left">34,706</td>
+<td align="left">18%</td>
+<td align="left">95%</td>
+</tr>
+<tr class="odd">
+<td align="left">spawning year</td>
+<td align="left">weak</td>
+<td align="right">28</td>
+<td align="left">best</td>
+<td align="left">07 Apr - 04 May</td>
+<td align="left">+0.200 (+0.026 to +0.374)</td>
+<td align="left">+22.1% (+2.6% to +45.4%)</td>
+<td align="left">a change, size unclear</td>
+<td align="left">-0.0%</td>
+<td align="left">40,030</td>
+<td align="left">21%</td>
+<td align="left">97%</td>
+</tr>
+<tr class="even">
+<td align="left">spawning year</td>
+<td align="left">weak</td>
+<td align="right">28</td>
+<td align="left">worst</td>
+<td align="left">07 May - 03 Jun</td>
+<td align="left">-0.182 (-0.328 to -0.035)</td>
+<td align="left">-16.6% (-28.0% to -3.4%)</td>
+<td align="left">a change, size unclear</td>
+<td align="left">-0.6%</td>
+<td align="left">81,449</td>
+<td align="left">18%</td>
+<td align="left">97%</td>
+</tr>
+<tr class="odd">
+<td align="left">age-0 year</td>
+<td align="left">weak</td>
+<td align="right">7</td>
+<td align="left">best</td>
+<td align="left">29 Jun - 05 Jul</td>
+<td align="left">+0.025 (+0.010 to +0.040)</td>
+<td align="left">+2.5% (+1.0% to +4.1%)</td>
+<td align="left">rules out a 20% change</td>
+<td align="left">+0.5%</td>
+<td align="left">10,780</td>
+<td align="left">25%</td>
+<td align="left">96%</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 year</td>
+<td align="left">weak</td>
+<td align="right">7</td>
+<td align="left">worst</td>
+<td align="left">01 May - 07 May</td>
+<td align="left">-0.053 (-0.085 to -0.022)</td>
+<td align="left">-5.2% (-8.1% to -2.1%)</td>
+<td align="left">rules out a 20% change</td>
+<td align="left">-2.5%</td>
+<td align="left">12,888</td>
+<td align="left">25%</td>
+<td align="left">82%</td>
+</tr>
+<tr class="odd">
+<td align="left">age-0 year</td>
+<td align="left">weak</td>
+<td align="right">14</td>
+<td align="left">best</td>
+<td align="left">27 Jun - 10 Jul</td>
+<td align="left">+0.047 (+0.019 to +0.076)</td>
+<td align="left">+4.8% (+1.9% to +7.9%)</td>
+<td align="left">rules out a 20% change</td>
+<td align="left">+1.1%</td>
+<td align="left">20,240</td>
+<td align="left">25%</td>
+<td align="left">96%</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 year</td>
+<td align="left">weak</td>
+<td align="right">14</td>
+<td align="left">worst</td>
+<td align="left">01 May - 14 May</td>
+<td align="left">-0.100 (-0.160 to -0.041)</td>
+<td align="left">-9.5% (-14.8% to -4.0%)</td>
+<td align="left">rules out a 20% change</td>
+<td align="left">-4.9%</td>
+<td align="left">27,759</td>
+<td align="left">18%</td>
+<td align="left">92%</td>
+</tr>
+<tr class="odd">
+<td align="left">age-0 year</td>
+<td align="left">weak</td>
+<td align="right">28</td>
+<td align="left">best</td>
+<td align="left">20 Jun - 17 Jul</td>
+<td align="left">+0.080 (+0.030 to +0.130)</td>
+<td align="left">+8.4% (+3.1% to +13.9%)</td>
+<td align="left">rules out a 20% change</td>
+<td align="left">+2.1%</td>
+<td align="left">43,374</td>
+<td align="left">32%</td>
+<td align="left">97%</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 year</td>
+<td align="left">weak</td>
+<td align="right">28</td>
+<td align="left">worst</td>
+<td align="left">23 Apr - 20 May</td>
+<td align="left">-0.192 (-0.301 to -0.084)</td>
+<td align="left">-17.5% (-26.0% to -8.0%)</td>
+<td align="left">a change, size unclear</td>
+<td align="left">-9.4%</td>
+<td align="left">56,606</td>
+<td align="left">18%</td>
+<td align="left">95%</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 year</td>
+<td align="left">overfit</td>
+<td align="right">7</td>
+<td align="left">best</td>
+<td align="left">12 Apr - 18 Apr</td>
+<td align="left">+0.041 (-0.030 to +0.111)</td>
+<td align="left">+4.2% (-3.0% to +11.8%)</td>
+<td align="left">rules out a 20% change</td>
+<td align="left">-0.3%</td>
+<td align="left">8,811</td>
+<td align="left">21%</td>
+<td align="left">86%</td>
+</tr>
+<tr class="even">
+<td align="left">age-1 year</td>
+<td align="left">overfit</td>
+<td align="right">7</td>
+<td align="left">worst</td>
+<td align="left">12 May - 18 May</td>
+<td align="left">-0.037 (-0.101 to +0.026)</td>
+<td align="left">-3.7% (-9.6% to +2.6%)</td>
+<td align="left">rules out a 20% change</td>
+<td align="left">-0.0%</td>
+<td align="left">16,155</td>
+<td align="left">21%</td>
+<td align="left">92%</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 year</td>
+<td align="left">overfit</td>
+<td align="right">14</td>
+<td align="left">best</td>
+<td align="left">12 Apr - 25 Apr</td>
+<td align="left">+0.077 (-0.055 to +0.208)</td>
+<td align="left">+8.0% (-5.3% to +23.1%)</td>
+<td align="left">can’t tell</td>
+<td align="left">-0.5%</td>
+<td align="left">19,341</td>
+<td align="left">18%</td>
+<td align="left">94%</td>
+</tr>
+<tr class="even">
+<td align="left">age-1 year</td>
+<td align="left">overfit</td>
+<td align="right">14</td>
+<td align="left">worst</td>
+<td align="left">08 May - 21 May</td>
+<td align="left">-0.063 (-0.175 to +0.048)</td>
+<td align="left">-6.1% (-16.0% to +4.9%)</td>
+<td align="left">rules out a 20% change</td>
+<td align="left">-0.1%</td>
+<td align="left">33,630</td>
+<td align="left">18%</td>
+<td align="left">96%</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 year</td>
+<td align="left">overfit</td>
+<td align="right">28</td>
+<td align="left">best</td>
+<td align="left">07 Apr - 04 May</td>
+<td align="left">+0.098 (-0.071 to +0.266)</td>
+<td align="left">+10.3% (-6.9% to +30.5%)</td>
+<td align="left">can’t tell</td>
+<td align="left">-0.9%</td>
+<td align="left">40,030</td>
+<td align="left">21%</td>
+<td align="left">97%</td>
+</tr>
+<tr class="even">
+<td align="left">age-1 year</td>
+<td align="left">overfit</td>
+<td align="right">28</td>
+<td align="left">worst</td>
+<td align="left">07 May - 03 Jun</td>
+<td align="left">-0.076 (-0.219 to +0.066)</td>
+<td align="left">-7.4% (-19.6% to +6.8%)</td>
+<td align="left">rules out a 20% change</td>
+<td align="left">+0.1%</td>
+<td align="left">81,449</td>
+<td align="left">18%</td>
+<td align="left">97%</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>stage</em>: the hydrograph
+year of a cohort’s life the curve is fitted to, named by the life stage
+the cohort is in during that calendar year (Methods 2).  
+<em>verdict</em>: validated = passes both tests; weak = predicts unseen
+years but not beyond chance alignments; too short = record too short for
+the permutation test; overfit = flow makes predictions of unseen years
+worse (Methods 10).   <em>days</em>: window length: every day of this
+many days, centred on the date, is wetter.   <em>date</em>: best = the
+window where more water raises recruits per spawner most (or lowers them
+least); worst = where it lowers them most (or raises them least).  
+<em>dates</em>: first and last day of that window.   <em>effect on
+log(R/S) (80% range)</em>: the effect size: change in
+log(recruits/spawner) if every day of the window is +1 SD wetter than
+normal = the sum of beta(t) over the window, with its 80% range
+(includes IPM uncertainty).   <em>% change in R/S (80% range)</em>: the
+same as a % change in recruits per spawner: 100 x (exp(effect) - 1),
+with its 80% range.   <em>what the record says</em>: where that range
+sits against +/-20%: ‘rules out a 20% change’ = the whole range is
+smaller than that; ‘20%+ change’ = the whole range is beyond it; ‘a
+change, size unclear’ = excludes no change but crosses the line; ‘can’t
+tell’ = includes no change and crosses the line.   <em>spline says</em>:
+the same window summed from the penalized-spline curve (05), which is
+not built from the flow modes, as a % change. A different sign or size
+means the date depends on the modes, not the fish.   <em>acre-feet in +1
+SD</em>: water +1 SD adds over the window at this river’s typical flow
+(typical cfs x days x 1.9835 x the % that +1 SD is here).   <em>years
+that wet</em>: % of the record’s years whose flow over that window
+averaged at least +1 SD above normal; below 10% the window is beyond the
+record and left out.   <em>modes see</em>: % of the year-to-year
+variation in flow over that window that the flow modes reproduce; below
+50%, beta(t) there is held near zero by the basis and the window is left
+out.
+</div>
+</div>
+<div id="adult-survival" class="section level2">
+<h2>9. Adult survival</h2>
+<p>The survival process deviate (what the density-dependent null model
+leaves unexplained) against the hydrograph of the same year (lag 0) or
+the year before (lag 1); lag 1 fitted best here. Gate: not validated (CV
+gain -0.13, adjusted p 0.600).</p>
+<div class="float">
+<img src="figures/BrownTrout/04_f4a__BigHole_HogBack.png"
+alt="beta(t) for adult survival." />
+<div class="figcaption">beta(t) for adult survival.</div>
+</div>
+<div class="float">
+<img src="figures/BrownTrout/04_f4b__BigHole_HogBack.png"
+alt="Which year’s hydrograph: in-sample fit at each lag tried (05 adjusts for the choice)." />
+<div class="figcaption">Which year’s hydrograph: in-sample fit at each
+lag tried (05 adjusts for the choice).</div>
+</div>
+</div>
+<div id="the-other-species-at-this-river" class="section level2">
+<h2>10. The other species at this river</h2>
+<p>Rainbow trout at this river: <a
+href="RainbowTrout_site_BigHole_HogBack.html">its page</a>. Both species
+are read against the same flow modes, so their curves can be laid side
+by side. They are lined up by <strong>age-year</strong> – 0 is the
+calendar year the fry emerge, for both species – because brown trout
+spawn in Oct-Nov and rainbow trout in Apr-May, so the same life stage
+falls in a different season for each. The <a
+href="species_comparison.html">comparison page</a> explains the axis and
+pools every river.</p>
+<div class="float">
+<img src="figures/comparison/09_species_curves__BigHole_HogBack.png"
+alt="Both species on the age-year axis (top) and the difference (bottom)." />
+<div class="figcaption">Both species on the age-year axis (top) and the
+difference (bottom).</div>
+</div>
+</div>
+<div id="what-was-produced-for-this-site" class="section level2">
+<h2>11. What was produced for this site</h2>
+<table>
+<caption>Figure files found for this site. MISSING means that script has
+not run here.</caption>
+<thead>
+<tr class="header">
+<th align="left">figure</th>
+<th align="left">file</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">01_f1a</td>
+<td align="left">01_f1a__BigHole_HogBack.png</td>
+</tr>
+<tr class="even">
+<td align="left">01_f1b</td>
+<td align="left">01_f1b__BigHole_HogBack.png</td>
+</tr>
+<tr class="odd">
+<td align="left">01_f1c</td>
+<td align="left">01_f1c__BigHole_HogBack.png</td>
+</tr>
+<tr class="even">
+<td align="left">02_f2a</td>
+<td align="left">02_f2a__BigHole_HogBack.png</td>
+</tr>
+<tr class="odd">
+<td align="left">02_f2c</td>
+<td align="left">02_f2c__BigHole_HogBack.png</td>
+</tr>
+<tr class="even">
+<td align="left">02_f2d</td>
+<td align="left">02_f2d__BigHole_HogBack.png</td>
+</tr>
+<tr class="odd">
+<td align="left">02_f2e_modes</td>
+<td align="left">02_f2e_modes__BigHole_HogBack.png</td>
+</tr>
+<tr class="even">
+<td align="left">02_f2f_scores</td>
+<td align="left">02_f2f_scores__BigHole_HogBack.png</td>
+</tr>
+<tr class="odd">
+<td align="left">03_components</td>
+<td align="left">03_components__BigHole_HogBack.png</td>
+</tr>
+<tr class="even">
+<td align="left">03_component_grid</td>
+<td align="left">03_component_grid__BigHole_HogBack.png</td>
+</tr>
+<tr class="odd">
+<td align="left">03_mode_effects</td>
+<td align="left">03_mode_effects__BigHole_HogBack.png</td>
+</tr>
+<tr class="even">
+<td align="left">04_f4a</td>
+<td align="left">04_f4a__BigHole_HogBack.png</td>
+</tr>
+<tr class="odd">
+<td align="left">04_f4b</td>
+<td align="left">04_f4b__BigHole_HogBack.png</td>
+</tr>
+<tr class="even">
+<td align="left">05_estimator_agreement</td>
+<td align="left">05_estimator_agreement__BigHole_HogBack.png</td>
+</tr>
+<tr class="odd">
+<td align="left">06_basis_check</td>
+<td align="left">06_basis_check__BigHole_HogBack.png</td>
+</tr>
+<tr class="even">
+<td align="left">07_lifecycle_sites</td>
+<td align="left">07_lifecycle_sites__BigHole_HogBack.png</td>
+</tr>
+<tr class="odd">
+<td align="left">07_seasonal</td>
+<td align="left">07_seasonal__BigHole_HogBack.png</td>
+</tr>
+<tr class="even">
+<td align="left">08_lifecycle</td>
+<td align="left">08_lifecycle__BigHole_HogBack.png</td>
+</tr>
+<tr class="odd">
+<td align="left">08b_release</td>
+<td align="left">08b_release__BigHole_HogBack.png</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>figure</em>: the figure’s
+name: the number of the script that makes it, then the figure.  
+<em>file</em>: the image file found for this river, or MISSING if that
+script did not produce it here.
+</div>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = false;
+    options.smoothScroll = false;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
