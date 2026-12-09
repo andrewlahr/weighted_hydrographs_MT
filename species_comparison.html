@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Species comparison</title>
+
+<script src="site_libs/header-attrs-2.30/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+.tocify-subheader {
+  display: inline;
+}
+.tocify-subheader .tocify-item {
+  font-size: 0.95em;
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Weighted hydrographs</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="methods.html">Methods</a>
+</li>
+<li>
+  <a href="results.html">Results by site</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Among sites
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="BrownTrout_among_sites.html">Brown trout</a>
+    </li>
+    <li>
+      <a href="RainbowTrout_among_sites.html">Rainbow trout</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="species_comparison.html">Species comparison</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Species comparison</h1>
+<h3 class="subtitle">Brown and rainbow trout in the same rivers: within
+each species, and across them</h3>
+
+</div>
+
+
+<blockquote>
+<p><strong>In brief.</strong></p>
+<ul>
+<li>19 rivers have both species; 2 brown trout only, 0 rainbow trout
+only.</li>
+<li>Montana-wide, a joint test that the two species respond the same way
+across all compared age-years: chi-squared 18.3 on 20 df, p = 0.57.
+<ul>
+<li>age-year 0 (emergence): p = 0.23</li>
+<li>age-year +1: p = 0.87</li>
+</ul></li>
+<li>Life-history windows where the species differ (P(direction) &gt;=
+0.95): spawning (-0.12).</li>
+<li>Held-out brown trout rivers: the species’ own Montana-wide response
+beat the shared one at 9 of 21 (flow modes) and 11 of 21 (seasons).</li>
+<li>Held-out rainbow trout rivers: the species’ own Montana-wide
+response beat the shared one at 6 of 19 (flow modes) and 8 of 19
+(seasons).</li>
+</ul>
+<p>Window dates are placeholders until cited, so read the window
+comparison as provisional.</p>
+</blockquote>
+<div id="why-compare-them" class="section level2">
+<h2>Why compare them</h2>
+<p>Both species live in the same rivers and are read against the
+<strong>same hydrographs</strong> – at every river the two analyses use
+identical flow modes, because those come from the flow record alone.
+What differs is the life cycle the water falls on. Brown trout spawn in
+autumn; their eggs lie in the gravel through winter and the fry emerge
+in spring. Rainbow trout spawn in spring; their eggs incubate
+<em>during</em> snowmelt runoff and the fry emerge after the peak. So a
+big June hits brown trout fry that have just emerged, and rainbow trout
+eggs and alevins still in the gravel.</p>
+<p>That makes the pair a natural experiment for this analysis’s central
+question – <em>when in a cohort’s life does flow matter?</em> – because
+the same water arrives at a different life stage. It also connects to a
+known pattern: across five Holarctic regions, rainbow trout invasion
+success was best explained by whether fry emerge in months when floods
+are unlikely – highest where floods come in winter, as in the native
+range, and lower where spring or summer floods coincide with emergence,
+as in snowmelt rivers in Colorado (Fausch et al. 2001, <em>Ecological
+Applications</em> 11:1438-1455). In a Montana snowmelt river the flood
+falls during rainbow trout incubation and early emergence. The
+hypothesis this page can test is that spring flow in the emergence year
+matters more, or differently, for rainbow trout than for brown
+trout.</p>
+</div>
+<div id="the-common-axis-age-year" class="section level2">
+<h2>1. The common axis: age-year</h2>
+<p>A stage name cannot be matched across species: a brown trout
+“spawning year” and a rainbow trout “spawning year” are different kinds
+of year. What can be matched is the <strong>calendar year the fry
+emerge</strong> – age-year 0 for both – and the years before and after
+it. On that axis the same day of the same age-year is the same water,
+falling on cohorts of the same age.</p>
+<table>
+<caption>Each species’ stages on the age-year axis (age-year = emergence
+lag - lag; config.R, CFG$species).</caption>
+<colgroup>
+<col width="16%" />
+<col width="26%" />
+<col width="29%" />
+<col width="27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">species</th>
+<th align="left">stage</th>
+<th align="right">years before recruitment</th>
+<th align="left">age-year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Brown trout</td>
+<td align="left">spawning year</td>
+<td align="right">3</td>
+<td align="left">age-year -1</td>
+</tr>
+<tr class="even">
+<td align="left">Brown trout</td>
+<td align="left">age-0 year</td>
+<td align="right">2</td>
+<td align="left">age-year 0 (emergence)</td>
+</tr>
+<tr class="odd">
+<td align="left">Brown trout</td>
+<td align="left">age-1 year</td>
+<td align="right">1</td>
+<td align="left">age-year +1</td>
+</tr>
+<tr class="even">
+<td align="left">Rainbow trout</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">3</td>
+<td align="left">age-year 0 (emergence)</td>
+</tr>
+<tr class="odd">
+<td align="left">Rainbow trout</td>
+<td align="left">age-1 year</td>
+<td align="right">2</td>
+<td align="left">age-year +1</td>
+</tr>
+<tr class="even">
+<td align="left">Rainbow trout</td>
+<td align="left">age-2 year</td>
+<td align="right">1</td>
+<td align="left">age-year +2</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>species</em>: brown trout or
+rainbow trout; the two have separate IPMs and are analysed separately.  
+<em>stage</em>: the hydrograph year of a cohort’s life the curve is
+fitted to, named by the life stage the cohort is in during that calendar
+year (Methods 2).   <em>years before recruitment</em>: the lag: calendar
+years from that hydrograph to the year the recruits are counted.  
+<em>age-year</em>: calendar year relative to the year the fry emerge (0
+= emergence year, -1 the year before, +1 the year after); lines the two
+species up (Methods 14).
+</div>
+<div class="float">
+<img src="figures/comparison/09_life_timeline.png"
+alt="Where each species’ life stages fall on the age-year axis. Same colour = same named stage." />
+<div class="figcaption">Where each species’ life stages fall on the
+age-year axis. Same colour = same named stage.</div>
+</div>
+<p>Only the age-years <strong>both</strong> species have are compared
+directly (age-year 0 (emergence) and age-year +1). The others belong to
+one species and are shown for completeness.</p>
+</div>
+<div id="which-rivers-have-both-species" class="section level2">
+<h2>2. Which rivers have both species</h2>
+<table>
+<caption>Rivers analysed for each species. A river with no IPM for a
+species has no page for it.</caption>
+<colgroup>
+<col width="28%" />
+<col width="13%" />
+<col width="15%" />
+<col width="6%" />
+<col width="36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">site</th>
+<th align="left">Brown trout</th>
+<th align="left">Rainbow trout</th>
+<th align="left">both</th>
+<th align="left">pages</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Beaverhead.FishAndGame</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+<td align="left"><a
+href="BrownTrout_site_Beaverhead_FishAndGame.html">Brown trout</a></td>
+</tr>
+<tr class="even">
+<td align="left">Beaverhead.Hildreth</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a
+href="BrownTrout_site_Beaverhead_Hildreth.html">Brown trout</a> | <a
+href="RainbowTrout_site_Beaverhead_Hildreth.html">Rainbow trout</a></td>
+</tr>
+<tr class="odd">
+<td align="left">BigHole.HogBack</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a href="BrownTrout_site_BigHole_HogBack.html">Brown
+trout</a> | <a href="RainbowTrout_site_BigHole_HogBack.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="even">
+<td align="left">BigHole.Melrose</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a href="BrownTrout_site_BigHole_Melrose.html">Brown
+trout</a> | <a href="RainbowTrout_site_BigHole_Melrose.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="odd">
+<td align="left">Bighorn.Bighorn</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a href="BrownTrout_site_Bighorn_Bighorn.html">Brown
+trout</a> | <a href="RainbowTrout_site_Bighorn_Bighorn.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="even">
+<td align="left">Bighorn.MallardsLanding</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a
+href="BrownTrout_site_Bighorn_MallardsLanding.html">Brown trout</a> | <a
+href="RainbowTrout_site_Bighorn_MallardsLanding.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="odd">
+<td align="left">Bitterroot.BellCrossing</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a
+href="BrownTrout_site_Bitterroot_BellCrossing.html">Brown trout</a> | <a
+href="RainbowTrout_site_Bitterroot_BellCrossing.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="even">
+<td align="left">Bitterroot.Darby</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a href="BrownTrout_site_Bitterroot_Darby.html">Brown
+trout</a> | <a href="RainbowTrout_site_Bitterroot_Darby.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="odd">
+<td align="left">Blackfoot.Johnsrud</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a href="BrownTrout_site_Blackfoot_Johnsrud.html">Brown
+trout</a> | <a href="RainbowTrout_site_Blackfoot_Johnsrud.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="even">
+<td align="left">Blackfoot.ScottyBrown</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a
+href="BrownTrout_site_Blackfoot_ScottyBrown.html">Brown trout</a> | <a
+href="RainbowTrout_site_Blackfoot_ScottyBrown.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="odd">
+<td align="left">Boulder.B2</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a href="BrownTrout_site_Boulder_B2.html">Brown
+trout</a> | <a href="RainbowTrout_site_Boulder_B2.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="even">
+<td align="left">Madison.Norris</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a href="BrownTrout_site_Madison_Norris.html">Brown
+trout</a> | <a href="RainbowTrout_site_Madison_Norris.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="odd">
+<td align="left">Madison.PineButte</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a href="BrownTrout_site_Madison_PineButte.html">Brown
+trout</a> | <a href="RainbowTrout_site_Madison_PineButte.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="even">
+<td align="left">Missouri.Cascade</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a href="BrownTrout_site_Missouri_Cascade.html">Brown
+trout</a> | <a href="RainbowTrout_site_Missouri_Cascade.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="odd">
+<td align="left">Missouri.Craig</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a href="BrownTrout_site_Missouri_Craig.html">Brown
+trout</a> | <a href="RainbowTrout_site_Missouri_Craig.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="even">
+<td align="left">RockCreek.FishAndGame</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a
+href="BrownTrout_site_RockCreek_FishAndGame.html">Brown trout</a> | <a
+href="RainbowTrout_site_RockCreek_FishAndGame.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="odd">
+<td align="left">Ruby.Vigilante</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+<td align="left"><a href="BrownTrout_site_Ruby_Vigilante.html">Brown
+trout</a></td>
+</tr>
+<tr class="even">
+<td align="left">Shields.ConvictGrade</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a
+href="BrownTrout_site_Shields_ConvictGrade.html">Brown trout</a> | <a
+href="RainbowTrout_site_Shields_ConvictGrade.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="odd">
+<td align="left">Smith.EagleCreek</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a href="BrownTrout_site_Smith_EagleCreek.html">Brown
+trout</a> | <a href="RainbowTrout_site_Smith_EagleCreek.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="even">
+<td align="left">Yellowstone.CorwinSprings</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a
+href="BrownTrout_site_Yellowstone_CorwinSprings.html">Brown trout</a> |
+<a href="RainbowTrout_site_Yellowstone_CorwinSprings.html">Rainbow
+trout</a></td>
+</tr>
+<tr class="odd">
+<td align="left">Yellowstone.MillCreek</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left"><a
+href="BrownTrout_site_Yellowstone_MillCreek.html">Brown trout</a> | <a
+href="RainbowTrout_site_Yellowstone_MillCreek.html">Rainbow
+trout</a></td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>site</em>: the river reach;
+each reach is one population per species.   <em>Brown trout</em>: TRUE =
+this species’ IPM is analysed at this river.   <em>Rainbow trout</em>:
+TRUE = this species’ IPM is analysed at this river.   <em>both</em>:
+TRUE if both species are analysed at this river.   <em>pages</em>: links
+to each species’ page for this river.
+</div>
+</div>
+<div id="within-each-species-across-rivers" class="section level2">
+<h2>3. Within each species: across rivers</h2>
+<p>Each species’ own <strong>Among sites</strong> page holds the full
+synthesis (<a href="BrownTrout_among_sites.html">Brown trout</a>, <a
+href="RainbowTrout_among_sites.html">Rainbow trout</a>). Two summaries
+are brought together here so the species can be read side by side.</p>
+<div id="which-stages-validate-and-how-often" class="section level3">
+<h3>Which stages validate, and how often</h3>
+<table>
+<caption>Populations whose stage curve passes the gate (05), and the
+median CV gain over spawners alone.</caption>
+<colgroup>
+<col width="16%" />
+<col width="26%" />
+<col width="27%" />
+<col width="10%" />
+<col width="18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">species</th>
+<th align="left">stage</th>
+<th align="left">age-year</th>
+<th align="left">validate</th>
+<th align="right">median_cv_gain</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Brown trout</td>
+<td align="left">spawning year</td>
+<td align="left">age-year -1</td>
+<td align="left">3 of 21</td>
+<td align="right">-0.03</td>
+</tr>
+<tr class="even">
+<td align="left">Brown trout</td>
+<td align="left">age-0 year</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="left">2 of 21</td>
+<td align="right">-0.03</td>
+</tr>
+<tr class="odd">
+<td align="left">Brown trout</td>
+<td align="left">age-1 year</td>
+<td align="left">age-year +1</td>
+<td align="left">1 of 21</td>
+<td align="right">-0.03</td>
+</tr>
+<tr class="even">
+<td align="left">Rainbow trout</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="left">0 of 19</td>
+<td align="right">-0.02</td>
+</tr>
+<tr class="odd">
+<td align="left">Rainbow trout</td>
+<td align="left">age-1 year</td>
+<td align="left">age-year +1</td>
+<td align="left">1 of 19</td>
+<td align="right">-0.01</td>
+</tr>
+<tr class="even">
+<td align="left">Rainbow trout</td>
+<td align="left">age-2 year</td>
+<td align="left">age-year +2</td>
+<td align="left">1 of 19</td>
+<td align="right">-0.01</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>species</em>: brown trout or
+rainbow trout; the two have separate IPMs and are analysed separately.  
+<em>stage</em>: the hydrograph year of a cohort’s life the curve is
+fitted to, named by the life stage the cohort is in during that calendar
+year (Methods 2).   <em>age-year</em>: calendar year relative to the
+year the fry emerge (0 = emergence year, -1 the year before, +1 the year
+after); lines the two species up (Methods 14).   <em>validate</em>:
+rivers whose curve for that stage is validated, of those fitted.  
+<em>median_cv_gain</em>: median cv_gain over rivers.
+</div>
+<p>A stage that rarely validates is a statement about how much single
+records can resolve, not that flow does not matter then – the curves
+that do not validate are <em>arithmetic</em> (<a
+href="methods.html#arithmetic">Methods 10</a>), and the pooled models in
+section 5 are where a moderate shared effect shows up.</p>
+</div>
+<div id="do-rivers-respond-alike" class="section level3">
+<h3>Do rivers respond alike?</h3>
+<div class="float">
+<img src="figures/comparison/09_heterogeneity.png"
+alt="River-to-river spread of the seasonal effect (bars) against its Montana-wide size (crosses), each species’ own pooled model." />
+<div class="figcaption">River-to-river spread of the seasonal effect
+(bars) against its Montana-wide size (crosses), each species’ own pooled
+model.</div>
+</div>
+<p>Median river-to-river SD over the Montana-wide seasonal effects:
+Brown trout 0.032 (47% of the median effect size); Rainbow trout 0.041
+(197% of the median effect size). A species whose rivers depart little
+from its Montana-wide answer can be managed from that answer; one whose
+rivers depart a lot needs river-specific curves.</p>
+</div>
+</div>
+<div id="across-species-river-by-river" class="section level2">
+<h2>4. Across species, river by river</h2>
+<div id="do-the-same-stages-validate" class="section level3">
+<h3>Do the same stages validate?</h3>
+<div class="float">
+<img src="figures/comparison/09_gate_concordance.png"
+alt="Gate result per river, species and age-year." />
+<div class="figcaption">Gate result per river, species and
+age-year.</div>
+</div>
+<table>
+<caption>Rivers with both species, by which species’ curve validates at
+that age-year.</caption>
+<thead>
+<tr class="header">
+<th align="left">age-year</th>
+<th align="right">Brown trout only</th>
+<th align="right">neither</th>
+<th align="right">Rainbow trout only</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">2</td>
+<td align="right">17</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">age-year +1</td>
+<td align="right">1</td>
+<td align="right">17</td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>age-year</em>: calendar year
+relative to the year the fry emerge (0 = emergence year, -1 the year
+before, +1 the year after); lines the two species up (Methods 14).  
+<em>Brown trout only</em>: rivers where only the brown trout curve
+validates.   <em>neither</em>: rivers where neither does.   <em>Rainbow
+trout only</em>: rivers where only the rainbow trout curve validates.
+</div>
+</div>
+<div id="the-curves" class="section level3">
+<h3>The curves</h3>
+<div class="float">
+<img src="figures/comparison/09_species_curves.png"
+alt="Both species at every river with both, each fitted alone on the river’s own flow modes." />
+<div class="figcaption">Both species at every river with both, each
+fitted alone on the river’s own flow modes.</div>
+</div>
+<p>Each river’s page shows its own version with the difference and its
+interval (section 10 of the page): Beaverhead.Hildreth (<a
+href="BrownTrout_site_Beaverhead_Hildreth.html">Brown trout</a>, <a
+href="RainbowTrout_site_Beaverhead_Hildreth.html">Rainbow trout</a>);
+BigHole.HogBack (<a href="BrownTrout_site_BigHole_HogBack.html">Brown
+trout</a>, <a href="RainbowTrout_site_BigHole_HogBack.html">Rainbow
+trout</a>); BigHole.Melrose (<a
+href="BrownTrout_site_BigHole_Melrose.html">Brown trout</a>, <a
+href="RainbowTrout_site_BigHole_Melrose.html">Rainbow trout</a>);
+Bighorn.Bighorn (<a href="BrownTrout_site_Bighorn_Bighorn.html">Brown
+trout</a>, <a href="RainbowTrout_site_Bighorn_Bighorn.html">Rainbow
+trout</a>); Bighorn.MallardsLanding (<a
+href="BrownTrout_site_Bighorn_MallardsLanding.html">Brown trout</a>, <a
+href="RainbowTrout_site_Bighorn_MallardsLanding.html">Rainbow
+trout</a>); Bitterroot.BellCrossing (<a
+href="BrownTrout_site_Bitterroot_BellCrossing.html">Brown trout</a>, <a
+href="RainbowTrout_site_Bitterroot_BellCrossing.html">Rainbow
+trout</a>); Bitterroot.Darby (<a
+href="BrownTrout_site_Bitterroot_Darby.html">Brown trout</a>, <a
+href="RainbowTrout_site_Bitterroot_Darby.html">Rainbow trout</a>);
+Blackfoot.Johnsrud (<a
+href="BrownTrout_site_Blackfoot_Johnsrud.html">Brown trout</a>, <a
+href="RainbowTrout_site_Blackfoot_Johnsrud.html">Rainbow trout</a>);
+Blackfoot.ScottyBrown (<a
+href="BrownTrout_site_Blackfoot_ScottyBrown.html">Brown trout</a>, <a
+href="RainbowTrout_site_Blackfoot_ScottyBrown.html">Rainbow trout</a>);
+Boulder.B2 (<a href="BrownTrout_site_Boulder_B2.html">Brown trout</a>,
+<a href="RainbowTrout_site_Boulder_B2.html">Rainbow trout</a>);
+Madison.Norris (<a href="BrownTrout_site_Madison_Norris.html">Brown
+trout</a>, <a href="RainbowTrout_site_Madison_Norris.html">Rainbow
+trout</a>); Madison.PineButte (<a
+href="BrownTrout_site_Madison_PineButte.html">Brown trout</a>, <a
+href="RainbowTrout_site_Madison_PineButte.html">Rainbow trout</a>);
+Missouri.Cascade (<a href="BrownTrout_site_Missouri_Cascade.html">Brown
+trout</a>, <a href="RainbowTrout_site_Missouri_Cascade.html">Rainbow
+trout</a>); Missouri.Craig (<a
+href="BrownTrout_site_Missouri_Craig.html">Brown trout</a>, <a
+href="RainbowTrout_site_Missouri_Craig.html">Rainbow trout</a>);
+RockCreek.FishAndGame (<a
+href="BrownTrout_site_RockCreek_FishAndGame.html">Brown trout</a>, <a
+href="RainbowTrout_site_RockCreek_FishAndGame.html">Rainbow trout</a>);
+Shields.ConvictGrade (<a
+href="BrownTrout_site_Shields_ConvictGrade.html">Brown trout</a>, <a
+href="RainbowTrout_site_Shields_ConvictGrade.html">Rainbow trout</a>);
+Smith.EagleCreek (<a href="BrownTrout_site_Smith_EagleCreek.html">Brown
+trout</a>, <a href="RainbowTrout_site_Smith_EagleCreek.html">Rainbow
+trout</a>); Yellowstone.CorwinSprings (<a
+href="BrownTrout_site_Yellowstone_CorwinSprings.html">Brown trout</a>,
+<a href="RainbowTrout_site_Yellowstone_CorwinSprings.html">Rainbow
+trout</a>); Yellowstone.MillCreek (<a
+href="BrownTrout_site_Yellowstone_MillCreek.html">Brown trout</a>, <a
+href="RainbowTrout_site_Yellowstone_MillCreek.html">Rainbow trout</a>)
+.</p>
+<table>
+<caption>Same curve at this river? Shape correlation, and an approximate
+Wald test on the mode coefficients (the two IPMs are independent, so the
+covariances add). Holm across every river x age-year.</caption>
+<colgroup>
+<col width="24%" />
+<col width="21%" />
+<col width="7%" />
+<col width="9%" />
+<col width="2%" />
+<col width="5%" />
+<col width="8%" />
+<col width="21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">river</th>
+<th align="left">age-year</th>
+<th align="right">shape r</th>
+<th align="right">Wald chi2</th>
+<th align="right">df</th>
+<th align="right">p</th>
+<th align="right">p (Holm)</th>
+<th align="left">warrant</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Beaverhead.Hildreth</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">-0.801</td>
+<td align="right">4.123</td>
+<td align="right">2</td>
+<td align="right">0.127</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Beaverhead.Hildreth</td>
+<td align="left">age-year +1</td>
+<td align="right">-0.560</td>
+<td align="right">6.459</td>
+<td align="right">2</td>
+<td align="right">0.040</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">BigHole.HogBack</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">0.122</td>
+<td align="right">4.593</td>
+<td align="right">3</td>
+<td align="right">0.204</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">BigHole.HogBack</td>
+<td align="left">age-year +1</td>
+<td align="right">-0.972</td>
+<td align="right">0.582</td>
+<td align="right">3</td>
+<td align="right">0.901</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">BigHole.Melrose</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">-0.466</td>
+<td align="right">4.387</td>
+<td align="right">4</td>
+<td align="right">0.356</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">BigHole.Melrose</td>
+<td align="left">age-year +1</td>
+<td align="right">0.007</td>
+<td align="right">2.141</td>
+<td align="right">4</td>
+<td align="right">0.710</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Bighorn.Bighorn</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">0.454</td>
+<td align="right">2.751</td>
+<td align="right">2</td>
+<td align="right">0.253</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Bighorn.Bighorn</td>
+<td align="left">age-year +1</td>
+<td align="right">-0.413</td>
+<td align="right">1.898</td>
+<td align="right">2</td>
+<td align="right">0.387</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Bighorn.MallardsLanding</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">-0.526</td>
+<td align="right">0.981</td>
+<td align="right">2</td>
+<td align="right">0.612</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Bighorn.MallardsLanding</td>
+<td align="left">age-year +1</td>
+<td align="right">0.694</td>
+<td align="right">6.807</td>
+<td align="right">2</td>
+<td align="right">0.033</td>
+<td align="right">1.000</td>
+<td align="left">1 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Bitterroot.BellCrossing</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">-0.998</td>
+<td align="right">0.319</td>
+<td align="right">3</td>
+<td align="right">0.956</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Bitterroot.BellCrossing</td>
+<td align="left">age-year +1</td>
+<td align="right">0.941</td>
+<td align="right">0.081</td>
+<td align="right">3</td>
+<td align="right">0.994</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Bitterroot.Darby</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">0.300</td>
+<td align="right">0.568</td>
+<td align="right">6</td>
+<td align="right">0.997</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Bitterroot.Darby</td>
+<td align="left">age-year +1</td>
+<td align="right">-0.960</td>
+<td align="right">1.763</td>
+<td align="right">6</td>
+<td align="right">0.940</td>
+<td align="right">1.000</td>
+<td align="left">1 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Blackfoot.Johnsrud</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">-0.116</td>
+<td align="right">2.575</td>
+<td align="right">4</td>
+<td align="right">0.631</td>
+<td align="right">1.000</td>
+<td align="left">1 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Blackfoot.Johnsrud</td>
+<td align="left">age-year +1</td>
+<td align="right">0.042</td>
+<td align="right">1.356</td>
+<td align="right">4</td>
+<td align="right">0.852</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Blackfoot.ScottyBrown</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">-0.735</td>
+<td align="right">0.223</td>
+<td align="right">4</td>
+<td align="right">0.994</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Blackfoot.ScottyBrown</td>
+<td align="left">age-year +1</td>
+<td align="right">0.678</td>
+<td align="right">0.070</td>
+<td align="right">4</td>
+<td align="right">0.999</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Boulder.B2</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">-0.805</td>
+<td align="right">0.805</td>
+<td align="right">4</td>
+<td align="right">0.938</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Boulder.B2</td>
+<td align="left">age-year +1</td>
+<td align="right">-0.125</td>
+<td align="right">1.582</td>
+<td align="right">4</td>
+<td align="right">0.812</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Madison.Norris</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">0.871</td>
+<td align="right">0.671</td>
+<td align="right">4</td>
+<td align="right">0.955</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Madison.Norris</td>
+<td align="left">age-year +1</td>
+<td align="right">0.036</td>
+<td align="right">1.381</td>
+<td align="right">4</td>
+<td align="right">0.847</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Madison.PineButte</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">0.989</td>
+<td align="right">0.358</td>
+<td align="right">4</td>
+<td align="right">0.986</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Madison.PineButte</td>
+<td align="left">age-year +1</td>
+<td align="right">-0.150</td>
+<td align="right">1.735</td>
+<td align="right">4</td>
+<td align="right">0.784</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Missouri.Cascade</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">-0.443</td>
+<td align="right">2.329</td>
+<td align="right">4</td>
+<td align="right">0.675</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Missouri.Cascade</td>
+<td align="left">age-year +1</td>
+<td align="right">0.997</td>
+<td align="right">0.233</td>
+<td align="right">4</td>
+<td align="right">0.994</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Missouri.Craig</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">-0.791</td>
+<td align="right">17.566</td>
+<td align="right">4</td>
+<td align="right">0.001</td>
+<td align="right">0.057</td>
+<td align="left">1 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Missouri.Craig</td>
+<td align="left">age-year +1</td>
+<td align="right">-0.234</td>
+<td align="right">0.805</td>
+<td align="right">4</td>
+<td align="right">0.938</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">RockCreek.FishAndGame</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">-0.043</td>
+<td align="right">2.521</td>
+<td align="right">4</td>
+<td align="right">0.641</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">RockCreek.FishAndGame</td>
+<td align="left">age-year +1</td>
+<td align="right">-0.259</td>
+<td align="right">0.793</td>
+<td align="right">4</td>
+<td align="right">0.939</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Shields.ConvictGrade</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">0.404</td>
+<td align="right">2.734</td>
+<td align="right">3</td>
+<td align="right">0.434</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Shields.ConvictGrade</td>
+<td align="left">age-year +1</td>
+<td align="right">-0.416</td>
+<td align="right">0.322</td>
+<td align="right">3</td>
+<td align="right">0.956</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Smith.EagleCreek</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">0.047</td>
+<td align="right">0.417</td>
+<td align="right">3</td>
+<td align="right">0.937</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Smith.EagleCreek</td>
+<td align="left">age-year +1</td>
+<td align="right">-0.950</td>
+<td align="right">2.439</td>
+<td align="right">3</td>
+<td align="right">0.486</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Yellowstone.CorwinSprings</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">0.959</td>
+<td align="right">2.087</td>
+<td align="right">4</td>
+<td align="right">0.720</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Yellowstone.CorwinSprings</td>
+<td align="left">age-year +1</td>
+<td align="right">-0.614</td>
+<td align="right">1.711</td>
+<td align="right">4</td>
+<td align="right">0.789</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="odd">
+<td align="left">Yellowstone.MillCreek</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">-0.549</td>
+<td align="right">2.463</td>
+<td align="right">4</td>
+<td align="right">0.651</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+<tr class="even">
+<td align="left">Yellowstone.MillCreek</td>
+<td align="left">age-year +1</td>
+<td align="right">0.030</td>
+<td align="right">4.096</td>
+<td align="right">4</td>
+<td align="right">0.393</td>
+<td align="right">1.000</td>
+<td align="left">0 of 2 curves validate</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>river</em>: the river reach;
+each reach is one population per species.   <em>age-year</em>: calendar
+year relative to the year the fry emerge (0 = emergence year, -1 the
+year before, +1 the year after); lines the two species up (Methods 14).
+  <em>shape r</em>: correlation over the 365 days between the two
+species’ curves at this river and age-year.   <em>Wald chi2</em>: Wald
+statistic for ‘the two curves are the same’ (approximate: model
+averaging makes coefficients a mixture).   <em>df</em>: degrees of
+freedom of the test: the number of difference terms tested.  
+<em>p</em>: p-value of the test.   <em>p (Holm)</em>: p adjusted (Holm)
+over every river x age-year tested.   <em>warrant</em>: how many of the
+two curves being compared passed the gate; a difference between two
+arithmetic curves is arithmetic too.
+</div>
+<p>The test is approximate: model averaging makes each coefficient a
+mixture of a spike at zero and a slab. And a difference between two
+curves that do not validate is a difference between two pieces of
+arithmetic – the <code>warrant</code> column says how many of the pair
+passed the gate.</p>
+</div>
+<div id="do-the-species-respond-to-the-same-flow-modes-the-same-way"
+class="section level3">
+<h3>Do the species respond to the same flow modes the same way?</h3>
+<div class="float">
+<img src="figures/comparison/09_mode_concordance.png"
+alt="Per-mode effects, one species against the other." />
+<div class="figcaption">Per-mode effects, one species against the
+other.</div>
+</div>
+<p>age-year 0 (emergence): r = -0.06 across 68 river x mode pairs, same
+sign in 56%. age-year +1: r = -0.29 across 68 river x mode pairs, same
+sign in 50%. Each point compares the two species on one flow mode at one
+river – the same shape of year-to-year variation – so agreement here
+does not depend on how the modes are labelled.</p>
+</div>
+</div>
+<div id="across-species-montana-wide" class="section level2">
+<h2>5. Across species, Montana-wide</h2>
+<p>One pooled model over <strong>every population of both
+species</strong>. Both species are put on one set of <strong>joint flow
+modes</strong>, J1, J2, … (10 modes, 88% of flow variation, 21
+hydrographs), built over every river either species is on – not either
+species’ own common modes M1, M2, …, which come from that species’
+rivers only; every population keeps its own intercept, density
+dependence and random flow slopes; and every age-year x mode both
+species have gets a <strong>species-difference term</strong>. The
+difference therefore comes with an interval that already includes how
+much populations vary within a species.</p>
+<div class="float">
+<img src="figures/comparison/09_pooled_lifecycle.png"
+alt="Both species from one joint model (top) and the difference (bottom), 80% incl. IPM uncertainty." />
+<div class="figcaption">Both species from one joint model (top) and the
+difference (bottom), 80% incl. IPM uncertainty.</div>
+</div>
+<table>
+<caption>Joint Wald test that every species-difference term is zero
+(covariance includes IPM uncertainty).</caption>
+<thead>
+<tr class="header">
+<th align="left">model</th>
+<th align="left">age-year</th>
+<th align="right">chi-squared</th>
+<th align="right">df</th>
+<th align="right">p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">D joint modes</td>
+<td align="left">all compared age-years</td>
+<td align="right">18.2817</td>
+<td align="right">20</td>
+<td align="right">0.5689</td>
+</tr>
+<tr class="even">
+<td align="left">D joint modes</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">12.9543</td>
+<td align="right">10</td>
+<td align="right">0.2262</td>
+</tr>
+<tr class="odd">
+<td align="left">D joint modes</td>
+<td align="left">age-year +1</td>
+<td align="right">5.2599</td>
+<td align="right">10</td>
+<td align="right">0.8732</td>
+</tr>
+<tr class="even">
+<td align="left">E seasons</td>
+<td align="left">all compared age-years</td>
+<td align="right">9.8929</td>
+<td align="right">8</td>
+<td align="right">0.2726</td>
+</tr>
+<tr class="odd">
+<td align="left">E seasons</td>
+<td align="left">age-year 0 (emergence)</td>
+<td align="right">8.7685</td>
+<td align="right">4</td>
+<td align="right">0.0672</td>
+</tr>
+<tr class="even">
+<td align="left">E seasons</td>
+<td align="left">age-year +1</td>
+<td align="right">2.4691</td>
+<td align="right">4</td>
+<td align="right">0.6502</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>model</em>: D joint modes =
+the joint model on flow modes J1, J2, …; E seasons = the same with four
+seasons per age-year.   <em>age-year</em>: calendar year relative to the
+year the fry emerge (0 = emergence year, -1 the year before, +1 the year
+after); lines the two species up (Methods 14).   <em>chi-squared</em>:
+Wald statistic that every difference term in the model is zero;
+covariance includes IPM uncertainty.   <em>df</em>: degrees of freedom
+of the test: the number of difference terms tested.   <em>p</em>:
+p-value of the test.
+</div>
+<div id="the-same-life-stage-in-each-species-own-season"
+class="section level3">
+<h3>The same life stage, in each species’ own season</h3>
+<div class="float">
+<img src="figures/comparison/09_pooled_windows.png"
+alt="Effect of a 1-SD wetter life-history window, each species on its own dates." />
+<div class="figcaption">Effect of a 1-SD wetter life-history window,
+each species on its own dates.</div>
+</div>
+<table>
+<caption>Windows both species have. The difference compares the same
+named stage, although it falls in a different season for each
+species.</caption>
+<colgroup>
+<col width="23%" />
+<col width="38%" />
+<col width="8%" />
+<col width="7%" />
+<col width="7%" />
+<col width="15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">window</th>
+<th align="left">species</th>
+<th align="right">effect</th>
+<th align="right">lo 80</th>
+<th align="right">hi 80</th>
+<th align="right">P(direction)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">pre-spawn adults</td>
+<td align="left">Brown trout</td>
+<td align="right">-0.06</td>
+<td align="right">-0.12</td>
+<td align="right">0.00</td>
+<td align="right">0.91</td>
+</tr>
+<tr class="even">
+<td align="left">pre-spawn adults</td>
+<td align="left">Rainbow trout</td>
+<td align="right">-0.01</td>
+<td align="right">-0.06</td>
+<td align="right">0.04</td>
+<td align="right">0.59</td>
+</tr>
+<tr class="odd">
+<td align="left">pre-spawn adults</td>
+<td align="left">Rainbow trout minus brown trout</td>
+<td align="right">0.05</td>
+<td align="right">-0.03</td>
+<td align="right">0.13</td>
+<td align="right">0.80</td>
+</tr>
+<tr class="even">
+<td align="left">spawning</td>
+<td align="left">Brown trout</td>
+<td align="right">0.12</td>
+<td align="right">0.06</td>
+<td align="right">0.17</td>
+<td align="right">1.00</td>
+</tr>
+<tr class="odd">
+<td align="left">spawning</td>
+<td align="left">Rainbow trout</td>
+<td align="right">-0.01</td>
+<td align="right">-0.06</td>
+<td align="right">0.05</td>
+<td align="right">0.56</td>
+</tr>
+<tr class="even">
+<td align="left">spawning</td>
+<td align="left">Rainbow trout minus brown trout</td>
+<td align="right">-0.12</td>
+<td align="right">-0.20</td>
+<td align="right">-0.05</td>
+<td align="right">0.98</td>
+</tr>
+<tr class="odd">
+<td align="left">incubation</td>
+<td align="left">Brown trout</td>
+<td align="right">-0.01</td>
+<td align="right">-0.07</td>
+<td align="right">0.05</td>
+<td align="right">0.56</td>
+</tr>
+<tr class="even">
+<td align="left">incubation</td>
+<td align="left">Rainbow trout</td>
+<td align="right">-0.04</td>
+<td align="right">-0.10</td>
+<td align="right">0.03</td>
+<td align="right">0.78</td>
+</tr>
+<tr class="odd">
+<td align="left">incubation</td>
+<td align="left">Rainbow trout minus brown trout</td>
+<td align="right">-0.03</td>
+<td align="right">-0.12</td>
+<td align="right">0.06</td>
+<td align="right">0.68</td>
+</tr>
+<tr class="even">
+<td align="left">emergence</td>
+<td align="left">Brown trout</td>
+<td align="right">-0.06</td>
+<td align="right">-0.12</td>
+<td align="right">0.01</td>
+<td align="right">0.86</td>
+</tr>
+<tr class="odd">
+<td align="left">emergence</td>
+<td align="left">Rainbow trout</td>
+<td align="right">0.02</td>
+<td align="right">-0.04</td>
+<td align="right">0.09</td>
+<td align="right">0.66</td>
+</tr>
+<tr class="even">
+<td align="left">emergence</td>
+<td align="left">Rainbow trout minus brown trout</td>
+<td align="right">0.08</td>
+<td align="right">-0.02</td>
+<td align="right">0.17</td>
+<td align="right">0.86</td>
+</tr>
+<tr class="odd">
+<td align="left">age-0 summer</td>
+<td align="left">Brown trout</td>
+<td align="right">0.03</td>
+<td align="right">-0.04</td>
+<td align="right">0.09</td>
+<td align="right">0.69</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 summer</td>
+<td align="left">Rainbow trout</td>
+<td align="right">0.02</td>
+<td align="right">-0.03</td>
+<td align="right">0.08</td>
+<td align="right">0.71</td>
+</tr>
+<tr class="odd">
+<td align="left">age-0 summer</td>
+<td align="left">Rainbow trout minus brown trout</td>
+<td align="right">0.00</td>
+<td align="right">-0.09</td>
+<td align="right">0.08</td>
+<td align="right">0.51</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 autumn</td>
+<td align="left">Brown trout</td>
+<td align="right">0.04</td>
+<td align="right">-0.02</td>
+<td align="right">0.09</td>
+<td align="right">0.81</td>
+</tr>
+<tr class="odd">
+<td align="left">age-0 autumn</td>
+<td align="left">Rainbow trout</td>
+<td align="right">0.00</td>
+<td align="right">-0.06</td>
+<td align="right">0.05</td>
+<td align="right">0.53</td>
+</tr>
+<tr class="even">
+<td align="left">age-0 autumn</td>
+<td align="left">Rainbow trout minus brown trout</td>
+<td align="right">-0.04</td>
+<td align="right">-0.12</td>
+<td align="right">0.04</td>
+<td align="right">0.75</td>
+</tr>
+<tr class="odd">
+<td align="left">first winter</td>
+<td align="left">Brown trout</td>
+<td align="right">0.01</td>
+<td align="right">-0.04</td>
+<td align="right">0.07</td>
+<td align="right">0.62</td>
+</tr>
+<tr class="even">
+<td align="left">first winter</td>
+<td align="left">Rainbow trout</td>
+<td align="right">0.03</td>
+<td align="right">-0.03</td>
+<td align="right">0.09</td>
+<td align="right">0.73</td>
+</tr>
+<tr class="odd">
+<td align="left">first winter</td>
+<td align="left">Rainbow trout minus brown trout</td>
+<td align="right">0.02</td>
+<td align="right">-0.07</td>
+<td align="right">0.10</td>
+<td align="right">0.59</td>
+</tr>
+<tr class="even">
+<td align="left">age-1 spring-summer</td>
+<td align="left">Brown trout</td>
+<td align="right">-0.01</td>
+<td align="right">-0.07</td>
+<td align="right">0.05</td>
+<td align="right">0.58</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 spring-summer</td>
+<td align="left">Rainbow trout</td>
+<td align="right">-0.07</td>
+<td align="right">-0.14</td>
+<td align="right">0.00</td>
+<td align="right">0.90</td>
+</tr>
+<tr class="even">
+<td align="left">age-1 spring-summer</td>
+<td align="left">Rainbow trout minus brown trout</td>
+<td align="right">-0.06</td>
+<td align="right">-0.16</td>
+<td align="right">0.04</td>
+<td align="right">0.79</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 autumn</td>
+<td align="left">Brown trout</td>
+<td align="right">0.01</td>
+<td align="right">-0.04</td>
+<td align="right">0.07</td>
+<td align="right">0.64</td>
+</tr>
+<tr class="even">
+<td align="left">age-1 autumn</td>
+<td align="left">Rainbow trout</td>
+<td align="right">0.00</td>
+<td align="right">-0.08</td>
+<td align="right">0.09</td>
+<td align="right">0.51</td>
+</tr>
+<tr class="odd">
+<td align="left">age-1 autumn</td>
+<td align="left">Rainbow trout minus brown trout</td>
+<td align="right">-0.01</td>
+<td align="right">-0.11</td>
+<td align="right">0.09</td>
+<td align="right">0.56</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>window</em>: a life-history
+window (spawning, incubation, …), on each species’ own dates in config.R
+– PLACEHOLDERS until cited.   <em>species</em>: which species the effect
+is for; ‘Rainbow trout minus brown trout’ rows are the difference, with
+its own interval.   <em>effect</em>: change in log(recruits/spawner) for
+a year whose mean flow anomaly over that season or window is 1 SD above
+normal.   <em>lo 80</em>: lower end of the 80% interval; includes IPM
+(between-draw) and model (within-draw and between-model) uncertainty.  
+<em>hi 80</em>: upper end of the 80% interval; includes IPM
+(between-draw) and model (within-draw and between-model) uncertainty.  
+<em>P(direction)</em>: probability the effect has the sign shown (normal
+approximation to its total uncertainty); 0.5 = sign unknown, 0.95 =
+confident about the sign.
+</div>
+</div>
+<div id="season-by-age-year" class="section level3">
+<h3>Season by age-year</h3>
+<div class="float">
+<img src="figures/comparison/09_pooled_seasons.png"
+alt="Seasonal effects per age-year, both species, from the joint seasonal model." />
+<div class="figcaption">Seasonal effects per age-year, both species,
+from the joint seasonal model.</div>
+</div>
+<table>
+<caption>The species difference per season and age-year. Seasons are
+calendar quarters, the same for both species.</caption>
+<colgroup>
+<col width="26%" />
+<col width="8%" />
+<col width="36%" />
+<col width="6%" />
+<col width="6%" />
+<col width="14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">age-year</th>
+<th align="left">season</th>
+<th align="right">Rainbow trout minus brown trout</th>
+<th align="right">lo 80</th>
+<th align="right">hi 80</th>
+<th align="right">P(direction)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">age-year 0 (emergence)</td>
+<td align="left">winter</td>
+<td align="right">0.04</td>
+<td align="right">-0.04</td>
+<td align="right">0.11</td>
+<td align="right">0.73</td>
+</tr>
+<tr class="even">
+<td align="left">age-year 0 (emergence)</td>
+<td align="left">runoff</td>
+<td align="right">0.12</td>
+<td align="right">0.04</td>
+<td align="right">0.21</td>
+<td align="right">0.97</td>
+</tr>
+<tr class="odd">
+<td align="left">age-year 0 (emergence)</td>
+<td align="left">summer</td>
+<td align="right">-0.07</td>
+<td align="right">-0.16</td>
+<td align="right">0.02</td>
+<td align="right">0.83</td>
+</tr>
+<tr class="even">
+<td align="left">age-year 0 (emergence)</td>
+<td align="left">autumn</td>
+<td align="right">-0.13</td>
+<td align="right">-0.23</td>
+<td align="right">-0.03</td>
+<td align="right">0.95</td>
+</tr>
+<tr class="odd">
+<td align="left">age-year +1</td>
+<td align="left">winter</td>
+<td align="right">0.09</td>
+<td align="right">0.00</td>
+<td align="right">0.18</td>
+<td align="right">0.91</td>
+</tr>
+<tr class="even">
+<td align="left">age-year +1</td>
+<td align="left">runoff</td>
+<td align="right">-0.08</td>
+<td align="right">-0.18</td>
+<td align="right">0.01</td>
+<td align="right">0.87</td>
+</tr>
+<tr class="odd">
+<td align="left">age-year +1</td>
+<td align="left">summer</td>
+<td align="right">0.05</td>
+<td align="right">-0.04</td>
+<td align="right">0.13</td>
+<td align="right">0.77</td>
+</tr>
+<tr class="even">
+<td align="left">age-year +1</td>
+<td align="left">autumn</td>
+<td align="right">-0.01</td>
+<td align="right">-0.11</td>
+<td align="right">0.09</td>
+<td align="right">0.54</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>age-year</em>: calendar year
+relative to the year the fry emerge (0 = emergence year, -1 the year
+before, +1 the year after); lines the two species up (Methods 14).  
+<em>season</em>: calendar quarter: winter Jan-Mar, runoff Apr-Jun,
+summer Jul-Sep, autumn Oct-Dec.   <em>Rainbow trout minus brown
+trout</em>: the rainbow trout effect minus the brown trout effect for a
+1-SD wetter season (joint model E).   <em>lo 80</em>: lower end of the
+80% interval; includes IPM (between-draw) and model (within-draw and
+between-model) uncertainty.   <em>hi 80</em>: upper end of the 80%
+interval; includes IPM (between-draw) and model (within-draw and
+between-model) uncertainty.   <em>P(direction)</em>: probability the
+effect has the sign shown (normal approximation to its total
+uncertainty); 0.5 = sign unknown, 0.95 = confident about the sign.
+</div>
+</div>
+<div id="does-knowing-the-species-help-at-a-new-river"
+class="section level3">
+<h3>Does knowing the species help at a new river?</h3>
+<p>Each population is held out in turn, the joint models are refitted on
+the rest, and its flow effect is predicted from the
+<strong>Montana-wide</strong> response alone – what would be used at a
+river with no fish record. The gain is the share of that river’s
+year-to-year variation (after its own density dependence) the borrowed
+response explains. A year-block cross-validation would not answer this:
+with a random slope per population, the shared-response model fits each
+river’s own shape anyway.</p>
+<table>
+<caption>Out-of-population gain of the borrowed flow response. AIC is of
+the full-data model (comparable across these models only).</caption>
+<colgroup>
+<col width="15%" />
+<col width="27%" />
+<col width="10%" />
+<col width="8%" />
+<col width="10%" />
+<col width="18%" />
+<col width="8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">held-out species</th>
+<th align="left">model</th>
+<th align="right">populations</th>
+<th align="right">mean gain</th>
+<th align="right">median gain</th>
+<th align="right">rivers with gain &gt; 0</th>
+<th align="right">AIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Brown trout</td>
+<td align="left">D0 joint modes, one response</td>
+<td align="right">21</td>
+<td align="right">-0.196</td>
+<td align="right">0.119</td>
+<td align="right">15</td>
+<td align="right">2240.017</td>
+</tr>
+<tr class="even">
+<td align="left">Brown trout</td>
+<td align="left">D joint modes, species differ</td>
+<td align="right">21</td>
+<td align="right">-0.277</td>
+<td align="right">0.107</td>
+<td align="right">14</td>
+<td align="right">2245.708</td>
+</tr>
+<tr class="odd">
+<td align="left">Brown trout</td>
+<td align="left">E0 seasons, one response</td>
+<td align="right">21</td>
+<td align="right">-0.097</td>
+<td align="right">0.077</td>
+<td align="right">12</td>
+<td align="right">2247.149</td>
+</tr>
+<tr class="even">
+<td align="left">Brown trout</td>
+<td align="left">E seasons, species differ</td>
+<td align="right">21</td>
+<td align="right">-0.124</td>
+<td align="right">-0.005</td>
+<td align="right">10</td>
+<td align="right">2243.733</td>
+</tr>
+<tr class="odd">
+<td align="left">Rainbow trout</td>
+<td align="left">D0 joint modes, one response</td>
+<td align="right">19</td>
+<td align="right">-0.094</td>
+<td align="right">-0.088</td>
+<td align="right">5</td>
+<td align="right">2240.017</td>
+</tr>
+<tr class="even">
+<td align="left">Rainbow trout</td>
+<td align="left">D joint modes, species differ</td>
+<td align="right">19</td>
+<td align="right">-0.137</td>
+<td align="right">-0.075</td>
+<td align="right">6</td>
+<td align="right">2245.708</td>
+</tr>
+<tr class="odd">
+<td align="left">Rainbow trout</td>
+<td align="left">E0 seasons, one response</td>
+<td align="right">19</td>
+<td align="right">-0.033</td>
+<td align="right">-0.007</td>
+<td align="right">9</td>
+<td align="right">2247.149</td>
+</tr>
+<tr class="even">
+<td align="left">Rainbow trout</td>
+<td align="left">E seasons, species differ</td>
+<td align="right">19</td>
+<td align="right">-0.035</td>
+<td align="right">-0.011</td>
+<td align="right">6</td>
+<td align="right">2243.733</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>held-out species</em>: the
+species of the river held out.   <em>model</em>: D0 / E0 = one response
+shared by both species; D / E = each species its own (modes / seasons).
+  <em>populations</em>: rivers of that species held out in turn.  
+<em>mean gain</em>: mean over held-out rivers of the share of the
+river’s variation (after its own density dependence) explained by the
+flow response borrowed from all other rivers.   <em>median gain</em>:
+median of the same.   <em>rivers with gain &gt; 0</em>: held-out rivers
+where the borrowed response beats no flow at all.   <em>AIC</em>: Akaike
+information criterion of the model fitted to all rivers; comparable only
+among the models in the same table.
+</div>
+<table>
+<caption>Species-specific minus shared response, mean over held-out
+rivers. Positive: the species’ own response transfers better.</caption>
+<colgroup>
+<col width="18%" />
+<col width="40%" />
+<col width="41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">species</th>
+<th align="left">modes</th>
+<th align="left">seasons</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Brown trout</td>
+<td align="left">-0.081 (9 of 21 rivers better)</td>
+<td align="left">-0.027 (11 of 21 rivers better)</td>
+</tr>
+<tr class="even">
+<td align="left">Rainbow trout</td>
+<td align="left">-0.043 (6 of 19 rivers better)</td>
+<td align="left">-0.002 (8 of 19 rivers better)</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>species</em>: brown trout or
+rainbow trout; the two have separate IPMs and are analysed separately.  
+<em>modes</em>: joint-mode models, D minus D0: mean gain over held-out
+rivers of that species, and how many did better with their species’ own
+response.   <em>seasons</em>: the same for the seasonal models, E minus
+E0.
+</div>
+</div>
+</div>
+<div id="freestone-vs-tailwater-in-each-species" class="section level2">
+<h2>6. Freestone vs tailwater, in each species</h2>
+<p>Each species’ own pooled models are refitted with a
+<strong>regime-difference</strong> term (tailwater minus freestone) for
+every stage x flow mode, and tested the same two ways as the species
+difference: a joint Wald test, and holding out each river to ask whether
+its regime’s response predicts it better than one shared response. The
+details are in section 5 of each species’ Among sites page.</p>
+<table>
+<caption>Freestone vs tailwater, per species. Links: each species’ Among
+sites page, section 5.</caption>
+<colgroup>
+<col width="10%" />
+<col width="19%" />
+<col width="19%" />
+<col width="19%" />
+<col width="31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">species</th>
+<th align="left">rivers</th>
+<th align="left">modes: regimes differ?</th>
+<th align="left">seasons: regimes differ?</th>
+<th align="left">held-out rivers better with their regime</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Brown trout</td>
+<td align="left">14 freestone, 7 tailwater</td>
+<td align="left">chi2 36.2, df 30, p 0.2</td>
+<td align="left">chi2 13.3, df 12, p 0.35</td>
+<td align="left">9 of 21 (modes), 10 of 21 (seasons)</td>
+</tr>
+<tr class="even">
+<td align="left">Rainbow trout</td>
+<td align="left">13 freestone, 6 tailwater</td>
+<td align="left">chi2 20.8, df 30, p 0.89</td>
+<td align="left">chi2 13.4, df 12, p 0.34</td>
+<td align="left">7 of 19 (modes), 6 of 19 (seasons)</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>species</em>: brown trout or
+rainbow trout; the two have separate IPMs and are analysed separately.  
+<em>rivers</em>: freestone and tailwater rivers in that species’
+analysis.   <em>modes: regimes differ?</em>: joint Wald test that every
+tailwater-minus-freestone term in the common-mode model (R) is zero.  
+<em>seasons: regimes differ?</em>: the same for the seasonal model (S).
+  <em>held-out rivers better with their regime</em>: rivers, held out in
+turn, whose flow response was predicted better by their regime’s pooled
+response than by one shared response.
+</div>
+<p><a href="BrownTrout_among_sites.html#regime">Brown trout: freestone
+vs tailwater</a> | <a
+href="RainbowTrout_among_sites.html#regime">Rainbow trout: freestone vs
+tailwater</a></p>
+</div>
+<div id="what-this-comparison-cannot-tell-you" class="section level2">
+<h2>7. What this comparison cannot tell you</h2>
+<ul>
+<li><strong>The two IPMs are not built to one specification.</strong>
+Recruits are counted at an age and survey season set by each species’
+model, and the rainbow trout recruit lag is an assumption until
+confirmed (config.R). log(R/S) puts both on a proportional scale, but
+“recruit” can mean a different age.</li>
+<li><strong>Each species against its own spawners only.</strong> Where
+brown and rainbow trout compete for fry habitat, a flow effect on one
+can act through the other’s abundance. Nothing here separates that.</li>
+<li><strong>Whirling disease.</strong> It reached several of these
+rivers in the 1990s and hit rainbow trout far harder than brown trout. A
+decade-scale drop in rainbow recruitment that happens to coincide with a
+run of dry or wet years can look like a flow effect, and 3-year blocks
+do not guard against it. Check each river’s rainbow log(R/S) series for
+a step at the disease’s arrival before reading a rainbow-only effect as
+flow.</li>
+<li><strong>Window dates are placeholders</strong> for both species, so
+the window comparison is provisional until they are replaced with cited
+values.</li>
+<li><strong>Prediction, not causation</strong>, as everywhere on this
+site.</li>
+</ul>
+<p>Every number on this page is in
+<code>output/comparison/tables/derived_stats_species.csv</code>,
+regenerated on each run.</p>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = false;
+    options.smoothScroll = false;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

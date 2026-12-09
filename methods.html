@@ -1,0 +1,4742 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Methods</title>
+
+<script src="site_libs/header-attrs-2.30/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+.tocify-subheader {
+  display: inline;
+}
+.tocify-subheader .tocify-item {
+  font-size: 0.95em;
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Weighted hydrographs</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="methods.html">Methods</a>
+</li>
+<li>
+  <a href="results.html">Results by site</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Among sites
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="BrownTrout_among_sites.html">Brown trout</a>
+    </li>
+    <li>
+      <a href="RainbowTrout_among_sites.html">Rainbow trout</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="species_comparison.html">Species comparison</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Methods</h1>
+<h3 class="subtitle">From one river, to every river, to two species: how
+each curve is estimated, averaged, validated, pooled and compared – and
+why</h3>
+
+</div>
+
+
+<p>The analysis works at three scales, and this page follows them in
+order. Every setting quoted is read from <code>config.R</code> as this
+site was built.</p>
+<table>
+<caption>The three scales.</caption>
+<colgroup>
+<col width="11%" />
+<col width="44%" />
+<col width="23%" />
+<col width="16%" />
+<col width="4%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">scale</th>
+<th align="left">question</th>
+<th align="left">scripts</th>
+<th align="left">on the site</th>
+<th align="left">sections</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">one river, one species</td>
+<td align="left">When in a cohort’s life does flow predict its
+recruitment, at this river?</td>
+<td align="left">01-05 (08 and 08b for figures and release windows)</td>
+<td align="left">Results by site</td>
+<td align="left">1-10</td>
+</tr>
+<tr class="even">
+<td align="left">all rivers, one species</td>
+<td align="left">Which of those answers are shared across Montana, and
+do freestone and tailwater rivers differ?</td>
+<td align="left">06, 07, 07b, 08b</td>
+<td align="left">Among sites (one page per species)</td>
+<td align="left">11-13</td>
+</tr>
+<tr class="odd">
+<td align="left">two species</td>
+<td align="left">Does the same water act differently on brown and
+rainbow trout?</td>
+<td align="left">09</td>
+<td align="left">Species comparison</td>
+<td align="left">14-16</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>scale</em>: the unit the
+question is asked about.   <em>question</em>: what that scale answers.  
+<em>scripts</em>: the scripts in R/ that do it.   <em>on the site</em>:
+where its results are.   <em>sections</em>: the sections of this page
+that describe it.
+</div>
+<p>Every script runs once per species (<code>RUN_ALL.R</code> loops over
+<code>CFG$species_run</code>) except 09, which runs once both species
+are done.</p>
+<div id="part-i-one-river-one-species" class="section level1">
+<h1>Part I – one river, one species</h1>
+<div id="response" class="section level2">
+<h2>1. The response: log(recruits/spawner) from the null IPM</h2>
+<p>The response is <code>log(R_t / S_(t-L))</code>: recruits counted in
+year <em>t</em> over the spawners of the year they were spawned,
+<em>L</em> = the species’ recruit lag. Both come from the posterior of
+that species’ <strong>flow-naive</strong> integrated population
+model.</p>
+<ul>
+<li><strong>Why the null IPM.</strong> The flow-informed IPM’s
+abundances already contain the flow effect it estimated. Regressing them
+on flow would put flow on both sides and bias the result toward finding
+an effect.</li>
+<li><strong>Why every posterior draw.</strong> The IPM is uncertain
+about each year’s abundance. Carrying the draws (up to 20000, thinned on
+a fixed, evenly spaced grid) puts that uncertainty in every interval on
+this site. The grid is deterministic – no random seed – so survival draw
+<em>i</em> (section 9) is the same posterior sample as recruitment draw
+<em>i</em>.</li>
+<li><strong>Calendar years are read, not assumed.</strong> They come
+from the IPM’s parameter CSV and must match the posterior’s column
+count, or 01 stops: a wrong start year would shift every lag by a year
+and nothing downstream would look wrong.</li>
+<li><strong>Stock.</strong> NAdults (adult numbers; the IPM’s own Ricker
+uses adult biomass, <code>BAdults</code>). Spawner draws at or below
+zero are floored at one fish before taking logs, and counted.</li>
+</ul>
+<table>
+<caption>The response, as built, per species.</caption>
+<thead>
+<tr class="header">
+<th align="left">Setting</th>
+<th align="left">Brown trout</th>
+<th align="left">Rainbow trout</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">recruit lag (years)</td>
+<td align="left">3</td>
+<td align="left">3</td>
+</tr>
+<tr class="even">
+<td align="left">stock node</td>
+<td align="left">NAdults</td>
+<td align="left">NAdults</td>
+</tr>
+<tr class="odd">
+<td align="left">posterior draws used (max)</td>
+<td align="left">20000</td>
+<td align="left">20000</td>
+</tr>
+<tr class="even">
+<td align="left">rivers built</td>
+<td align="left">23</td>
+<td align="left">20</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>Setting</em>: the setting.  
+<em>Brown trout</em>: the value used for that species.   <em>Rainbow
+trout</em>: the value used for that species.
+</div>
+</div>
+<div id="stages" class="section level2">
+<h2>2. Several hydrograph years per cohort</h2>
+<p>A cohort counted as recruits lived through several hydrographs first,
+each touching a different part of its life. Every river is fitted at
+<strong>every</strong> one of them, called stages and named for the life
+stage the cohort is in during that calendar year. The stages differ by
+species because the two spawn in opposite seasons: a brown trout cohort
+spawns in autumn and emerges the next spring, so spawning and emergence
+fall in different calendar years; a rainbow trout cohort spawns,
+incubates and emerges within one spring and summer.</p>
+<table>
+<caption>Life stages per species (CFG$species in config.R).</caption>
+<colgroup>
+<col width="8%" />
+<col width="13%" />
+<col width="15%" />
+<col width="5%" />
+<col width="56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">species</th>
+<th align="left">stage</th>
+<th align="right">years before recruitment</th>
+<th align="right">age-year</th>
+<th align="left">what flow could act on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Brown trout</td>
+<td align="left">spawning year</td>
+<td align="right">3</td>
+<td align="right">-1</td>
+<td align="left">adult access, redd-site choice, start of incubation
+(Oct-Dec)</td>
+</tr>
+<tr class="even">
+<td align="left">Brown trout</td>
+<td align="left">age-0 year</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="left">incubation into spring, emergence, first-summer
+rearing, displacement, first winter</td>
+</tr>
+<tr class="odd">
+<td align="left">Brown trout</td>
+<td align="left">age-1 year</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="left">second summer and winter; habitat shifts with size</td>
+</tr>
+<tr class="even">
+<td align="left">Rainbow trout</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td align="left">pre-spawn adults, spawning and incubation during
+runoff, emergence, first summer and autumn</td>
+</tr>
+<tr class="odd">
+<td align="left">Rainbow trout</td>
+<td align="left">age-1 year</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="left">first winter, second summer; habitat shifts with
+size</td>
+</tr>
+<tr class="even">
+<td align="left">Rainbow trout</td>
+<td align="left">age-2 year</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td align="left">second winter and third summer, the year before being
+counted</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>species</em>: brown trout or
+rainbow trout; the two have separate IPMs and are analysed separately.  
+<em>stage</em>: the hydrograph year of a cohort’s life the curve is
+fitted to, named by the life stage the cohort is in during that calendar
+year (Methods 2).   <em>years before recruitment</em>: the lag: calendar
+years from that hydrograph to the year the recruits are counted.  
+<em>age-year</em>: calendar year relative to the year the fry emerge (0
+= emergence year, -1 the year before, +1 the year after); lines the two
+species up (Methods 14).   <em>what flow could act on</em>: the life
+events that fall in that calendar year for that species.
+</div>
+<ul>
+<li><strong>Why every stage, not the IPM’s selected lag.</strong> The
+IPM picked one lag per river on summer flow alone, and many rivers had
+small differences between lags. Fitting every stage on the whole
+hydrograph tests the IPM’s choice rather than assuming it; it is kept as
+a label (<code>*</code> in the tables) and compared on each Among sites
+page (<a href="BrownTrout_among_sites.html">Brown trout</a>, <a
+href="RainbowTrout_among_sites.html">Rainbow trout</a>).</li>
+<li><strong>The same recruit years for every stage.</strong> Only
+recruit years with a complete hydrograph for every stage are used, so
+differences between stage curves are about timing, not about which years
+happened to be available.</li>
+<li><strong>Calendar years.</strong> Each stage is a calendar year (1
+January - 31 December), because that is how managers read a hydrograph.
+The cost is that brown trout incubation (December to March) is split
+across two stages; the figures lay the stages end to end on one
+<strong>life-cycle axis</strong> so it reads as one stretch. Fitted one
+stage at a time, neighbouring stages partly echo each other when wet
+years follow wet years; the pooled models (section 12) fit the stages
+jointly.</li>
+</ul>
+</div>
+<div id="standardize" class="section level2">
+<h2>3. Standardizing the hydrograph</h2>
+<p>Daily discharge becomes one 365-day curve of anomalies per calendar
+year, in three steps whose order matters:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Logs</strong>, because discharge is multiplicative: 50 cfs
+means something different in April and in September.</li>
+<li><strong>Subtract that day’s mean across years</strong>, so a
+positive value means “wetter than this date usually is”, not “it is
+June”. Otherwise the curve would spend itself fighting the seasonal
+cycle.</li>
+<li><strong>Divide by one standard deviation for the whole
+record</strong>, not each day’s own. Per-day scaling would make a 2%
+wobble in a steady January week count as much as a doubling in
+June.</li>
+</ol>
+<p>Only complete calendar years are used. Day 366 is dropped, so in leap
+years days after 28 February sit one day later than in other years –
+negligible at the resolution these curves can support. A “1-SD wetter”
+day therefore means one standard deviation of <strong>that river’s
+own</strong> log anomaly; the same number is a smaller change in cfs at
+a steady tailwater than at a snowmelt freestone.</p>
+<ol start="4" style="list-style-type: decimal">
+<li><strong>Smooth each year’s curve</strong>
+(<code>CFG$fitting$flow_smooth_basis</code>, 52 B-spline functions,
+about one per week). Each standardized curve is projected onto the same
+B-spline basis, which removes day-to-day noise before the flow modes are
+found. <em>Why:</em> that noise carries nothing a 30-40-year fish record
+can use, but it made the flow modes, β(t) and every figure built from
+them jagged. The SD in step 3 is taken <em>before</em> smoothing, so “+1
+SD” keeps its meaning, and the seasonal anchor (section 6) uses the days
+as recorded. <em>Cost:</em> features shorter than about a week cannot
+appear in β(t) – they could not be resolved anyway. Setting it to
+<code>NULL</code> turns it off; compare gate verdicts with and without
+before relying on either.</li>
+</ol>
+</div>
+<div id="modes" class="section level2">
+<h2>4. Each river’s flow modes</h2>
+<p>365 daily coefficients cannot be estimated from a few decades of
+recruitment. The hydrographs supply the constraint: they are smooth and
+strongly autocorrelated, so a handful of <strong>flow modes</strong>
+describe nearly all of how one year’s hydrograph differs from another’s.
+A flow mode is a functional principal component (FPC) of the river’s
+[years x 365 days] anomaly matrix: a shape over the year (the loading,
+<code>phi_k(t)</code>) and, for every year, a score saying how much of
+that shape the year had.</p>
+<p><strong>Numbering – “flow mode k” and “FPCk” are the same
+thing.</strong> At each river the modes are numbered by the share of
+<em>that river’s</em> year-to-year flow variation they carry: FPC1 the
+most, FPC2 the next, and so on. The numbers are per river: FPC2 at one
+river is a different shape from FPC2 at another. Two other sets of modes
+are used later and named differently so they cannot be confused:
+<strong>M1, M2, …</strong> are one species’ common modes across all its
+rivers (section 11), and <strong>J1, J2, …</strong> are the joint modes
+across both species’ rivers (section 16).</p>
+<ul>
+<li><strong>One basis per river, from the whole flow record.</strong>
+Every complete flow year is used, and no fish data, so the modes cannot
+carry the response into the cross-validation. All stages at a river are
+read against the same modes, so “FPC2 matters in the age-0 year but not
+the spawning year” is a statement about one shape.</li>
+<li><strong>Sign.</strong> Each mode is oriented so its loadings sum to
+a positive number: a positive score is a year with more water than usual
+over the days the mode weights. Effects do not depend on this; only the
+reading of scores does.</li>
+<li><strong>How many.</strong> Modes are kept until together they carry
+90% of the flow variation, <strong>and</strong> each kept mode must
+carry at least 2 years’ worth of it (with <em>n</em> flow years,
+<code>100 x 2 / n</code> percent), at most 20. A mode weaker than two
+years’ worth is a pattern a couple of unusual years could produce alone.
+The floor scales with record length, so a short record gets a stricter
+one. If the fish record is too short for the river’s K modes (fewer than
+K + 4 recruit years), only the leading modes are used.</li>
+</ul>
+<table>
+<caption>Modes per river (the same for both species). Where ‘K above
+floor’ &lt; ‘K at target’, the floor decided.</caption>
+<colgroup>
+<col width="27%" />
+<col width="11%" />
+<col width="11%" />
+<col width="10%" />
+<col width="10%" />
+<col width="12%" />
+<col width="14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">site</th>
+<th align="right">flow years</th>
+<th align="right">modes kept</th>
+<th align="right">floor (%)</th>
+<th align="right">% carried</th>
+<th align="right">K at target</th>
+<th align="right">K above floor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Beaverhead.FishAndGame</td>
+<td align="right">23</td>
+<td align="right">2</td>
+<td align="right">8.7</td>
+<td align="right">80.5</td>
+<td align="right">5</td>
+<td align="right">2</td>
+</tr>
+<tr class="even">
+<td align="left">Beaverhead.Hildreth</td>
+<td align="right">46</td>
+<td align="right">2</td>
+<td align="right">4.3</td>
+<td align="right">87.1</td>
+<td align="right">3</td>
+<td align="right">2</td>
+</tr>
+<tr class="odd">
+<td align="left">BigHole.HogBack</td>
+<td align="right">28</td>
+<td align="right">3</td>
+<td align="right">7.1</td>
+<td align="right">73.2</td>
+<td align="right">8</td>
+<td align="right">3</td>
+</tr>
+<tr class="even">
+<td align="left">BigHole.Melrose</td>
+<td align="right">46</td>
+<td align="right">4</td>
+<td align="right">4.3</td>
+<td align="right">74.2</td>
+<td align="right">11</td>
+<td align="right">4</td>
+</tr>
+<tr class="odd">
+<td align="left">Bighorn.Bighorn</td>
+<td align="right">31</td>
+<td align="right">2</td>
+<td align="right">6.5</td>
+<td align="right">84.4</td>
+<td align="right">4</td>
+<td align="right">2</td>
+</tr>
+<tr class="even">
+<td align="left">Bighorn.MallardsLanding</td>
+<td align="right">38</td>
+<td align="right">2</td>
+<td align="right">5.3</td>
+<td align="right">82.6</td>
+<td align="right">4</td>
+<td align="right">2</td>
+</tr>
+<tr class="odd">
+<td align="left">Bitterroot.BellCrossing</td>
+<td align="right">37</td>
+<td align="right">3</td>
+<td align="right">5.4</td>
+<td align="right">87.4</td>
+<td align="right">4</td>
+<td align="right">3</td>
+</tr>
+<tr class="even">
+<td align="left">Bitterroot.Darby</td>
+<td align="right">46</td>
+<td align="right">6</td>
+<td align="right">4.3</td>
+<td align="right">75.0</td>
+<td align="right">14</td>
+<td align="right">6</td>
+</tr>
+<tr class="odd">
+<td align="left">Blackfoot.Johnsrud</td>
+<td align="right">46</td>
+<td align="right">4</td>
+<td align="right">4.3</td>
+<td align="right">74.3</td>
+<td align="right">11</td>
+<td align="right">4</td>
+</tr>
+<tr class="even">
+<td align="left">Blackfoot.ScottyBrown</td>
+<td align="right">46</td>
+<td align="right">4</td>
+<td align="right">4.3</td>
+<td align="right">74.3</td>
+<td align="right">11</td>
+<td align="right">4</td>
+</tr>
+<tr class="odd">
+<td align="left">Boulder.B2</td>
+<td align="right">46</td>
+<td align="right">4</td>
+<td align="right">4.3</td>
+<td align="right">72.0</td>
+<td align="right">12</td>
+<td align="right">4</td>
+</tr>
+<tr class="even">
+<td align="left">Madison.Norris</td>
+<td align="right">46</td>
+<td align="right">4</td>
+<td align="right">4.3</td>
+<td align="right">76.1</td>
+<td align="right">10</td>
+<td align="right">4</td>
+</tr>
+<tr class="odd">
+<td align="left">Madison.PineButte</td>
+<td align="right">45</td>
+<td align="right">4</td>
+<td align="right">4.4</td>
+<td align="right">82.6</td>
+<td align="right">7</td>
+<td align="right">4</td>
+</tr>
+<tr class="even">
+<td align="left">Madison.Varney</td>
+<td align="right">14</td>
+<td align="right">2</td>
+<td align="right">14.3</td>
+<td align="right">74.9</td>
+<td align="right">5</td>
+<td align="right">2</td>
+</tr>
+<tr class="odd">
+<td align="left">Missouri.Cascade</td>
+<td align="right">46</td>
+<td align="right">4</td>
+<td align="right">4.3</td>
+<td align="right">89.4</td>
+<td align="right">5</td>
+<td align="right">4</td>
+</tr>
+<tr class="even">
+<td align="left">Missouri.Craig</td>
+<td align="right">46</td>
+<td align="right">4</td>
+<td align="right">4.3</td>
+<td align="right">89.4</td>
+<td align="right">5</td>
+<td align="right">4</td>
+</tr>
+<tr class="odd">
+<td align="left">RockCreek.FishAndGame</td>
+<td align="right">46</td>
+<td align="right">4</td>
+<td align="right">4.3</td>
+<td align="right">70.3</td>
+<td align="right">13</td>
+<td align="right">4</td>
+</tr>
+<tr class="even">
+<td align="left">Ruby.SilverSprings</td>
+<td align="right">10</td>
+<td align="right">1</td>
+<td align="right">20.0</td>
+<td align="right">58.3</td>
+<td align="right">4</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">Ruby.Vigilante</td>
+<td align="right">46</td>
+<td align="right">4</td>
+<td align="right">4.3</td>
+<td align="right">74.1</td>
+<td align="right">10</td>
+<td align="right">4</td>
+</tr>
+<tr class="even">
+<td align="left">Shields.ConvictGrade</td>
+<td align="right">46</td>
+<td align="right">3</td>
+<td align="right">4.3</td>
+<td align="right">73.8</td>
+<td align="right">10</td>
+<td align="right">3</td>
+</tr>
+<tr class="odd">
+<td align="left">Smith.EagleCreek</td>
+<td align="right">29</td>
+<td align="right">3</td>
+<td align="right">6.9</td>
+<td align="right">76.9</td>
+<td align="right">9</td>
+<td align="right">3</td>
+</tr>
+<tr class="even">
+<td align="left">Yellowstone.CorwinSprings</td>
+<td align="right">46</td>
+<td align="right">4</td>
+<td align="right">4.3</td>
+<td align="right">79.8</td>
+<td align="right">7</td>
+<td align="right">4</td>
+</tr>
+<tr class="odd">
+<td align="left">Yellowstone.MillCreek</td>
+<td align="right">46</td>
+<td align="right">4</td>
+<td align="right">4.3</td>
+<td align="right">78.5</td>
+<td align="right">8</td>
+<td align="right">4</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>site</em>: the river reach;
+each reach is one population per species.   <em>flow years</em>:
+complete calendar years of daily flow (all 365 days).   <em>modes
+kept</em>: K, the number of flow modes retained for that river (Methods
+4).   <em>floor (%)</em>: the minimum share of flow variation a mode
+must carry to be kept: 2 years’ worth, 100 x 2 / flow years.   <em>%
+carried</em>: share of the river’s flow variation the kept modes carry
+together.   <em>K at target</em>: modes needed to reach 90% of flow
+variation.   <em>K above floor</em>: modes that individually clear the
+floor; K is the smaller of the two.
+</div>
+<p><strong>The objection, stated plainly.</strong> Modes are ranked by
+variance in the <em>predictor</em>, without reference to the response,
+so a low-variance mode that carries the real biological signal is
+discarded before it is ever tested (the standard critique of
+principal-component regression; Jolliffe 1982, <em>Applied
+Statistics</em> 31:300-303). The floor makes this sharper in a
+predictable place: on a regulated river autumn flow varies little from
+year to year, so the mode carrying it is small and the first one removed
+– and autumn is when brown trout spawn. A flat spawning-season curve at
+a tailwater is what the estimator would produce whether or not autumn
+flow matters there. Rainbow trout spawn and incubate in spring, when
+flow varies most, so the asymmetry runs the other way. Two checks do not
+use the modes: the penalized spline (section 8) and the seasonal anchor
+(section 6). Where they show an effect the mode curve does not, believe
+them.</p>
+</div>
+<div id="averaging" class="section level2">
+<h2>5. Model averaging, step by step</h2>
+<p>For each river and stage, the model is</p>
+<p><span class="math display">\[\log(R_t/S_{t-L}) = a + c\,S_z +
+\sum_{k=1}^{K} b_k\,\mathrm{score}_k(\text{flow year}) + \varepsilon_t,
+\qquad \beta(t) = \sum_k b_k\,\phi_k(t)\]</span></p>
+<p>with <code>S_z</code> the standardized spawner abundance. β(t) is the
+<strong>weighted hydrograph</strong>: the change in log(R/S) for a day
+one SD wetter than usual. The b_k are not taken from the one model with
+all K modes; they are averaged over many models, in these steps:</p>
+<ol style="list-style-type: decimal">
+<li><strong>The response for choosing models.</strong> The posterior
+mean of log(R/S) for each year, and the posterior median spawner
+abundance, standardized. <em>Why:</em> the set of models has to be
+chosen once. Choosing it separately for every posterior draw would make
+the model set itself random and cost a thousand times as much; holding
+it fixed is the same logic as using one smoothing parameter for every
+draw.</li>
+<li><strong>The candidates.</strong> Every subset of the K modes with at
+most 5 modes, each with spawner abundance included
+(<code>MuMIn::dredge</code>, stock fixed in every model). <em>Why the
+cap:</em> there are 2^K subsets (K = 14: 16,384 models; K = 20: a
+million), and with 30-40 recruit years a model with six or more modes
+almost never lands within 4 AICc of the best. (<code>dredge</code>
+counts the fixed stock term in its size limit, so the code asks for 5 +
+1.)</li>
+<li><strong>Ranking.</strong> By AICc, Akaike’s criterion with the
+small-sample correction, because years per parameter are few.</li>
+<li><strong>Which models are kept.</strong> Those within <strong>4
+AICc</strong> of the best. Their Akaike weights,
+<code>w_m = exp(-delta_m / 2)</code>, are renormalized to sum to 1.
+<em>Why 4:</em> models within about 2 have substantial support and those
+beyond about 7 have little (Burnham and Anderson 2002); 4 keeps every
+model with non-trivial support without averaging in ones the data
+reject. It is a choice, and worth one sensitivity run (2 and 6).</li>
+<li><strong>The full (zero-filled) average.</strong> Mode k’s
+coefficient is <code>b_k = sum_m w_m b_(m,k)</code>, with
+<code>b_(m,k) = 0</code> in models that leave mode k out. <em>Why not
+the conditional average</em> (averaging only over models that contain
+k): that inflates a mode the data rarely select, because it ignores
+every model that left it out. The full average shrinks a weakly
+supported mode toward zero in proportion to its support – a gentler,
+more honest version of choosing modes by hand. Because β(t) is linear in
+b, the averaged curve is exactly the weighted sum of the kept models’
+curves.</li>
+<li><strong>Every posterior draw.</strong> Within one model the design
+matrix (flow scores and stock) is the same for every draw; only the
+response changes. So each kept model’s coefficients for all draws come
+from one matrix product, <code>B = (X'X)^-1 X'Y</code>, and the averaged
+draws are <code>sum_m w_m B_m</code>. Exact, and costs no more than one
+fit.</li>
+<li><strong>Uncertainty, in three parts.</strong> The covariance of the
+averaged coefficients is
+<ul>
+<li><strong>between draws</strong>: their covariance across posterior
+draws – how unsure the IPM is about abundance; plus</li>
+<li><strong>within a draw</strong>:
+<code>sum_m w_m [V_m + (b_m - b)(b_m - b)']</code> – each kept model’s
+own sampling covariance (scaled to the residual variance averaged over
+draws), plus the spread <em>between</em> the kept models. This is
+Burnham and Anderson’s unconditional variance, kept as a full matrix so
+the band on β(t) can be built from it.</li>
+</ul></li>
+<li><strong>From coefficients to the curve.</strong>
+<code>beta(t) = Phi b</code>; its standard error is the square root of
+the diagonal of <code>Phi V Phi'</code>, and the band is +/- 1.28 SE –
+an 80% interval (<code>CFG$intervals</code>), as on every recruitment
+figure and table. The site pages also draw each mode’s piece,
+<code>b_k phi_k(t)</code>, so a feature of the curve can be traced to
+the mode that makes it.</li>
+<li><strong>What is reported per mode.</strong> The <em>effect per
+SD</em> (b_k times the SD of the mode’s score – comparable across
+modes), its 80% interval, the <strong>importance</strong> <em>w</em>
+(the summed weight of kept models that include the mode; near 1 = every
+plausible model uses it, but it is not a p-value), and
+<strong>P(direction)</strong>, the probability of the sign shown from a
+normal approximation. For a mode with low <em>w</em> the averaged
+coefficient is mostly a spike at zero, so read <em>w</em>, not the
+narrow band.</li>
+</ol>
+<p>What is and is not averaged: the recruitment curves (03), the adult
+survival curves (04, the same steps without the stock term) and the
+flow-mode form inside every cross-validation fold (05) are averaged. The
+seasonal anchor is <strong>not</strong>: it is the pre-registered test,
+and letting AICc drop seasons from it would undo that. The pooled models
+(07, 07b, 09) do not average either; they shrink by random effects
+instead (section 12).</p>
+</div>
+<div id="seasonal" class="section level2">
+<h2>6. The seasonal anchor</h2>
+<p>The low-resolution, pre-registered version of the same question: four
+calendar seasons (winter Jan-Mar, runoff Apr-Jun, summer Jul-Sep, autumn
+Oct-Dec), the mean anomaly of each, standardized within the river, in
+every stage year, plus stock. Nothing is chosen from the data. A
+seasonal model is a weighted hydrograph constrained to be flat within
+each season, so the framework can <em>test</em> whether a seasonal
+covariate was looking in the right place.</p>
+</div>
+<div id="gate" class="section level2">
+<h2>7. The gate</h2>
+<p>β(t) always comes out of the arithmetic. The gate decides whether it
+means anything, separately for <strong>every life stage at every
+river</strong>. A stage passes when <strong>both</strong> hold:</p>
+<ol style="list-style-type: decimal">
+<li><strong>It predicts years the model did not see:
+<code>cv_gain</code> &gt; 0.</strong> Folds hold out runs of 3
+consecutive recruit years, each predicted by a model fitted to the rest;
+<code>r2_blocked</code> is the R-squared of those predictions, and
+<code>cv_gain</code> is it minus the same for spawners alone – what flow
+adds beyond density dependence. <em>Why blocks:</em> hydrographs and
+recruitment are both autocorrelated, so leaving out single years lets
+the model half-recognize a test year from its neighbours. <em>Why the
+whole averaging step inside every fold:</em> choosing the modes on all
+years and then cross-validating would let the test years into the
+choice.</li>
+<li><strong>It beats chance alignment: <code>p_adj</code> &lt;=
+0.1.</strong> The fish record (response and stock together) is slid
+against the flow record by every possible circular shift, and by every
+shift of the time-reversed record – 2n - 1 wrong alignments that keep
+each series’ own autocorrelation, unlike a random shuffle.
+<code>p_value</code> is the share of them whose in-sample R-squared is
+at least the real one. The statistic is the model with all K modes, not
+the averaged one: the null hypothesis (“no association between this
+stage’s flow and recruitment”) is the same, and re-averaging 2n - 1
+times would multiply 05’s run time about sevenfold. <code>p_adj</code>
+is Holm-adjusted across the stages tried at the river (survival:
+multiplied by the lags tried). <strong><code>p_floor</code></strong> is
+the smallest <code>p_adj</code> that many years can produce; the
+reversed shifts halve it, which makes a 15-year record testable.</li>
+</ol>
+<p>Two tests because each covers the other’s blind spot: a flexible
+model can predict held-out blocks by luck on a short record (the
+permutation catches it), and a model can beat chance in sample while
+failing out of sample (the CV catches that).</p>
+<div id="the-gate-every-river-and-stage" class="section level3 tabset">
+<h3 class="tabset">The gate, every river and stage</h3>
+<div id="brown-trout" class="section level4">
+<h4>Brown trout</h4>
+<table>
+<caption>Flow-mode form. cv_gain and p_adj decide; verdict says
+why.</caption>
+<colgroup>
+<col width="17%" />
+<col width="9%" />
+<col width="5%" />
+<col width="8%" />
+<col width="7%" />
+<col width="11%" />
+<col width="5%" />
+<col width="5%" />
+<col width="4%" />
+<col width="5%" />
+<col width="6%" />
+<col width="12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">site</th>
+<th align="left">stage</th>
+<th align="right">n_years</th>
+<th align="right">r2_insample</th>
+<th align="right">r2_blocked</th>
+<th align="right">r2_blocked_stock</th>
+<th align="right">cv_gain</th>
+<th align="right">p_value</th>
+<th align="right">p_adj</th>
+<th align="right">p_floor</th>
+<th align="left">verdict</th>
+<th align="right">cor_fpc_penalized</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Beaverhead.FishAndGame</td>
+<td align="left">spawning year</td>
+<td align="right">18</td>
+<td align="right">0.462</td>
+<td align="right">-0.607</td>
+<td align="right">-0.378</td>
+<td align="right">-0.229</td>
+<td align="right">0.111</td>
+<td align="right">0.250</td>
+<td align="right">0.083</td>
+<td align="left">overfit</td>
+<td align="right">0.912</td>
+</tr>
+<tr class="even">
+<td align="left">Beaverhead.FishAndGame</td>
+<td align="left">age-0 year</td>
+<td align="right">18</td>
+<td align="right">0.371</td>
+<td align="right">-0.374</td>
+<td align="right">-0.378</td>
+<td align="right">0.004</td>
+<td align="right">0.167</td>
+<td align="right">0.250</td>
+<td align="right">0.083</td>
+<td align="left">weak</td>
+<td align="right">0.091</td>
+</tr>
+<tr class="odd">
+<td align="left">Beaverhead.FishAndGame</td>
+<td align="left">age-1 year</td>
+<td align="right">18</td>
+<td align="right">0.539</td>
+<td align="right">0.126</td>
+<td align="right">-0.378</td>
+<td align="right">0.505</td>
+<td align="right">0.083</td>
+<td align="right">0.250</td>
+<td align="right">0.083</td>
+<td align="left">weak</td>
+<td align="right">0.769</td>
+</tr>
+<tr class="even">
+<td align="left">Beaverhead.Hildreth</td>
+<td align="left">spawning year</td>
+<td align="right">41</td>
+<td align="right">0.193</td>
+<td align="right">-0.145</td>
+<td align="right">-0.039</td>
+<td align="right">-0.106</td>
+<td align="right">0.329</td>
+<td align="right">0.561</td>
+<td align="right">0.037</td>
+<td align="left">overfit</td>
+<td align="right">-0.619</td>
+</tr>
+<tr class="odd">
+<td align="left">Beaverhead.Hildreth</td>
+<td align="left">age-0 year</td>
+<td align="right">41</td>
+<td align="right">0.200</td>
+<td align="right">-0.113</td>
+<td align="right">-0.039</td>
+<td align="right">-0.074</td>
+<td align="right">0.280</td>
+<td align="right">0.561</td>
+<td align="right">0.037</td>
+<td align="left">overfit</td>
+<td align="right">-0.514</td>
+</tr>
+<tr class="even">
+<td align="left">Beaverhead.Hildreth</td>
+<td align="left">age-1 year</td>
+<td align="right">41</td>
+<td align="right">0.270</td>
+<td align="right">-0.073</td>
+<td align="right">-0.039</td>
+<td align="right">-0.033</td>
+<td align="right">0.049</td>
+<td align="right">0.146</td>
+<td align="right">0.037</td>
+<td align="left">overfit</td>
+<td align="right">0.583</td>
+</tr>
+<tr class="odd">
+<td align="left">BigHole.HogBack</td>
+<td align="left">spawning year</td>
+<td align="right">23</td>
+<td align="right">0.458</td>
+<td align="right">0.150</td>
+<td align="right">0.177</td>
+<td align="right">-0.027</td>
+<td align="right">0.500</td>
+<td align="right">1.000</td>
+<td align="right">0.065</td>
+<td align="left">overfit</td>
+<td align="right">0.105</td>
+</tr>
+<tr class="even">
+<td align="left">BigHole.HogBack</td>
+<td align="left">age-0 year</td>
+<td align="right">23</td>
+<td align="right">0.628</td>
+<td align="right">0.300</td>
+<td align="right">0.177</td>
+<td align="right">0.123</td>
+<td align="right">0.065</td>
+<td align="right">0.196</td>
+<td align="right">0.065</td>
+<td align="left">weak</td>
+<td align="right">0.676</td>
+</tr>
+<tr class="odd">
+<td align="left">BigHole.HogBack</td>
+<td align="left">age-1 year</td>
+<td align="right">23</td>
+<td align="right">0.425</td>
+<td align="right">0.143</td>
+<td align="right">0.177</td>
+<td align="right">-0.034</td>
+<td align="right">0.652</td>
+<td align="right">1.000</td>
+<td align="right">0.065</td>
+<td align="left">overfit</td>
+<td align="right">0.515</td>
+</tr>
+<tr class="even">
+<td align="left">BigHole.Melrose</td>
+<td align="left">spawning year</td>
+<td align="right">30</td>
+<td align="right">0.220</td>
+<td align="right">-0.364</td>
+<td align="right">-0.109</td>
+<td align="right">-0.255</td>
+<td align="right">0.333</td>
+<td align="right">0.467</td>
+<td align="right">0.050</td>
+<td align="left">overfit</td>
+<td align="right">0.295</td>
+</tr>
+<tr class="odd">
+<td align="left">BigHole.Melrose</td>
+<td align="left">age-0 year</td>
+<td align="right">30</td>
+<td align="right">0.363</td>
+<td align="right">-0.063</td>
+<td align="right">-0.109</td>
+<td align="right">0.045</td>
+<td align="right">0.050</td>
+<td align="right">0.150</td>
+<td align="right">0.050</td>
+<td align="left">weak</td>
+<td align="right">-0.164</td>
+</tr>
+<tr class="even">
+<td align="left">BigHole.Melrose</td>
+<td align="left">age-1 year</td>
+<td align="right">30</td>
+<td align="right">0.245</td>
+<td align="right">-0.058</td>
+<td align="right">-0.109</td>
+<td align="right">0.051</td>
+<td align="right">0.233</td>
+<td align="right">0.467</td>
+<td align="right">0.050</td>
+<td align="left">weak</td>
+<td align="right">0.097</td>
+</tr>
+<tr class="odd">
+<td align="left">Bighorn.Bighorn</td>
+<td align="left">spawning year</td>
+<td align="right">26</td>
+<td align="right">0.217</td>
+<td align="right">-0.210</td>
+<td align="right">-0.292</td>
+<td align="right">0.083</td>
+<td align="right">0.385</td>
+<td align="right">1.000</td>
+<td align="right">0.058</td>
+<td align="left">weak</td>
+<td align="right">0.329</td>
+</tr>
+<tr class="even">
+<td align="left">Bighorn.Bighorn</td>
+<td align="left">age-0 year</td>
+<td align="right">26</td>
+<td align="right">0.130</td>
+<td align="right">-0.432</td>
+<td align="right">-0.292</td>
+<td align="right">-0.139</td>
+<td align="right">0.788</td>
+<td align="right">1.000</td>
+<td align="right">0.058</td>
+<td align="left">overfit</td>
+<td align="right">0.580</td>
+</tr>
+<tr class="odd">
+<td align="left">Bighorn.Bighorn</td>
+<td align="left">age-1 year</td>
+<td align="right">26</td>
+<td align="right">0.212</td>
+<td align="right">-0.509</td>
+<td align="right">-0.292</td>
+<td align="right">-0.216</td>
+<td align="right">0.442</td>
+<td align="right">1.000</td>
+<td align="right">0.058</td>
+<td align="left">overfit</td>
+<td align="right">-0.583</td>
+</tr>
+<tr class="even">
+<td align="left">Bighorn.MallardsLanding</td>
+<td align="left">spawning year</td>
+<td align="right">33</td>
+<td align="right">0.541</td>
+<td align="right">0.383</td>
+<td align="right">0.378</td>
+<td align="right">0.005</td>
+<td align="right">0.773</td>
+<td align="right">1.000</td>
+<td align="right">0.045</td>
+<td align="left">weak</td>
+<td align="right">0.628</td>
+</tr>
+<tr class="odd">
+<td align="left">Bighorn.MallardsLanding</td>
+<td align="left">age-0 year</td>
+<td align="right">33</td>
+<td align="right">0.533</td>
+<td align="right">0.345</td>
+<td align="right">0.378</td>
+<td align="right">-0.033</td>
+<td align="right">0.818</td>
+<td align="right">1.000</td>
+<td align="right">0.045</td>
+<td align="left">overfit</td>
+<td align="right">0.549</td>
+</tr>
+<tr class="even">
+<td align="left">Bighorn.MallardsLanding</td>
+<td align="left">age-1 year</td>
+<td align="right">33</td>
+<td align="right">0.571</td>
+<td align="right">0.184</td>
+<td align="right">0.378</td>
+<td align="right">-0.194</td>
+<td align="right">0.379</td>
+<td align="right">1.000</td>
+<td align="right">0.045</td>
+<td align="left">overfit</td>
+<td align="right">0.571</td>
+</tr>
+<tr class="odd">
+<td align="left">Bitterroot.BellCrossing</td>
+<td align="left">spawning year</td>
+<td align="right">28</td>
+<td align="right">0.748</td>
+<td align="right">0.535</td>
+<td align="right">0.576</td>
+<td align="right">-0.041</td>
+<td align="right">0.071</td>
+<td align="right">0.214</td>
+<td align="right">0.054</td>
+<td align="left">overfit</td>
+<td align="right">0.924</td>
+</tr>
+<tr class="even">
+<td align="left">Bitterroot.BellCrossing</td>
+<td align="left">age-0 year</td>
+<td align="right">28</td>
+<td align="right">0.714</td>
+<td align="right">0.564</td>
+<td align="right">0.576</td>
+<td align="right">-0.012</td>
+<td align="right">0.232</td>
+<td align="right">0.464</td>
+<td align="right">0.054</td>
+<td align="left">overfit</td>
+<td align="right">0.360</td>
+</tr>
+<tr class="odd">
+<td align="left">Bitterroot.BellCrossing</td>
+<td align="left">age-1 year</td>
+<td align="right">28</td>
+<td align="right">0.658</td>
+<td align="right">0.545</td>
+<td align="right">0.576</td>
+<td align="right">-0.031</td>
+<td align="right">0.839</td>
+<td align="right">0.839</td>
+<td align="right">0.054</td>
+<td align="left">overfit</td>
+<td align="right">0.390</td>
+</tr>
+<tr class="even">
+<td align="left">Bitterroot.Darby</td>
+<td align="left">spawning year</td>
+<td align="right">32</td>
+<td align="right">0.788</td>
+<td align="right">0.701</td>
+<td align="right">0.691</td>
+<td align="right">0.010</td>
+<td align="right">0.391</td>
+<td align="right">0.781</td>
+<td align="right">0.047</td>
+<td align="left">weak</td>
+<td align="right">0.640</td>
+</tr>
+<tr class="odd">
+<td align="left">Bitterroot.Darby</td>
+<td align="left">age-0 year</td>
+<td align="right">32</td>
+<td align="right">0.783</td>
+<td align="right">0.643</td>
+<td align="right">0.691</td>
+<td align="right">-0.047</td>
+<td align="right">0.484</td>
+<td align="right">0.781</td>
+<td align="right">0.047</td>
+<td align="left">overfit</td>
+<td align="right">0.659</td>
+</tr>
+<tr class="even">
+<td align="left">Bitterroot.Darby</td>
+<td align="left">age-1 year</td>
+<td align="right">32</td>
+<td align="right">0.879</td>
+<td align="right">0.726</td>
+<td align="right">0.691</td>
+<td align="right">0.035</td>
+<td align="right">0.016</td>
+<td align="right">0.047</td>
+<td align="right">0.047</td>
+<td align="left">validated</td>
+<td align="right">0.713</td>
+</tr>
+<tr class="odd">
+<td align="left">Blackfoot.Johnsrud</td>
+<td align="left">spawning year</td>
+<td align="right">32</td>
+<td align="right">0.202</td>
+<td align="right">-0.163</td>
+<td align="right">-0.060</td>
+<td align="right">-0.103</td>
+<td align="right">0.547</td>
+<td align="right">0.938</td>
+<td align="right">0.047</td>
+<td align="left">overfit</td>
+<td align="right">-0.104</td>
+</tr>
+<tr class="even">
+<td align="left">Blackfoot.Johnsrud</td>
+<td align="left">age-0 year</td>
+<td align="right">32</td>
+<td align="right">0.414</td>
+<td align="right">0.168</td>
+<td align="right">-0.060</td>
+<td align="right">0.228</td>
+<td align="right">0.031</td>
+<td align="right">0.094</td>
+<td align="right">0.047</td>
+<td align="left">validated</td>
+<td align="right">0.541</td>
+</tr>
+<tr class="odd">
+<td align="left">Blackfoot.Johnsrud</td>
+<td align="left">age-1 year</td>
+<td align="right">32</td>
+<td align="right">0.227</td>
+<td align="right">-0.032</td>
+<td align="right">-0.060</td>
+<td align="right">0.028</td>
+<td align="right">0.469</td>
+<td align="right">0.938</td>
+<td align="right">0.047</td>
+<td align="left">weak</td>
+<td align="right">0.501</td>
+</tr>
+<tr class="even">
+<td align="left">Blackfoot.ScottyBrown</td>
+<td align="left">spawning year</td>
+<td align="right">32</td>
+<td align="right">0.917</td>
+<td align="right">0.879</td>
+<td align="right">0.892</td>
+<td align="right">-0.013</td>
+<td align="right">0.547</td>
+<td align="right">1.000</td>
+<td align="right">0.047</td>
+<td align="left">overfit</td>
+<td align="right">0.611</td>
+</tr>
+<tr class="odd">
+<td align="left">Blackfoot.ScottyBrown</td>
+<td align="left">age-0 year</td>
+<td align="right">32</td>
+<td align="right">0.917</td>
+<td align="right">0.891</td>
+<td align="right">0.892</td>
+<td align="right">-0.001</td>
+<td align="right">0.547</td>
+<td align="right">1.000</td>
+<td align="right">0.047</td>
+<td align="left">overfit</td>
+<td align="right">-0.328</td>
+</tr>
+<tr class="even">
+<td align="left">Blackfoot.ScottyBrown</td>
+<td align="left">age-1 year</td>
+<td align="right">32</td>
+<td align="right">0.909</td>
+<td align="right">0.887</td>
+<td align="right">0.892</td>
+<td align="right">-0.005</td>
+<td align="right">0.953</td>
+<td align="right">1.000</td>
+<td align="right">0.047</td>
+<td align="left">overfit</td>
+<td align="right">0.330</td>
+</tr>
+<tr class="odd">
+<td align="left">Boulder.B2</td>
+<td align="left">spawning year</td>
+<td align="right">39</td>
+<td align="right">0.210</td>
+<td align="right">-0.346</td>
+<td align="right">-0.150</td>
+<td align="right">-0.196</td>
+<td align="right">0.436</td>
+<td align="right">0.769</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.429</td>
+</tr>
+<tr class="even">
+<td align="left">Boulder.B2</td>
+<td align="left">age-0 year</td>
+<td align="right">39</td>
+<td align="right">0.239</td>
+<td align="right">-0.245</td>
+<td align="right">-0.150</td>
+<td align="right">-0.095</td>
+<td align="right">0.256</td>
+<td align="right">0.769</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.323</td>
+</tr>
+<tr class="odd">
+<td align="left">Boulder.B2</td>
+<td align="left">age-1 year</td>
+<td align="right">39</td>
+<td align="right">0.235</td>
+<td align="right">-0.091</td>
+<td align="right">-0.150</td>
+<td align="right">0.059</td>
+<td align="right">0.321</td>
+<td align="right">0.769</td>
+<td align="right">0.038</td>
+<td align="left">weak</td>
+<td align="right">0.265</td>
+</tr>
+<tr class="even">
+<td align="left">Madison.Norris</td>
+<td align="left">spawning year</td>
+<td align="right">41</td>
+<td align="right">0.173</td>
+<td align="right">-0.203</td>
+<td align="right">-0.119</td>
+<td align="right">-0.085</td>
+<td align="right">0.280</td>
+<td align="right">0.841</td>
+<td align="right">0.037</td>
+<td align="left">overfit</td>
+<td align="right">0.533</td>
+</tr>
+<tr class="odd">
+<td align="left">Madison.Norris</td>
+<td align="left">age-0 year</td>
+<td align="right">41</td>
+<td align="right">0.103</td>
+<td align="right">-0.270</td>
+<td align="right">-0.119</td>
+<td align="right">-0.151</td>
+<td align="right">0.646</td>
+<td align="right">1.000</td>
+<td align="right">0.037</td>
+<td align="left">overfit</td>
+<td align="right">0.258</td>
+</tr>
+<tr class="even">
+<td align="left">Madison.Norris</td>
+<td align="left">age-1 year</td>
+<td align="right">41</td>
+<td align="right">0.081</td>
+<td align="right">-0.155</td>
+<td align="right">-0.119</td>
+<td align="right">-0.037</td>
+<td align="right">0.732</td>
+<td align="right">1.000</td>
+<td align="right">0.037</td>
+<td align="left">overfit</td>
+<td align="right">0.383</td>
+</tr>
+<tr class="odd">
+<td align="left">Madison.PineButte</td>
+<td align="left">spawning year</td>
+<td align="right">40</td>
+<td align="right">0.418</td>
+<td align="right">0.185</td>
+<td align="right">0.246</td>
+<td align="right">-0.061</td>
+<td align="right">0.725</td>
+<td align="right">1.000</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.725</td>
+</tr>
+<tr class="even">
+<td align="left">Madison.PineButte</td>
+<td align="left">age-0 year</td>
+<td align="right">40</td>
+<td align="right">0.403</td>
+<td align="right">0.141</td>
+<td align="right">0.246</td>
+<td align="right">-0.104</td>
+<td align="right">0.825</td>
+<td align="right">1.000</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.383</td>
+</tr>
+<tr class="odd">
+<td align="left">Madison.PineButte</td>
+<td align="left">age-1 year</td>
+<td align="right">40</td>
+<td align="right">0.481</td>
+<td align="right">0.218</td>
+<td align="right">0.246</td>
+<td align="right">-0.028</td>
+<td align="right">0.350</td>
+<td align="right">1.000</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.302</td>
+</tr>
+<tr class="even">
+<td align="left">Missouri.Cascade</td>
+<td align="left">spawning year</td>
+<td align="right">33</td>
+<td align="right">0.418</td>
+<td align="right">0.119</td>
+<td align="right">0.182</td>
+<td align="right">-0.063</td>
+<td align="right">0.470</td>
+<td align="right">0.848</td>
+<td align="right">0.045</td>
+<td align="left">overfit</td>
+<td align="right">0.355</td>
+</tr>
+<tr class="odd">
+<td align="left">Missouri.Cascade</td>
+<td align="left">age-0 year</td>
+<td align="right">33</td>
+<td align="right">0.502</td>
+<td align="right">0.083</td>
+<td align="right">0.182</td>
+<td align="right">-0.099</td>
+<td align="right">0.061</td>
+<td align="right">0.182</td>
+<td align="right">0.045</td>
+<td align="left">overfit</td>
+<td align="right">0.502</td>
+</tr>
+<tr class="even">
+<td align="left">Missouri.Cascade</td>
+<td align="left">age-1 year</td>
+<td align="right">33</td>
+<td align="right">0.424</td>
+<td align="right">0.006</td>
+<td align="right">0.182</td>
+<td align="right">-0.175</td>
+<td align="right">0.424</td>
+<td align="right">0.848</td>
+<td align="right">0.045</td>
+<td align="left">overfit</td>
+<td align="right">0.383</td>
+</tr>
+<tr class="odd">
+<td align="left">Missouri.Craig</td>
+<td align="left">spawning year</td>
+<td align="right">38</td>
+<td align="right">0.585</td>
+<td align="right">0.381</td>
+<td align="right">0.307</td>
+<td align="right">0.074</td>
+<td align="right">0.039</td>
+<td align="right">0.079</td>
+<td align="right">0.039</td>
+<td align="left">validated</td>
+<td align="right">0.562</td>
+</tr>
+<tr class="even">
+<td align="left">Missouri.Craig</td>
+<td align="left">age-0 year</td>
+<td align="right">38</td>
+<td align="right">0.706</td>
+<td align="right">0.522</td>
+<td align="right">0.307</td>
+<td align="right">0.215</td>
+<td align="right">0.013</td>
+<td align="right">0.039</td>
+<td align="right">0.039</td>
+<td align="left">validated</td>
+<td align="right">0.745</td>
+</tr>
+<tr class="odd">
+<td align="left">Missouri.Craig</td>
+<td align="left">age-1 year</td>
+<td align="right">38</td>
+<td align="right">0.433</td>
+<td align="right">0.265</td>
+<td align="right">0.307</td>
+<td align="right">-0.042</td>
+<td align="right">0.855</td>
+<td align="right">0.855</td>
+<td align="right">0.039</td>
+<td align="left">overfit</td>
+<td align="right">0.442</td>
+</tr>
+<tr class="even">
+<td align="left">RockCreek.FishAndGame</td>
+<td align="left">spawning year</td>
+<td align="right">17</td>
+<td align="right">0.837</td>
+<td align="right">0.470</td>
+<td align="right">0.445</td>
+<td align="right">0.025</td>
+<td align="right">0.235</td>
+<td align="right">0.471</td>
+<td align="right">0.088</td>
+<td align="left">weak</td>
+<td align="right">0.281</td>
+</tr>
+<tr class="odd">
+<td align="left">RockCreek.FishAndGame</td>
+<td align="left">age-0 year</td>
+<td align="right">17</td>
+<td align="right">0.885</td>
+<td align="right">0.417</td>
+<td align="right">0.445</td>
+<td align="right">-0.028</td>
+<td align="right">0.029</td>
+<td align="right">0.088</td>
+<td align="right">0.088</td>
+<td align="left">overfit</td>
+<td align="right">0.626</td>
+</tr>
+<tr class="even">
+<td align="left">RockCreek.FishAndGame</td>
+<td align="left">age-1 year</td>
+<td align="right">17</td>
+<td align="right">0.740</td>
+<td align="right">0.380</td>
+<td align="right">0.445</td>
+<td align="right">-0.065</td>
+<td align="right">0.912</td>
+<td align="right">0.912</td>
+<td align="right">0.088</td>
+<td align="left">overfit</td>
+<td align="right">-0.202</td>
+</tr>
+<tr class="odd">
+<td align="left">Ruby.Vigilante</td>
+<td align="left">spawning year</td>
+<td align="right">23</td>
+<td align="right">0.381</td>
+<td align="right">-0.246</td>
+<td align="right">-0.275</td>
+<td align="right">0.029</td>
+<td align="right">0.348</td>
+<td align="right">1.000</td>
+<td align="right">0.065</td>
+<td align="left">weak</td>
+<td align="right">0.663</td>
+</tr>
+<tr class="even">
+<td align="left">Ruby.Vigilante</td>
+<td align="left">age-0 year</td>
+<td align="right">23</td>
+<td align="right">0.269</td>
+<td align="right">-0.309</td>
+<td align="right">-0.275</td>
+<td align="right">-0.034</td>
+<td align="right">0.739</td>
+<td align="right">1.000</td>
+<td align="right">0.065</td>
+<td align="left">overfit</td>
+<td align="right">0.536</td>
+</tr>
+<tr class="odd">
+<td align="left">Ruby.Vigilante</td>
+<td align="left">age-1 year</td>
+<td align="right">23</td>
+<td align="right">0.170</td>
+<td align="right">-0.370</td>
+<td align="right">-0.275</td>
+<td align="right">-0.095</td>
+<td align="right">0.935</td>
+<td align="right">1.000</td>
+<td align="right">0.065</td>
+<td align="left">overfit</td>
+<td align="right">-0.263</td>
+</tr>
+<tr class="even">
+<td align="left">Shields.ConvictGrade</td>
+<td align="left">spawning year</td>
+<td align="right">38</td>
+<td align="right">0.167</td>
+<td align="right">-0.114</td>
+<td align="right">-0.095</td>
+<td align="right">-0.019</td>
+<td align="right">0.474</td>
+<td align="right">0.947</td>
+<td align="right">0.039</td>
+<td align="left">overfit</td>
+<td align="right">0.321</td>
+</tr>
+<tr class="odd">
+<td align="left">Shields.ConvictGrade</td>
+<td align="left">age-0 year</td>
+<td align="right">38</td>
+<td align="right">0.293</td>
+<td align="right">-0.045</td>
+<td align="right">-0.095</td>
+<td align="right">0.050</td>
+<td align="right">0.079</td>
+<td align="right">0.237</td>
+<td align="right">0.039</td>
+<td align="left">weak</td>
+<td align="right">0.381</td>
+</tr>
+<tr class="even">
+<td align="left">Shields.ConvictGrade</td>
+<td align="left">age-1 year</td>
+<td align="right">38</td>
+<td align="right">0.126</td>
+<td align="right">-0.138</td>
+<td align="right">-0.095</td>
+<td align="right">-0.043</td>
+<td align="right">0.789</td>
+<td align="right">0.947</td>
+<td align="right">0.039</td>
+<td align="left">overfit</td>
+<td align="right">0.345</td>
+</tr>
+<tr class="odd">
+<td align="left">Smith.EagleCreek</td>
+<td align="left">spawning year</td>
+<td align="right">24</td>
+<td align="right">0.287</td>
+<td align="right">-0.429</td>
+<td align="right">-0.183</td>
+<td align="right">-0.246</td>
+<td align="right">0.292</td>
+<td align="right">0.583</td>
+<td align="right">0.062</td>
+<td align="left">overfit</td>
+<td align="right">0.357</td>
+</tr>
+<tr class="even">
+<td align="left">Smith.EagleCreek</td>
+<td align="left">age-0 year</td>
+<td align="right">24</td>
+<td align="right">0.241</td>
+<td align="right">-0.252</td>
+<td align="right">-0.183</td>
+<td align="right">-0.069</td>
+<td align="right">0.500</td>
+<td align="right">0.583</td>
+<td align="right">0.062</td>
+<td align="left">overfit</td>
+<td align="right">0.654</td>
+</tr>
+<tr class="odd">
+<td align="left">Smith.EagleCreek</td>
+<td align="left">age-1 year</td>
+<td align="right">24</td>
+<td align="right">0.420</td>
+<td align="right">-0.416</td>
+<td align="right">-0.183</td>
+<td align="right">-0.233</td>
+<td align="right">0.021</td>
+<td align="right">0.062</td>
+<td align="right">0.062</td>
+<td align="left">overfit</td>
+<td align="right">0.478</td>
+</tr>
+<tr class="even">
+<td align="left">Yellowstone.CorwinSprings</td>
+<td align="left">spawning year</td>
+<td align="right">38</td>
+<td align="right">0.494</td>
+<td align="right">0.279</td>
+<td align="right">-0.024</td>
+<td align="right">0.303</td>
+<td align="right">0.026</td>
+<td align="right">0.079</td>
+<td align="right">0.039</td>
+<td align="left">validated</td>
+<td align="right">-0.001</td>
+</tr>
+<tr class="odd">
+<td align="left">Yellowstone.CorwinSprings</td>
+<td align="left">age-0 year</td>
+<td align="right">38</td>
+<td align="right">0.406</td>
+<td align="right">0.096</td>
+<td align="right">-0.024</td>
+<td align="right">0.120</td>
+<td align="right">0.092</td>
+<td align="right">0.184</td>
+<td align="right">0.039</td>
+<td align="left">weak</td>
+<td align="right">0.623</td>
+</tr>
+<tr class="even">
+<td align="left">Yellowstone.CorwinSprings</td>
+<td align="left">age-1 year</td>
+<td align="right">38</td>
+<td align="right">0.355</td>
+<td align="right">-0.042</td>
+<td align="right">-0.024</td>
+<td align="right">-0.017</td>
+<td align="right">0.211</td>
+<td align="right">0.211</td>
+<td align="right">0.039</td>
+<td align="left">overfit</td>
+<td align="right">0.483</td>
+</tr>
+<tr class="odd">
+<td align="left">Yellowstone.MillCreek</td>
+<td align="left">spawning year</td>
+<td align="right">40</td>
+<td align="right">0.546</td>
+<td align="right">0.364</td>
+<td align="right">0.027</td>
+<td align="right">0.336</td>
+<td align="right">0.013</td>
+<td align="right">0.038</td>
+<td align="right">0.038</td>
+<td align="left">validated</td>
+<td align="right">0.607</td>
+</tr>
+<tr class="even">
+<td align="left">Yellowstone.MillCreek</td>
+<td align="left">age-0 year</td>
+<td align="right">40</td>
+<td align="right">0.258</td>
+<td align="right">-0.086</td>
+<td align="right">0.027</td>
+<td align="right">-0.113</td>
+<td align="right">0.412</td>
+<td align="right">0.412</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.693</td>
+</tr>
+<tr class="odd">
+<td align="left">Yellowstone.MillCreek</td>
+<td align="left">age-1 year</td>
+<td align="right">40</td>
+<td align="right">0.374</td>
+<td align="right">0.062</td>
+<td align="right">0.027</td>
+<td align="right">0.035</td>
+<td align="right">0.075</td>
+<td align="right">0.150</td>
+<td align="right">0.038</td>
+<td align="left">weak</td>
+<td align="right">0.798</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>site</em>: the river reach;
+each reach is one population per species.   <em>stage</em>: the
+hydrograph year of a cohort’s life the curve is fitted to, named by the
+life stage the cohort is in during that calendar year (Methods 2).  
+<em>n_years</em>: recruit-years in the fit: years with fish data and a
+complete hydrograph for every stage.   <em>r2_insample</em>: R-squared
+on the years the model was fitted to; always optimistic, and higher with
+more terms whether or not they mean anything.   <em>r2_blocked</em>:
+cross-validated R-squared: each block of consecutive years predicted by
+a model fitted without it (model averaging redone inside every fold).
+Negative = worse than predicting the average year.  
+<em>r2_blocked_stock</em>: the same for spawner abundance alone, with no
+flow.   <em>cv_gain</em>: r2_blocked minus r2_blocked_stock: what flow
+adds to predicting unseen years beyond density dependence. Must be &gt;
+0 to pass.   <em>p_value</em>: share of wrong-year alignments of the
+same fish and flow series (every circular shift, forward and reversed)
+that fit at least as well in sample as the real one.   <em>p_adj</em>:
+p_value adjusted for trying several stages (Holm) or, for survival,
+several lags. Must be &lt;= 0.10 to pass.   <em>p_floor</em>: the
+smallest p_adj this many years can produce; above 0.10 the river cannot
+pass whatever its data say.   <em>verdict</em>: validated = passes both
+tests; weak = predicts unseen years but not beyond chance alignments;
+too short = record too short for the permutation test; overfit = flow
+makes predictions of unseen years worse (Methods 10).  
+<em>cor_fpc_penalized</em>: correlation over the 365 days between the
+flow-mode curve and the penalized-spline curve; near 1 = the two
+estimators put the effect in the same place.
+</div>
+</div>
+<div id="rainbow-trout" class="section level4">
+<h4>Rainbow trout</h4>
+<table>
+<caption>Flow-mode form. cv_gain and p_adj decide; verdict says
+why.</caption>
+<colgroup>
+<col width="16%" />
+<col width="14%" />
+<col width="5%" />
+<col width="7%" />
+<col width="7%" />
+<col width="11%" />
+<col width="5%" />
+<col width="5%" />
+<col width="3%" />
+<col width="5%" />
+<col width="6%" />
+<col width="11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">site</th>
+<th align="left">stage</th>
+<th align="right">n_years</th>
+<th align="right">r2_insample</th>
+<th align="right">r2_blocked</th>
+<th align="right">r2_blocked_stock</th>
+<th align="right">cv_gain</th>
+<th align="right">p_value</th>
+<th align="right">p_adj</th>
+<th align="right">p_floor</th>
+<th align="left">verdict</th>
+<th align="right">cor_fpc_penalized</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Beaverhead.Hildreth</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">41</td>
+<td align="right">0.343</td>
+<td align="right">0.074</td>
+<td align="right">-0.003</td>
+<td align="right">0.076</td>
+<td align="right">0.439</td>
+<td align="right">0.951</td>
+<td align="right">0.037</td>
+<td align="left">weak</td>
+<td align="right">0.707</td>
+</tr>
+<tr class="even">
+<td align="left">Beaverhead.Hildreth</td>
+<td align="left">age-1 year</td>
+<td align="right">41</td>
+<td align="right">0.384</td>
+<td align="right">0.165</td>
+<td align="right">-0.003</td>
+<td align="right">0.168</td>
+<td align="right">0.317</td>
+<td align="right">0.951</td>
+<td align="right">0.037</td>
+<td align="left">weak</td>
+<td align="right">0.463</td>
+</tr>
+<tr class="odd">
+<td align="left">Beaverhead.Hildreth</td>
+<td align="left">age-2 year</td>
+<td align="right">41</td>
+<td align="right">0.354</td>
+<td align="right">0.101</td>
+<td align="right">-0.003</td>
+<td align="right">0.104</td>
+<td align="right">0.378</td>
+<td align="right">0.951</td>
+<td align="right">0.037</td>
+<td align="left">weak</td>
+<td align="right">0.405</td>
+</tr>
+<tr class="even">
+<td align="left">BigHole.HogBack</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">23</td>
+<td align="right">0.295</td>
+<td align="right">-0.273</td>
+<td align="right">-0.228</td>
+<td align="right">-0.044</td>
+<td align="right">0.978</td>
+<td align="right">0.978</td>
+<td align="right">0.065</td>
+<td align="left">overfit</td>
+<td align="right">0.816</td>
+</tr>
+<tr class="odd">
+<td align="left">BigHole.HogBack</td>
+<td align="left">age-1 year</td>
+<td align="right">23</td>
+<td align="right">0.391</td>
+<td align="right">-0.279</td>
+<td align="right">-0.228</td>
+<td align="right">-0.051</td>
+<td align="right">0.435</td>
+<td align="right">0.870</td>
+<td align="right">0.065</td>
+<td align="left">overfit</td>
+<td align="right">0.595</td>
+</tr>
+<tr class="even">
+<td align="left">BigHole.HogBack</td>
+<td align="left">age-2 year</td>
+<td align="right">23</td>
+<td align="right">0.542</td>
+<td align="right">-0.135</td>
+<td align="right">-0.228</td>
+<td align="right">0.093</td>
+<td align="right">0.065</td>
+<td align="right">0.196</td>
+<td align="right">0.065</td>
+<td align="left">weak</td>
+<td align="right">0.485</td>
+</tr>
+<tr class="odd">
+<td align="left">BigHole.Melrose</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">30</td>
+<td align="right">0.398</td>
+<td align="right">-0.081</td>
+<td align="right">0.076</td>
+<td align="right">-0.158</td>
+<td align="right">0.233</td>
+<td align="right">0.700</td>
+<td align="right">0.050</td>
+<td align="left">overfit</td>
+<td align="right">0.014</td>
+</tr>
+<tr class="even">
+<td align="left">BigHole.Melrose</td>
+<td align="left">age-1 year</td>
+<td align="right">30</td>
+<td align="right">0.333</td>
+<td align="right">0.005</td>
+<td align="right">0.076</td>
+<td align="right">-0.071</td>
+<td align="right">0.567</td>
+<td align="right">1.000</td>
+<td align="right">0.050</td>
+<td align="left">overfit</td>
+<td align="right">0.421</td>
+</tr>
+<tr class="odd">
+<td align="left">BigHole.Melrose</td>
+<td align="left">age-2 year</td>
+<td align="right">30</td>
+<td align="right">0.250</td>
+<td align="right">0.005</td>
+<td align="right">0.076</td>
+<td align="right">-0.072</td>
+<td align="right">0.983</td>
+<td align="right">1.000</td>
+<td align="right">0.050</td>
+<td align="left">overfit</td>
+<td align="right">0.442</td>
+</tr>
+<tr class="even">
+<td align="left">Bighorn.Bighorn</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">26</td>
+<td align="right">0.305</td>
+<td align="right">-0.253</td>
+<td align="right">-0.344</td>
+<td align="right">0.091</td>
+<td align="right">0.077</td>
+<td align="right">0.231</td>
+<td align="right">0.058</td>
+<td align="left">weak</td>
+<td align="right">0.557</td>
+</tr>
+<tr class="odd">
+<td align="left">Bighorn.Bighorn</td>
+<td align="left">age-1 year</td>
+<td align="right">26</td>
+<td align="right">0.223</td>
+<td align="right">-0.462</td>
+<td align="right">-0.344</td>
+<td align="right">-0.118</td>
+<td align="right">0.231</td>
+<td align="right">0.462</td>
+<td align="right">0.058</td>
+<td align="left">overfit</td>
+<td align="right">0.605</td>
+</tr>
+<tr class="even">
+<td align="left">Bighorn.Bighorn</td>
+<td align="left">age-2 year</td>
+<td align="right">26</td>
+<td align="right">0.103</td>
+<td align="right">-0.514</td>
+<td align="right">-0.344</td>
+<td align="right">-0.170</td>
+<td align="right">0.577</td>
+<td align="right">0.577</td>
+<td align="right">0.058</td>
+<td align="left">overfit</td>
+<td align="right">0.570</td>
+</tr>
+<tr class="odd">
+<td align="left">Bighorn.MallardsLanding</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">33</td>
+<td align="right">0.223</td>
+<td align="right">-0.089</td>
+<td align="right">-0.067</td>
+<td align="right">-0.022</td>
+<td align="right">0.333</td>
+<td align="right">0.333</td>
+<td align="right">0.045</td>
+<td align="left">overfit</td>
+<td align="right">-0.268</td>
+</tr>
+<tr class="even">
+<td align="left">Bighorn.MallardsLanding</td>
+<td align="left">age-1 year</td>
+<td align="right">33</td>
+<td align="right">0.399</td>
+<td align="right">0.112</td>
+<td align="right">-0.067</td>
+<td align="right">0.179</td>
+<td align="right">0.030</td>
+<td align="right">0.061</td>
+<td align="right">0.045</td>
+<td align="left">validated</td>
+<td align="right">0.166</td>
+</tr>
+<tr class="odd">
+<td align="left">Bighorn.MallardsLanding</td>
+<td align="left">age-2 year</td>
+<td align="right">33</td>
+<td align="right">0.514</td>
+<td align="right">0.296</td>
+<td align="right">-0.067</td>
+<td align="right">0.362</td>
+<td align="right">0.015</td>
+<td align="right">0.045</td>
+<td align="right">0.045</td>
+<td align="left">validated</td>
+<td align="right">0.009</td>
+</tr>
+<tr class="even">
+<td align="left">Bitterroot.BellCrossing</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">28</td>
+<td align="right">0.766</td>
+<td align="right">0.650</td>
+<td align="right">0.661</td>
+<td align="right">-0.011</td>
+<td align="right">0.875</td>
+<td align="right">1.000</td>
+<td align="right">0.054</td>
+<td align="left">overfit</td>
+<td align="right">0.778</td>
+</tr>
+<tr class="odd">
+<td align="left">Bitterroot.BellCrossing</td>
+<td align="left">age-1 year</td>
+<td align="right">28</td>
+<td align="right">0.776</td>
+<td align="right">0.650</td>
+<td align="right">0.661</td>
+<td align="right">-0.011</td>
+<td align="right">0.679</td>
+<td align="right">1.000</td>
+<td align="right">0.054</td>
+<td align="left">overfit</td>
+<td align="right">0.251</td>
+</tr>
+<tr class="even">
+<td align="left">Bitterroot.BellCrossing</td>
+<td align="left">age-2 year</td>
+<td align="right">28</td>
+<td align="right">0.761</td>
+<td align="right">0.658</td>
+<td align="right">0.661</td>
+<td align="right">-0.002</td>
+<td align="right">0.982</td>
+<td align="right">1.000</td>
+<td align="right">0.054</td>
+<td align="left">overfit</td>
+<td align="right">0.046</td>
+</tr>
+<tr class="odd">
+<td align="left">Bitterroot.Darby</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">32</td>
+<td align="right">0.528</td>
+<td align="right">-0.010</td>
+<td align="right">-0.025</td>
+<td align="right">0.015</td>
+<td align="right">0.516</td>
+<td align="right">1.000</td>
+<td align="right">0.047</td>
+<td align="left">weak</td>
+<td align="right">0.370</td>
+</tr>
+<tr class="even">
+<td align="left">Bitterroot.Darby</td>
+<td align="left">age-1 year</td>
+<td align="right">32</td>
+<td align="right">0.502</td>
+<td align="right">-0.023</td>
+<td align="right">-0.025</td>
+<td align="right">0.002</td>
+<td align="right">0.656</td>
+<td align="right">1.000</td>
+<td align="right">0.047</td>
+<td align="left">weak</td>
+<td align="right">0.487</td>
+</tr>
+<tr class="odd">
+<td align="left">Bitterroot.Darby</td>
+<td align="left">age-2 year</td>
+<td align="right">32</td>
+<td align="right">0.502</td>
+<td align="right">-0.083</td>
+<td align="right">-0.025</td>
+<td align="right">-0.058</td>
+<td align="right">0.609</td>
+<td align="right">1.000</td>
+<td align="right">0.047</td>
+<td align="left">overfit</td>
+<td align="right">0.436</td>
+</tr>
+<tr class="even">
+<td align="left">Blackfoot.Johnsrud</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">32</td>
+<td align="right">0.766</td>
+<td align="right">0.618</td>
+<td align="right">0.675</td>
+<td align="right">-0.057</td>
+<td align="right">0.594</td>
+<td align="right">0.812</td>
+<td align="right">0.047</td>
+<td align="left">overfit</td>
+<td align="right">0.628</td>
+</tr>
+<tr class="odd">
+<td align="left">Blackfoot.Johnsrud</td>
+<td align="left">age-1 year</td>
+<td align="right">32</td>
+<td align="right">0.791</td>
+<td align="right">0.687</td>
+<td align="right">0.675</td>
+<td align="right">0.013</td>
+<td align="right">0.234</td>
+<td align="right">0.703</td>
+<td align="right">0.047</td>
+<td align="left">weak</td>
+<td align="right">0.324</td>
+</tr>
+<tr class="even">
+<td align="left">Blackfoot.Johnsrud</td>
+<td align="left">age-2 year</td>
+<td align="right">32</td>
+<td align="right">0.775</td>
+<td align="right">0.656</td>
+<td align="right">0.675</td>
+<td align="right">-0.019</td>
+<td align="right">0.406</td>
+<td align="right">0.812</td>
+<td align="right">0.047</td>
+<td align="left">overfit</td>
+<td align="right">0.291</td>
+</tr>
+<tr class="odd">
+<td align="left">Blackfoot.ScottyBrown</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">32</td>
+<td align="right">0.822</td>
+<td align="right">0.748</td>
+<td align="right">0.756</td>
+<td align="right">-0.007</td>
+<td align="right">0.578</td>
+<td align="right">1.000</td>
+<td align="right">0.047</td>
+<td align="left">overfit</td>
+<td align="right">0.040</td>
+</tr>
+<tr class="even">
+<td align="left">Blackfoot.ScottyBrown</td>
+<td align="left">age-1 year</td>
+<td align="right">32</td>
+<td align="right">0.815</td>
+<td align="right">0.748</td>
+<td align="right">0.756</td>
+<td align="right">-0.007</td>
+<td align="right">0.797</td>
+<td align="right">1.000</td>
+<td align="right">0.047</td>
+<td align="left">overfit</td>
+<td align="right">0.218</td>
+</tr>
+<tr class="odd">
+<td align="left">Blackfoot.ScottyBrown</td>
+<td align="left">age-2 year</td>
+<td align="right">32</td>
+<td align="right">0.847</td>
+<td align="right">0.755</td>
+<td align="right">0.756</td>
+<td align="right">-0.001</td>
+<td align="right">0.078</td>
+<td align="right">0.234</td>
+<td align="right">0.047</td>
+<td align="left">overfit</td>
+<td align="right">0.342</td>
+</tr>
+<tr class="even">
+<td align="left">Boulder.B2</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">39</td>
+<td align="right">0.722</td>
+<td align="right">0.603</td>
+<td align="right">0.618</td>
+<td align="right">-0.015</td>
+<td align="right">0.782</td>
+<td align="right">1.000</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.127</td>
+</tr>
+<tr class="odd">
+<td align="left">Boulder.B2</td>
+<td align="left">age-1 year</td>
+<td align="right">39</td>
+<td align="right">0.732</td>
+<td align="right">0.607</td>
+<td align="right">0.618</td>
+<td align="right">-0.011</td>
+<td align="right">0.526</td>
+<td align="right">1.000</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.284</td>
+</tr>
+<tr class="even">
+<td align="left">Boulder.B2</td>
+<td align="left">age-2 year</td>
+<td align="right">39</td>
+<td align="right">0.765</td>
+<td align="right">0.615</td>
+<td align="right">0.618</td>
+<td align="right">-0.003</td>
+<td align="right">0.090</td>
+<td align="right">0.269</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.319</td>
+</tr>
+<tr class="odd">
+<td align="left">Madison.Norris</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">41</td>
+<td align="right">0.635</td>
+<td align="right">0.486</td>
+<td align="right">0.511</td>
+<td align="right">-0.024</td>
+<td align="right">0.598</td>
+<td align="right">1.000</td>
+<td align="right">0.037</td>
+<td align="left">overfit</td>
+<td align="right">0.284</td>
+</tr>
+<tr class="even">
+<td align="left">Madison.Norris</td>
+<td align="left">age-1 year</td>
+<td align="right">41</td>
+<td align="right">0.641</td>
+<td align="right">0.500</td>
+<td align="right">0.511</td>
+<td align="right">-0.011</td>
+<td align="right">0.463</td>
+<td align="right">1.000</td>
+<td align="right">0.037</td>
+<td align="left">overfit</td>
+<td align="right">0.131</td>
+</tr>
+<tr class="odd">
+<td align="left">Madison.Norris</td>
+<td align="left">age-2 year</td>
+<td align="right">41</td>
+<td align="right">0.604</td>
+<td align="right">0.485</td>
+<td align="right">0.511</td>
+<td align="right">-0.025</td>
+<td align="right">0.963</td>
+<td align="right">1.000</td>
+<td align="right">0.037</td>
+<td align="left">overfit</td>
+<td align="right">0.001</td>
+</tr>
+<tr class="even">
+<td align="left">Madison.PineButte</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">40</td>
+<td align="right">0.754</td>
+<td align="right">0.593</td>
+<td align="right">0.641</td>
+<td align="right">-0.048</td>
+<td align="right">0.488</td>
+<td align="right">0.488</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.392</td>
+</tr>
+<tr class="odd">
+<td align="left">Madison.PineButte</td>
+<td align="left">age-1 year</td>
+<td align="right">40</td>
+<td align="right">0.804</td>
+<td align="right">0.623</td>
+<td align="right">0.641</td>
+<td align="right">-0.018</td>
+<td align="right">0.100</td>
+<td align="right">0.200</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.058</td>
+</tr>
+<tr class="even">
+<td align="left">Madison.PineButte</td>
+<td align="left">age-2 year</td>
+<td align="right">40</td>
+<td align="right">0.824</td>
+<td align="right">0.634</td>
+<td align="right">0.641</td>
+<td align="right">-0.007</td>
+<td align="right">0.038</td>
+<td align="right">0.112</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.380</td>
+</tr>
+<tr class="odd">
+<td align="left">Missouri.Cascade</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">40</td>
+<td align="right">0.615</td>
+<td align="right">0.540</td>
+<td align="right">0.554</td>
+<td align="right">-0.014</td>
+<td align="right">0.975</td>
+<td align="right">1.000</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.268</td>
+</tr>
+<tr class="even">
+<td align="left">Missouri.Cascade</td>
+<td align="left">age-1 year</td>
+<td align="right">40</td>
+<td align="right">0.633</td>
+<td align="right">0.556</td>
+<td align="right">0.554</td>
+<td align="right">0.002</td>
+<td align="right">0.750</td>
+<td align="right">1.000</td>
+<td align="right">0.038</td>
+<td align="left">weak</td>
+<td align="right">0.416</td>
+</tr>
+<tr class="odd">
+<td align="left">Missouri.Cascade</td>
+<td align="left">age-2 year</td>
+<td align="right">40</td>
+<td align="right">0.647</td>
+<td align="right">0.472</td>
+<td align="right">0.554</td>
+<td align="right">-0.082</td>
+<td align="right">0.375</td>
+<td align="right">1.000</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.379</td>
+</tr>
+<tr class="even">
+<td align="left">Missouri.Craig</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">39</td>
+<td align="right">0.359</td>
+<td align="right">-0.261</td>
+<td align="right">0.061</td>
+<td align="right">-0.322</td>
+<td align="right">0.769</td>
+<td align="right">0.872</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.410</td>
+</tr>
+<tr class="odd">
+<td align="left">Missouri.Craig</td>
+<td align="left">age-1 year</td>
+<td align="right">39</td>
+<td align="right">0.388</td>
+<td align="right">-0.050</td>
+<td align="right">0.061</td>
+<td align="right">-0.112</td>
+<td align="right">0.436</td>
+<td align="right">0.872</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.481</td>
+</tr>
+<tr class="even">
+<td align="left">Missouri.Craig</td>
+<td align="left">age-2 year</td>
+<td align="right">39</td>
+<td align="right">0.436</td>
+<td align="right">0.118</td>
+<td align="right">0.061</td>
+<td align="right">0.057</td>
+<td align="right">0.154</td>
+<td align="right">0.462</td>
+<td align="right">0.038</td>
+<td align="left">weak</td>
+<td align="right">0.418</td>
+</tr>
+<tr class="odd">
+<td align="left">RockCreek.FishAndGame</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">17</td>
+<td align="right">0.585</td>
+<td align="right">0.062</td>
+<td align="right">0.208</td>
+<td align="right">-0.146</td>
+<td align="right">0.588</td>
+<td align="right">0.588</td>
+<td align="right">0.088</td>
+<td align="left">overfit</td>
+<td align="right">0.479</td>
+</tr>
+<tr class="even">
+<td align="left">RockCreek.FishAndGame</td>
+<td align="left">age-1 year</td>
+<td align="right">17</td>
+<td align="right">0.722</td>
+<td align="right">0.317</td>
+<td align="right">0.208</td>
+<td align="right">0.110</td>
+<td align="right">0.147</td>
+<td align="right">0.441</td>
+<td align="right">0.088</td>
+<td align="left">weak</td>
+<td align="right">0.489</td>
+</tr>
+<tr class="odd">
+<td align="left">RockCreek.FishAndGame</td>
+<td align="left">age-2 year</td>
+<td align="right">17</td>
+<td align="right">0.665</td>
+<td align="right">-0.037</td>
+<td align="right">0.208</td>
+<td align="right">-0.244</td>
+<td align="right">0.294</td>
+<td align="right">0.588</td>
+<td align="right">0.088</td>
+<td align="left">overfit</td>
+<td align="right">0.555</td>
+</tr>
+<tr class="even">
+<td align="left">Shields.ConvictGrade</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">38</td>
+<td align="right">0.173</td>
+<td align="right">-0.155</td>
+<td align="right">-0.072</td>
+<td align="right">-0.083</td>
+<td align="right">0.434</td>
+<td align="right">1.000</td>
+<td align="right">0.039</td>
+<td align="left">overfit</td>
+<td align="right">0.084</td>
+</tr>
+<tr class="odd">
+<td align="left">Shields.ConvictGrade</td>
+<td align="left">age-1 year</td>
+<td align="right">38</td>
+<td align="right">0.105</td>
+<td align="right">-0.173</td>
+<td align="right">-0.072</td>
+<td align="right">-0.101</td>
+<td align="right">0.947</td>
+<td align="right">1.000</td>
+<td align="right">0.039</td>
+<td align="left">overfit</td>
+<td align="right">-0.446</td>
+</tr>
+<tr class="even">
+<td align="left">Shields.ConvictGrade</td>
+<td align="left">age-2 year</td>
+<td align="right">38</td>
+<td align="right">0.122</td>
+<td align="right">-0.128</td>
+<td align="right">-0.072</td>
+<td align="right">-0.056</td>
+<td align="right">0.789</td>
+<td align="right">1.000</td>
+<td align="right">0.039</td>
+<td align="left">overfit</td>
+<td align="right">0.158</td>
+</tr>
+<tr class="odd">
+<td align="left">Smith.EagleCreek</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">24</td>
+<td align="right">0.456</td>
+<td align="right">0.315</td>
+<td align="right">0.340</td>
+<td align="right">-0.025</td>
+<td align="right">0.896</td>
+<td align="right">1.000</td>
+<td align="right">0.062</td>
+<td align="left">overfit</td>
+<td align="right">0.462</td>
+</tr>
+<tr class="even">
+<td align="left">Smith.EagleCreek</td>
+<td align="left">age-1 year</td>
+<td align="right">24</td>
+<td align="right">0.494</td>
+<td align="right">0.298</td>
+<td align="right">0.340</td>
+<td align="right">-0.042</td>
+<td align="right">0.500</td>
+<td align="right">1.000</td>
+<td align="right">0.062</td>
+<td align="left">overfit</td>
+<td align="right">-0.118</td>
+</tr>
+<tr class="odd">
+<td align="left">Smith.EagleCreek</td>
+<td align="left">age-2 year</td>
+<td align="right">24</td>
+<td align="right">0.620</td>
+<td align="right">0.459</td>
+<td align="right">0.340</td>
+<td align="right">0.119</td>
+<td align="right">0.125</td>
+<td align="right">0.375</td>
+<td align="right">0.062</td>
+<td align="left">weak</td>
+<td align="right">0.451</td>
+</tr>
+<tr class="even">
+<td align="left">Yellowstone.CorwinSprings</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">38</td>
+<td align="right">0.500</td>
+<td align="right">0.281</td>
+<td align="right">0.373</td>
+<td align="right">-0.092</td>
+<td align="right">0.605</td>
+<td align="right">0.868</td>
+<td align="right">0.039</td>
+<td align="left">overfit</td>
+<td align="right">0.383</td>
+</tr>
+<tr class="odd">
+<td align="left">Yellowstone.CorwinSprings</td>
+<td align="left">age-1 year</td>
+<td align="right">38</td>
+<td align="right">0.526</td>
+<td align="right">0.375</td>
+<td align="right">0.373</td>
+<td align="right">0.002</td>
+<td align="right">0.434</td>
+<td align="right">0.868</td>
+<td align="right">0.039</td>
+<td align="left">weak</td>
+<td align="right">0.531</td>
+</tr>
+<tr class="even">
+<td align="left">Yellowstone.CorwinSprings</td>
+<td align="left">age-2 year</td>
+<td align="right">38</td>
+<td align="right">0.568</td>
+<td align="right">0.388</td>
+<td align="right">0.373</td>
+<td align="right">0.015</td>
+<td align="right">0.184</td>
+<td align="right">0.553</td>
+<td align="right">0.039</td>
+<td align="left">weak</td>
+<td align="right">0.299</td>
+</tr>
+<tr class="odd">
+<td align="left">Yellowstone.MillCreek</td>
+<td align="left">spawning &amp; age-0 year</td>
+<td align="right">40</td>
+<td align="right">0.197</td>
+<td align="right">-0.286</td>
+<td align="right">-0.201</td>
+<td align="right">-0.085</td>
+<td align="right">0.262</td>
+<td align="right">0.500</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.551</td>
+</tr>
+<tr class="even">
+<td align="left">Yellowstone.MillCreek</td>
+<td align="left">age-1 year</td>
+<td align="right">40</td>
+<td align="right">0.239</td>
+<td align="right">-0.307</td>
+<td align="right">-0.201</td>
+<td align="right">-0.106</td>
+<td align="right">0.138</td>
+<td align="right">0.413</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.655</td>
+</tr>
+<tr class="odd">
+<td align="left">Yellowstone.MillCreek</td>
+<td align="left">age-2 year</td>
+<td align="right">40</td>
+<td align="right">0.196</td>
+<td align="right">-0.443</td>
+<td align="right">-0.201</td>
+<td align="right">-0.242</td>
+<td align="right">0.250</td>
+<td align="right">0.500</td>
+<td align="right">0.038</td>
+<td align="left">overfit</td>
+<td align="right">0.540</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>site</em>: the river reach;
+each reach is one population per species.   <em>stage</em>: the
+hydrograph year of a cohort’s life the curve is fitted to, named by the
+life stage the cohort is in during that calendar year (Methods 2).  
+<em>n_years</em>: recruit-years in the fit: years with fish data and a
+complete hydrograph for every stage.   <em>r2_insample</em>: R-squared
+on the years the model was fitted to; always optimistic, and higher with
+more terms whether or not they mean anything.   <em>r2_blocked</em>:
+cross-validated R-squared: each block of consecutive years predicted by
+a model fitted without it (model averaging redone inside every fold).
+Negative = worse than predicting the average year.  
+<em>r2_blocked_stock</em>: the same for spawner abundance alone, with no
+flow.   <em>cv_gain</em>: r2_blocked minus r2_blocked_stock: what flow
+adds to predicting unseen years beyond density dependence. Must be &gt;
+0 to pass.   <em>p_value</em>: share of wrong-year alignments of the
+same fish and flow series (every circular shift, forward and reversed)
+that fit at least as well in sample as the real one.   <em>p_adj</em>:
+p_value adjusted for trying several stages (Holm) or, for survival,
+several lags. Must be &lt;= 0.10 to pass.   <em>p_floor</em>: the
+smallest p_adj this many years can produce; above 0.10 the river cannot
+pass whatever its data say.   <em>verdict</em>: validated = passes both
+tests; weak = predicts unseen years but not beyond chance alignments;
+too short = record too short for the permutation test; overfit = flow
+makes predictions of unseen years worse (Methods 10).  
+<em>cor_fpc_penalized</em>: correlation over the 365 days between the
+flow-mode curve and the penalized-spline curve; near 1 = the two
+estimators put the effect in the same place.
+</div>
+</div>
+</div>
+</div>
+<div id="penalized" class="section level2">
+<h2>8. A second estimator: the penalized spline</h2>
+<p>The same data fitted with no modes at all: β(t) as a penalized spline
+in day of year (<code>mgcv</code>, 20 basis functions, smoothness chosen
+by REML). Its prior is smoothness rather than the river’s flow modes. It
+goes through the same cross-validation and permutation, and
+<strong><code>cor_fpc_penalized</code></strong> is the correlation of
+its curve with the flow-mode curve. Where the two agree in shape, the
+shape is in the data; where they disagree, it is coming from an
+estimator, and only seasonal statements are defensible. It is reported
+beside the gate, not part of it.</p>
+</div>
+<div id="survival" class="section level2">
+<h2>9. Adult survival</h2>
+<p>The adult part of the life cycle. The response is the survival
+<strong>process deviate</strong> from the null IPM –
+<code>logit(survival_t)</code> minus the IPM’s density-dependent
+prediction – so density is already removed and no stock term is needed.
+It is fitted against the same year’s hydrograph (lag 0) and the year
+before (lag 1); the better lag in sample is kept, which is a choice made
+after looking, so its p-value is multiplied by the number of lags tried.
+Otherwise the same flow modes, model averaging and gate as
+recruitment.</p>
+</div>
+<div id="arithmetic" class="section level2">
+<h2>10. What “arithmetic” means</h2>
+<p>Every curve on this site is computed whether or not the data support
+it: least squares always returns coefficients, and averaging them always
+returns a curve. A curve that has <strong>not</strong> passed the gate
+is called <strong>arithmetic</strong> – a correct calculation of how
+flow and log(R/S) co-varied in the years it was fitted to, with no
+evidence that the relation would hold in a year the model did not
+see.</p>
+<p><strong>Why a validated curve is different.</strong> It predicts
+blocks of years held out of the fit better than spawner abundance alone
+does, <em>and</em> its fit is better than nearly all fits obtained by
+lining the same fish record up with the wrong years of the same flow
+record. Together these say the association is not just a flexible
+regression fitting noise. Arithmetic curves have not shown that.</p>
+<p><strong>Why curves fail – it is not always overfitting.</strong> 05
+records which of three reasons applies:</p>
+<table>
+<caption>The four gate verdicts.</caption>
+<colgroup>
+<col width="2%" />
+<col width="9%" />
+<col width="50%" />
+<col width="22%" />
+<col width="15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">verdict</th>
+<th align="left">what the tests say</th>
+<th align="left">likely cause</th>
+<th align="left">what the curve is good for</th>
+<th align="left">what would change it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">validated</td>
+<td align="left">cv_gain &gt; 0 and p_adj &lt;= 0.10</td>
+<td align="left">a relation that holds out of sample</td>
+<td align="left">a finding about this river and stage</td>
+<td align="left">–</td>
+</tr>
+<tr class="even">
+<td align="left">weak</td>
+<td align="left">cv_gain &gt; 0, but p_adj &gt; 0.10</td>
+<td align="left">a real but small effect the record cannot separate from
+chance, or a lucky gain on held-out blocks</td>
+<td align="left">a hypothesis worth more years, another river, or
+pooling</td>
+<td align="left">more years; a pooled analysis</td>
+</tr>
+<tr class="odd">
+<td align="left">too short</td>
+<td align="left">p_floor &gt; 0.10 (and cv_gain &gt; 0)</td>
+<td align="left">too few years: even a perfect fit could not reach the
+threshold after adjustment</td>
+<td align="left">nothing on its own; it still informs the pooled
+models</td>
+<td align="left">more years</td>
+</tr>
+<tr class="even">
+<td align="left">overfit</td>
+<td align="left">cv_gain &lt;= 0</td>
+<td align="left">the flow terms fit noise in the fitted years:
+overfitting. With 30-40 years and several modes the regression can
+always fit something; averaging shrinks weak modes but cannot stop
+this</td>
+<td align="left">very little; most likely noise. In the pooled models it
+is one river among many</td>
+<td align="left">a different stage or estimator; it may simply be
+noise</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>verdict</em>: validated =
+passes both tests; weak = predicts unseen years but not beyond chance
+alignments; too short = record too short for the permutation test;
+overfit = flow makes predictions of unseen years worse (Methods 10).  
+<em>what the tests say</em>: the gate quantities that put a curve in
+this class (section 7).   <em>likely cause</em>: what usually produces
+that pattern.   <em>what the curve is good for</em>: how to use a curve
+with this verdict.   <em>what would change it</em>: what could move it
+to validated.
+</div>
+<p>Other limits sit under every verdict and are not visible in any one
+of them:</p>
+<ul>
+<li><strong>The IPM’s uncertainty.</strong> If much of the year-to-year
+variation in log(R/S) is the IPM being unsure (figure
+<code>01_f1a</code> on each Among sites page), no flow model can explain
+it, and the remedy is better fish data, not more modes.</li>
+<li><strong>What the modes cannot represent.</strong> An effect carried
+by a flow mode below the floor (section 4), or on days when flow hardly
+varies between years (figure <code>02_f2d</code> on each site page),
+cannot appear in the curve – so a curve can fail, or look flat, where
+flow does matter.</li>
+<li><strong>Non-stationarity.</strong> A relation that changed over the
+record (a new dam operation, whirling disease) fails the blocked
+cross-validation even if it held within each period.</li>
+</ul>
+<p><strong>What arithmetic curves are used for.</strong> Describing
+where the record, as it stands, puts weight; generating hypotheses and
+windows to test with new data; diagnosing why a river cannot answer the
+question (overfit vs too short); and as each river’s contribution to the
+pooled models. That last use is legitimate because the pooled models
+weigh each river by how much its data say, shrink its departure from the
+shared curve accordingly, and are validated on their own (section 12) –
+they do not inherit a warrant from the site-level gate, nor need
+one.</p>
+<p><strong>What they should not be used for.</strong> Statements that
+flow on given days affects recruitment at that river; flow targets;
+effect sizes quoted as findings.</p>
+<div id="precision" class="section level3">
+<h3>What a river that fails can still tell you</h3>
+<p>The gate asks whether flow <strong>predicts</strong>; it is a yes/no
+test, and failing it is absence of evidence. A separate question has a
+useful answer at every river, pass or fail: <strong>how big could the
+effect be?</strong> That is a question about precision, and it is
+answered per season and stage from the seasonal anchor (section 6),
+whose four seasons are fixed in advance so its intervals are not
+narrowed by model selection.</p>
+<ul>
+<li><strong>The threshold.</strong> The smallest change worth detecting
+is a <strong>20% change in recruits per spawner</strong> for a 1-SD
+wetter season (<code>CFG$precision</code>). On the log scale used
+everywhere else that is +0.18 for an increase and -0.22 for a
+decrease.</li>
+<li><strong>What the record says</strong> – where the season’s 80% range
+sits (the same interval every figure shows; at 80%, “rules out” is an
+equivalence test at the 10% level, and “20%+ change” a one-sided test at
+10%):
+<ul>
+<li><em>rules out a 20% change</em>: the whole range is inside -20% to
++20%. Flow in that season does not change recruitment that much at this
+river – a real, usable result, even at a stage that failed the
+gate.</li>
+<li><em>20%+ change</em>: the whole range is beyond one end.</li>
+<li><em>a change, size unclear</em>: the range excludes no change but
+crosses the line.</li>
+<li><em>can’t tell</em>: the range includes no change and crosses the
+line. The record cannot answer the question at this threshold.</li>
+</ul></li>
+<li><strong>Detectable change.</strong> The change this record would
+detect 80% of the time with a 5% two-sided test of that one season: 2.8
+standard errors, shown as a % change. It says how good the record is,
+whatever the estimate turned out to be. <strong>Power for a 20%
+change</strong> is the chance of detecting a change of exactly that
+size.</li>
+<li><strong>What these are not.</strong> Power is computed for a change
+fixed in advance, never for the estimated one – “observed power” is only
+the p-value restated (Hoenig and Heisey 2001, <em>The American
+Statistician</em> 55:19-24). The detectable change is for one season’s
+coefficient, not for the gate, which is stricter (it needs out-of-sample
+prediction and a permutation test, adjusted across stages); the gate’s
+own detection limit would need simulation. With twelve cells per river,
+about one in twenty will look like a “change” by chance.</li>
+<li><strong>Why seasons, not the daily curve.</strong> The daily curve’s
+band is a poor guide to precision: model averaging makes each
+coefficient part spike-at-zero, which narrows the band, and the band
+only covers shapes the kept modes can represent – an effect outside them
+shows zero width, not a wide one.</li>
+</ul>
+<p>The pooled seasonal model (section 12) gets the same reading on each
+Among sites page: Montana-wide, the ranges are narrower, so cells a
+single river cannot answer often become “rules out” or “change”.</p>
+</div>
+<div id="release-methods" class="section level3">
+<h3>More water over a window: 7-, 14- and 28-day sums of beta(t)</h3>
+<p>beta(t) answers “what does <strong>one</strong> day 1 SD wetter do?”.
+Flow that stays high does so for days or weeks. Because every model here
+is linear in the daily flow anomaly x(t), the change in log(R/S) from
+any change in the hydrograph is the sum of beta(t) times the change on
+each day. If every day of a w-day window is 1 SD wetter:</p>
+<p>effect size = change in log(R/S) = S_w(t), the sum of beta over the w
+days centred on t % change in recruits per spawner = 100 x (exp(S_w(t))
+- 1)</p>
+<p>This is exact, not an approximation.
+<code>CFG$release$flow_increase_sd</code> (k, 1 here) scales it: k SD on
+every day gives k x S_w(t). <code>R/08b_release_windows.R</code>
+computes it for every date, stage and window length
+(<code>CFG$release</code>):</p>
+<ol style="list-style-type: decimal">
+<li><strong>The window.</strong> Centred on each date: 7 days = t-3 to
+t+3, 14 days = t-6 to t+7, 28 days = t-13 to t+14 (one more day forward
+when w is even). The stage curves are laid end to end, so a window
+across 1 January runs into the next stage of the <em>same</em> cohort. A
+window that would run outside the fitted life cycle (before the first
+stage, after the last) is left blank.</li>
+<li><strong>The sum.</strong> beta(t) = Phi b, so S_w(t) = a’b, with a =
+the sum of the window’s rows of Phi – the river’s own modes (single
+river) or the common modes (pooled, model A).</li>
+<li><strong>The interval.</strong> se = sqrt(a’ V a), from the
+coefficients’ total covariance: between-draw (IPM) from the posterior
+draws, plus within-draw (model averaging, section 5). Every stage at a
+river was fitted to the same draws, so the IPM part is taken jointly
+across stages and keeps their correlation; the averaging part is per
+stage. Pooled: model A’s IPM + fit covariance (section 12). Not the sum
+of the daily intervals: neighbouring days are almost perfectly
+correlated, so adding daily se’s overstates the uncertainty and adding
+their variances understates it.</li>
+<li><strong>To a % change, and what 1 SD is.</strong> The effect size
+and both ends of its interval are put through 100 x (exp(.) - 1). Flow
+is standardized as log(Q) minus that day’s mean, over one SD for the
+whole river (section 3), so 1 SD is the same <strong>% above typical
+flow on every day</strong>: exp(global SD) - 1, about +35% at a global
+SD of 0.30. Each river’s page says what it is there, the dashed line in
+its top panel draws it, and the table gives the acre-feet it adds over
+the window at typical flow – more at the runoff peak than at baseflow,
+for the same SD. The pooled curve is per SD of each river’s own flow, so
+it needs no conversion. <strong>Not the same “1 SD” as the seasons and
+life-history windows</strong> (sections 6 and 12): those are 1 SD of the
+season’s or window’s <em>average</em> anomaly across years, a typically
+wet season. Here every day of the window is 1 daily SD above normal – a
+rarer event, more so the longer the window (check 5).</li>
+<li><strong>Two checks; an estimate that fails either is drawn faded and
+left out of the tables.</strong> <em>Beyond the record</em>: fewer than
+10% of the record’s years had flow averaging +1 SD above normal over
+that window. <em>The modes miss it</em>: the modes reproduce less than
+50% of the year-to-year variation in flow over the window (R-squared of
+the reconstructed against the actual window means). There, beta(t) is
+held near zero by the basis, whatever the fish did, and its interval is
+narrow for the same reason – a “rules out” there would be false
+precision (see <em>Why seasons, not the daily curve</em>, above).</li>
+<li><strong>Best and worst date</strong> per stage and window length:
+the largest and smallest change among the windows that pass both checks.
+Each comes with the same window summed from the penalized spline
+(section 8; not built from the modes) and, at a single river, the
+acre-feet that +1 SD over the window is.</li>
+</ol>
+<p><strong>What the sums can and cannot say.</strong></p>
+<ul>
+<li><strong>They are arithmetic on beta(t).</strong> No new data, no new
+test: each inherits its stage’s gate verdict. A validated stage’s window
+sums describe that river; the others are arithmetic in the sense of
+section 10.</li>
+<li><strong>Timing is only as sharp as the modes.</strong> beta(t)
+cannot change faster than the modes do, so the 7-day sum is close to 7 x
+beta(t), and the three widths differ mostly in size, not shape. Where
+wet years are wet all year, a single record cannot tell one month from
+the next, and the curve’s peak – so the best date – drifts to wherever
+the leading mode is largest, often the runoff peak. In simulated data
+with a flow effect planted in October-November only, a tailwater’s own
+(validated) curve peaked in June, while the pooled curve, using every
+river’s years, put it in October. Read a single river’s date against the
+spline column and the pooled curve; the pooled curve is the better guide
+to <strong>when</strong>, the river’s own to <strong>how much
+there</strong>.</li>
+<li><strong>The best of 365 dates is selected.</strong> Its estimate
+leans away from zero and its interval is not widened for the choice.
+Read the date as “around when”.</li>
+<li><strong>The class is about that much water for that long, not the
+stage.</strong> “Rules out a 20% change” means +1 SD on every day of
+that window does not move recruits per spawner by 20%; more water, or a
+longer window, can.</li>
+<li><strong>A window is assumed to act alone.</strong> Wet windows in
+the record came inside wet years and with their temperatures; a release
+adds water to one window. The answer assumes a window’s effect does not
+depend on the rest of the year or on what else a release changes – the
+same linearity that makes beta(t) a curve.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="part-ii-among-rivers-one-species" class="section level1">
+<h1>Part II – among rivers, one species</h1>
+<div id="common" class="section level2">
+<h2>11. Common flow modes: M1, M2, …</h2>
+<p>Each river’s own modes are the right description of that river, but
+FPC2 is a different shape at every river, so their coefficients cannot
+be compared or pooled. Script 06 runs one functional PCA over every
+river’s standardized hydrographs stacked together (reaches that read the
+same gage enter once) and keeps 90% of the variation, at most 10 modes,
+each carrying at least 1%. These are the <strong>common modes M1, M2,
+…</strong>; every river-year is scored on them. <em>Why a fixed floor
+here rather than the record-length floor:</em> the stacked record is
+about a thousand river-years, where two years’ worth would be a fraction
+of a percent and mean nothing. <em>Why a cap:</em> the pooled model
+carries stages x modes fixed slopes and as many random slopes.</p>
+<p>Each species’ 06 uses that species’ rivers, so where the two species’
+river sets differ, so do their common modes: M2 for brown trout is not
+M2 for rainbow trout. The cost of a shared basis is that a river whose
+variation is unusual is described less well:</p>
+<div id="how-well-the-common-modes-fit-each-river"
+class="section level3 tabset">
+<h3 class="tabset">How well the common modes fit each river</h3>
+<div id="brown-trout-1" class="section level4">
+<h4>Brown trout</h4>
+<table>
+<caption>How much of each river’s own flow variation that species’
+common modes carry.</caption>
+<colgroup>
+<col width="31%" />
+<col width="19%" />
+<col width="15%" />
+<col width="7%" />
+<col width="15%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">site</th>
+<th align="right">captured_common</th>
+<th align="right">captured_own</th>
+<th align="right">K_own</th>
+<th align="right">peak_to_base</th>
+<th align="right">peak_doy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Bitterroot.Darby</td>
+<td align="right">79.843</td>
+<td align="right">75.003</td>
+<td align="right">6</td>
+<td align="right">15.657</td>
+<td align="right">150</td>
+</tr>
+<tr class="even">
+<td align="left">Madison.Norris</td>
+<td align="right">80.706</td>
+<td align="right">76.085</td>
+<td align="right">4</td>
+<td align="right">2.464</td>
+<td align="right">159</td>
+</tr>
+<tr class="odd">
+<td align="left">Boulder.B2</td>
+<td align="right">81.937</td>
+<td align="right">72.021</td>
+<td align="right">4</td>
+<td align="right">23.878</td>
+<td align="right">158</td>
+</tr>
+<tr class="even">
+<td align="left">RockCreek.FishAndGame</td>
+<td align="right">82.289</td>
+<td align="right">70.325</td>
+<td align="right">4</td>
+<td align="right">11.652</td>
+<td align="right">150</td>
+</tr>
+<tr class="odd">
+<td align="left">Madison.Varney</td>
+<td align="right">84.174</td>
+<td align="right">74.889</td>
+<td align="right">2</td>
+<td align="right">2.911</td>
+<td align="right">157</td>
+</tr>
+<tr class="even">
+<td align="left">BigHole.Melrose</td>
+<td align="right">84.833</td>
+<td align="right">74.172</td>
+<td align="right">4</td>
+<td align="right">14.536</td>
+<td align="right">159</td>
+</tr>
+<tr class="odd">
+<td align="left">Blackfoot.Johnsrud</td>
+<td align="right">84.995</td>
+<td align="right">74.268</td>
+<td align="right">4</td>
+<td align="right">10.355</td>
+<td align="right">148</td>
+</tr>
+<tr class="even">
+<td align="left">Blackfoot.ScottyBrown</td>
+<td align="right">84.995</td>
+<td align="right">74.268</td>
+<td align="right">4</td>
+<td align="right">10.355</td>
+<td align="right">148</td>
+</tr>
+<tr class="odd">
+<td align="left">Ruby.Vigilante</td>
+<td align="right">85.257</td>
+<td align="right">74.118</td>
+<td align="right">4</td>
+<td align="right">13.866</td>
+<td align="right">150</td>
+</tr>
+<tr class="even">
+<td align="left">Smith.EagleCreek</td>
+<td align="right">86.056</td>
+<td align="right">76.897</td>
+<td align="right">3</td>
+<td align="right">8.022</td>
+<td align="right">148</td>
+</tr>
+<tr class="odd">
+<td align="left">Shields.ConvictGrade</td>
+<td align="right">87.391</td>
+<td align="right">73.780</td>
+<td align="right">3</td>
+<td align="right">10.688</td>
+<td align="right">150</td>
+</tr>
+<tr class="even">
+<td align="left">Madison.PineButte</td>
+<td align="right">89.258</td>
+<td align="right">82.640</td>
+<td align="right">4</td>
+<td align="right">1.927</td>
+<td align="right">157</td>
+</tr>
+<tr class="odd">
+<td align="left">BigHole.HogBack</td>
+<td align="right">89.728</td>
+<td align="right">73.209</td>
+<td align="right">3</td>
+<td align="right">15.165</td>
+<td align="right">159</td>
+</tr>
+<tr class="even">
+<td align="left">Yellowstone.MillCreek</td>
+<td align="right">90.449</td>
+<td align="right">78.454</td>
+<td align="right">4</td>
+<td align="right">12.272</td>
+<td align="right">158</td>
+</tr>
+<tr class="odd">
+<td align="left">Ruby.SilverSprings</td>
+<td align="right">90.614</td>
+<td align="right">58.273</td>
+<td align="right">1</td>
+<td align="right">3.040</td>
+<td align="right">154</td>
+</tr>
+<tr class="even">
+<td align="left">Yellowstone.CorwinSprings</td>
+<td align="right">91.306</td>
+<td align="right">79.776</td>
+<td align="right">4</td>
+<td align="right">15.531</td>
+<td align="right">157</td>
+</tr>
+<tr class="odd">
+<td align="left">Beaverhead.FishAndGame</td>
+<td align="right">91.865</td>
+<td align="right">80.482</td>
+<td align="right">2</td>
+<td align="right">1.611</td>
+<td align="right">74</td>
+</tr>
+<tr class="even">
+<td align="left">Missouri.Cascade</td>
+<td align="right">93.938</td>
+<td align="right">89.446</td>
+<td align="right">4</td>
+<td align="right">1.796</td>
+<td align="right">170</td>
+</tr>
+<tr class="odd">
+<td align="left">Missouri.Craig</td>
+<td align="right">93.938</td>
+<td align="right">89.446</td>
+<td align="right">4</td>
+<td align="right">1.796</td>
+<td align="right">170</td>
+</tr>
+<tr class="even">
+<td align="left">Bitterroot.BellCrossing</td>
+<td align="right">94.928</td>
+<td align="right">87.438</td>
+<td align="right">3</td>
+<td align="right">33.434</td>
+<td align="right">158</td>
+</tr>
+<tr class="odd">
+<td align="left">Beaverhead.Hildreth</td>
+<td align="right">94.949</td>
+<td align="right">87.110</td>
+<td align="right">2</td>
+<td align="right">10.381</td>
+<td align="right">205</td>
+</tr>
+<tr class="even">
+<td align="left">Bighorn.MallardsLanding</td>
+<td align="right">95.566</td>
+<td align="right">82.611</td>
+<td align="right">2</td>
+<td align="right">2.103</td>
+<td align="right">174</td>
+</tr>
+<tr class="odd">
+<td align="left">Bighorn.Bighorn</td>
+<td align="right">95.860</td>
+<td align="right">84.353</td>
+<td align="right">2</td>
+<td align="right">2.296</td>
+<td align="right">169</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>site</em>: the river reach;
+each reach is one population per species.   <em>captured_common</em>: %
+of this river’s flow variation the common modes (M1, M2, …) carry.  
+<em>captured_own</em>: % carried by the river’s own modes (FPC1, FPC2,
+…), for comparison.   <em>K_own</em>: number of the river’s own modes.  
+<em>peak_to_base</em>: highest / lowest day of the river’s typical
+(geometric-mean) hydrograph; low = flat, regulated flow.  
+<em>peak_doy</em>: day of year of the typical hydrograph’s peak.
+</div>
+</div>
+<div id="rainbow-trout-1" class="section level4">
+<h4>Rainbow trout</h4>
+<table>
+<caption>How much of each river’s own flow variation that species’
+common modes carry.</caption>
+<colgroup>
+<col width="31%" />
+<col width="19%" />
+<col width="15%" />
+<col width="7%" />
+<col width="15%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">site</th>
+<th align="right">captured_common</th>
+<th align="right">captured_own</th>
+<th align="right">K_own</th>
+<th align="right">peak_to_base</th>
+<th align="right">peak_doy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Bitterroot.Darby</td>
+<td align="right">80.030</td>
+<td align="right">75.003</td>
+<td align="right">6</td>
+<td align="right">15.657</td>
+<td align="right">150</td>
+</tr>
+<tr class="even">
+<td align="left">Madison.Norris</td>
+<td align="right">81.025</td>
+<td align="right">76.085</td>
+<td align="right">4</td>
+<td align="right">2.464</td>
+<td align="right">159</td>
+</tr>
+<tr class="odd">
+<td align="left">Boulder.B2</td>
+<td align="right">82.136</td>
+<td align="right">72.021</td>
+<td align="right">4</td>
+<td align="right">23.878</td>
+<td align="right">158</td>
+</tr>
+<tr class="even">
+<td align="left">RockCreek.FishAndGame</td>
+<td align="right">82.368</td>
+<td align="right">70.325</td>
+<td align="right">4</td>
+<td align="right">11.652</td>
+<td align="right">150</td>
+</tr>
+<tr class="odd">
+<td align="left">Madison.Varney</td>
+<td align="right">84.326</td>
+<td align="right">74.889</td>
+<td align="right">2</td>
+<td align="right">2.911</td>
+<td align="right">157</td>
+</tr>
+<tr class="even">
+<td align="left">BigHole.Melrose</td>
+<td align="right">84.949</td>
+<td align="right">74.172</td>
+<td align="right">4</td>
+<td align="right">14.536</td>
+<td align="right">159</td>
+</tr>
+<tr class="odd">
+<td align="left">Blackfoot.Johnsrud</td>
+<td align="right">84.993</td>
+<td align="right">74.268</td>
+<td align="right">4</td>
+<td align="right">10.355</td>
+<td align="right">148</td>
+</tr>
+<tr class="even">
+<td align="left">Blackfoot.ScottyBrown</td>
+<td align="right">84.993</td>
+<td align="right">74.268</td>
+<td align="right">4</td>
+<td align="right">10.355</td>
+<td align="right">148</td>
+</tr>
+<tr class="odd">
+<td align="left">Smith.EagleCreek</td>
+<td align="right">86.205</td>
+<td align="right">76.897</td>
+<td align="right">3</td>
+<td align="right">8.022</td>
+<td align="right">148</td>
+</tr>
+<tr class="even">
+<td align="left">Shields.ConvictGrade</td>
+<td align="right">87.485</td>
+<td align="right">73.780</td>
+<td align="right">3</td>
+<td align="right">10.688</td>
+<td align="right">150</td>
+</tr>
+<tr class="odd">
+<td align="left">Madison.PineButte</td>
+<td align="right">89.281</td>
+<td align="right">82.640</td>
+<td align="right">4</td>
+<td align="right">1.927</td>
+<td align="right">157</td>
+</tr>
+<tr class="even">
+<td align="left">BigHole.HogBack</td>
+<td align="right">89.696</td>
+<td align="right">73.209</td>
+<td align="right">3</td>
+<td align="right">15.165</td>
+<td align="right">159</td>
+</tr>
+<tr class="odd">
+<td align="left">Yellowstone.MillCreek</td>
+<td align="right">90.526</td>
+<td align="right">78.454</td>
+<td align="right">4</td>
+<td align="right">12.272</td>
+<td align="right">158</td>
+</tr>
+<tr class="even">
+<td align="left">Yellowstone.CorwinSprings</td>
+<td align="right">91.342</td>
+<td align="right">79.776</td>
+<td align="right">4</td>
+<td align="right">15.531</td>
+<td align="right">157</td>
+</tr>
+<tr class="odd">
+<td align="left">Missouri.Cascade</td>
+<td align="right">93.891</td>
+<td align="right">89.446</td>
+<td align="right">4</td>
+<td align="right">1.796</td>
+<td align="right">170</td>
+</tr>
+<tr class="even">
+<td align="left">Missouri.Craig</td>
+<td align="right">93.891</td>
+<td align="right">89.446</td>
+<td align="right">4</td>
+<td align="right">1.796</td>
+<td align="right">170</td>
+</tr>
+<tr class="odd">
+<td align="left">Beaverhead.Hildreth</td>
+<td align="right">94.647</td>
+<td align="right">87.110</td>
+<td align="right">2</td>
+<td align="right">10.381</td>
+<td align="right">205</td>
+</tr>
+<tr class="even">
+<td align="left">Bitterroot.BellCrossing</td>
+<td align="right">94.756</td>
+<td align="right">87.438</td>
+<td align="right">3</td>
+<td align="right">33.434</td>
+<td align="right">158</td>
+</tr>
+<tr class="odd">
+<td align="left">Bighorn.MallardsLanding</td>
+<td align="right">95.596</td>
+<td align="right">82.611</td>
+<td align="right">2</td>
+<td align="right">2.103</td>
+<td align="right">174</td>
+</tr>
+<tr class="even">
+<td align="left">Bighorn.Bighorn</td>
+<td align="right">95.912</td>
+<td align="right">84.353</td>
+<td align="right">2</td>
+<td align="right">2.296</td>
+<td align="right">169</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>site</em>: the river reach;
+each reach is one population per species.   <em>captured_common</em>: %
+of this river’s flow variation the common modes (M1, M2, …) carry.  
+<em>captured_own</em>: % carried by the river’s own modes (FPC1, FPC2,
+…), for comparison.   <em>K_own</em>: number of the river’s own modes.  
+<em>peak_to_base</em>: highest / lowest day of the river’s typical
+(geometric-mean) hydrograph; low = flat, regulated flow.  
+<em>peak_doy</em>: day of year of the typical hydrograph’s peak.
+</div>
+</div>
+</div>
+</div>
+<div id="pooled" class="section level2">
+<h2>12. Pooling: the Montana-wide picture</h2>
+<p>One row per river and recruit year, one species at a time. Every
+river keeps its own intercept and its own density dependence
+(<code>site + site:stock</code>); only the flow terms are shared, and
+<strong>all stages enter together</strong>, so each stage’s effect is
+estimated holding the others fixed – which removes the echo between
+neighbouring stages that the one-stage-at-a-time fits carry.</p>
+<table>
+<caption>The pooled models (R/07_pooled_lifecycle.R), fitted with mgcv
+by REML.</caption>
+<colgroup>
+<col width="4%" />
+<col width="61%" />
+<col width="34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">model</th>
+<th align="left">flow terms</th>
+<th align="left">role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">A</td>
+<td align="left">common modes x stage: a Montana-wide slope plus a
+random slope per river</td>
+<td align="left">primary</td>
+</tr>
+<tr class="even">
+<td align="left">A0</td>
+<td align="left">common modes x stage: the Montana-wide slope only</td>
+<td align="left">tests whether rivers differ (A against A0)</td>
+</tr>
+<tr class="odd">
+<td align="left">B</td>
+<td align="left">one penalized spline over the whole life cycle, 365
+days per stage (k = 40)</td>
+<td align="left">robustness: different assumptions, no modes</td>
+</tr>
+<tr class="even">
+<td align="left">C</td>
+<td align="left">four seasons x every stage: a Montana-wide slope plus a
+random slope per river</td>
+<td align="left">pre-registered, low-resolution anchor</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>model</em>: the model’s
+letter, as used in the figures and tables.   <em>flow terms</em>: what
+carries the flow effect (every model also has a river intercept and
+river-specific density dependence).   <em>role</em>: why the model is
+there.
+</div>
+<ul>
+<li><strong>Partial pooling.</strong> In A and C each river’s slope is
+the Montana-wide slope plus a departure (a random effect) shrunk toward
+zero by as much as that river’s data are uncertain. The size of the
+departures – one variance per term – is itself the answer to “do rivers
+respond alike?”. How far a river is pulled toward the shared curve
+depends on how much its own data say about its departure (record length,
+noise) relative to how much rivers vary – not on whether its own curve
+passed the gate.</li>
+<li><strong>IPM uncertainty.</strong> With smoothing parameters and
+variance components held at their REML values, every coefficient is a
+linear function of the response, <code>b = Vp X'y / scale</code>. So all
+1000 posterior draws at every river go through one matrix product
+(checked exact against refitting to 1e-15), and intervals add
+between-draw and within-fit covariance.</li>
+<li><strong>Life-history windows.</strong> For each window in the
+species’ life table, β(t) is summed over the window’s days and
+multiplied by the SD of the window’s mean anomaly: the change in
+log(R/S) for a year whose flow over that window is 1 SD above normal.
+Window dates are placeholders until cited.</li>
+<li><strong>Cross-validation.</strong> Folds hold out the <strong>same
+block of calendar years at every river at once</strong>, so a shared wet
+or dry year cannot sit in training at one river and in test at another.
+R-squared is computed on each river’s year-to-year variation (river
+means removed) and reported as a gain over river + stock alone. This is
+the pooled curves’ own warrant.</li>
+<li><strong>How rivers differ.</strong> Each river’s departures from
+model A are put through a PCA: rivers close together respond to flow
+alike, whatever their mean recruitment.</li>
+</ul>
+</div>
+<div id="regime-methods" class="section level2">
+<h2>13. Freestone vs tailwater rivers</h2>
+<p>Script 07b asks whether flow acts differently where a dam sets the
+hydrograph.</p>
+<ul>
+<li><strong>Which river is which.</strong> <code>REGIME_BY_SITE</code>
+in config_local.R; a river not listed is classed from its own flow
+record: the ratio of the highest to the lowest day of its typical
+(geometric-mean) hydrograph, below 4 = tailwater, because dams flatten
+the snowmelt peak. Both classes and the ratio are shown, so the rule can
+be checked against what is known about each dam.</li>
+<li><strong>The models.</strong> 07’s model A with one more term for
+every stage x common mode: the <strong>regime difference</strong>,
+tailwater minus freestone (model R); one response for both (R0); and the
+same with seasons (S, S0). Every river keeps its own intercept, density
+dependence and random flow slopes, so the difference is a fixed effect
+whose interval includes how much rivers vary within a regime.</li>
+<li><strong>Two tests.</strong> A joint Wald test that every difference
+term is zero (covariance includes IPM uncertainty, as above); and
+<strong>leave-one-river-out</strong> cross-validation: each river is
+held out, the models refitted on the rest, its flow response predicted
+from the fixed effects (its regime’s response, or the shared one), and
+its own intercept and density dependence fitted with that prediction
+held fixed. The score is the share of its remaining variance the
+borrowed response explains. <em>Why not year blocks:</em> with a random
+slope per river, the shared model already fits each tailwater’s own
+shape, so holding out years cannot tell whether the regime matters.
+Holding out the river asks what would be known about an unmonitored
+river from its regime alone.</li>
+<li><strong>Fitting.</strong> <code>mgcv::bam</code> with fREML: the
+same estimates as <code>gam</code> with REML (to 1e-7 on the test data)
+and about twenty times faster with this many variance components.</li>
+<li><strong>Reading it.</strong> Effects are per SD of each river’s own
+anomaly, so equal per SD is not equal per cfs; regime is bundled with
+temperature, size and fish community; and with few rivers per group a
+null result says little.</li>
+</ul>
+</div>
+</div>
+<div id="part-iii-among-species" class="section level1">
+<h1>Part III – among species</h1>
+<div id="ageyear" class="section level2">
+<h2>14. The common axis: age-year</h2>
+<p>The two species spawn six months apart, so a stage name cannot be
+matched across species. What can be matched is the <strong>calendar year
+the fry emerge</strong>, age-year 0 for both, and the years before and
+after it: <code>age-year = emergence_lag - lag</code> (section 2 lists
+both species). On that axis the same day of the same age-year is the
+same water falling on cohorts of the same age – at different life
+events, which is the point. Only age-years both species have are
+compared directly.</p>
+</div>
+<div id="species-river" class="section level2">
+<h2>15. River by river</h2>
+<p>At a river, both species are regressed on <strong>identical</strong>
+flow modes (02 uses the flow record only), so their mode coefficients,
+and β(t) built from them, are directly comparable. The two IPMs are
+fitted separately, so their posteriors are independent and the
+covariance of a difference is the sum of the two covariances. Reported
+per river and age-year: the shape correlation of the two curves; an
+approximate Wald test that they are the same (approximate because
+averaged coefficients are a mixture), Holm-adjusted over every river x
+age-year; and how many of the pair passed the gate – a difference
+between two arithmetic curves is arithmetic too.</p>
+</div>
+<div id="species-joint" class="section level2">
+<h2>16. Montana-wide: one model over both species</h2>
+<table>
+<caption>Joint models (R/09_species_comparison.R). All have a population
+intercept, population density dependence, and a random flow slope per
+population and term. Fitted with mgcv::bam (fREML).</caption>
+<colgroup>
+<col width="6%" />
+<col width="93%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">model</th>
+<th align="left">flow terms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">D0</td>
+<td align="left">joint modes x age-year: one response for both
+species</td>
+</tr>
+<tr class="even">
+<td align="left">D</td>
+<td align="left">as D0, plus a species-difference term for every
+age-year x mode both species have</td>
+</tr>
+<tr class="odd">
+<td align="left">E0</td>
+<td align="left">four seasons x age-year: one response for both
+species</td>
+</tr>
+<tr class="even">
+<td align="left">E</td>
+<td align="left">as E0, plus a species-difference term for every
+age-year x season</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>model</em>: the model’s
+letter, as used on the comparison page.   <em>flow terms</em>: what
+carries the flow effect.
+</div>
+<ul>
+<li><strong>Joint modes J1, J2, …</strong> are rebuilt from every
+distinct hydrograph either species is analysed on (up to 10 modes),
+because each species’ common modes come from its own rivers.</li>
+<li><strong>A population</strong> is a species at a river. A column for
+an age-year only one species has is zero for the other species’ rows, so
+that age-year is fitted for its species alone.</li>
+<li><strong>The difference</strong> is a fixed effect alongside
+population random slopes, so its interval includes how much populations
+vary within a species. Tested by a joint Wald test and by
+<strong>leave-one-population-out</strong> cross-validation, exactly as
+in section 13 and for the same reason.</li>
+<li><strong>What it is not.</strong> The two IPMs are not one model:
+recruits may be counted at different ages and seasons, and each species
+is against its own spawners only. Competition between them and whirling
+disease (which struck rainbow trout far harder in the 1990s) are outside
+the model. A species difference here is a difference in how each
+species’ recruitment co-varies with flow, not yet a mechanism.</li>
+</ul>
+</div>
+</div>
+<div id="reference" class="section level1">
+<h1>Reference</h1>
+<div id="choices" class="section level2">
+<h2>17. Every major computational choice, and why</h2>
+<table>
+<caption>Major computational choices, why they were made, and what the
+alternative would cost.</caption>
+<colgroup>
+<col width="15%" />
+<col width="13%" />
+<col width="40%" />
+<col width="31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">choice</th>
+<th align="left">setting</th>
+<th align="left">why</th>
+<th align="left">alternative, and its cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Response from the null IPM</td>
+<td align="left">–</td>
+<td align="left">the flow-informed IPM already contains the flow effect:
+circular</td>
+<td align="left">biased toward finding flow effects</td>
+</tr>
+<tr class="even">
+<td align="left">Every posterior draw carried</td>
+<td align="left">up to 20000 draws</td>
+<td align="left">the IPM’s uncertainty belongs in every interval</td>
+<td align="left">overconfident intervals</td>
+</tr>
+<tr class="odd">
+<td align="left">Draws thinned on a fixed grid</td>
+<td align="left">evenly spaced rows</td>
+<td align="left">reproducible, and survival draw i is the same sample as
+recruitment draw i</td>
+<td align="left">results drift between runs</td>
+</tr>
+<tr class="even">
+<td align="left">Every stage fitted</td>
+<td align="left">every lag in stage_lags</td>
+<td align="left">the IPM chose its lag on summer flow alone, often by a
+small margin</td>
+<td align="left">an untested assumption about timing</td>
+</tr>
+<tr class="odd">
+<td align="left">Calendar-year stages</td>
+<td align="left">1 Jan - 31 Dec</td>
+<td align="left">how managers read a hydrograph; the figures restore the
+life cycle</td>
+<td align="left">water year: incubation intact, harder to read</td>
+</tr>
+<tr class="even">
+<td align="left">Standardize: log, minus day mean, one SD</td>
+<td align="left">–</td>
+<td align="left">flow is multiplicative; remove the seasonal cycle; keep
+large anomalies large</td>
+<td align="left">per-day SD: a January wobble counts like a June
+flood</td>
+</tr>
+<tr class="odd">
+<td align="left">One basis per river, whole flow record</td>
+<td align="left">02</td>
+<td align="left">no fish data in the basis; one set of shapes for every
+stage</td>
+<td align="left">per-stage bases: FPC2 means three things</td>
+</tr>
+<tr class="even">
+<td align="left">Mode count: target, floor, cap</td>
+<td align="left">90%; 2 years’ worth; at most 20</td>
+<td align="left">keep what explains flow; drop what two odd years could
+make; stricter for short records</td>
+<td align="left">Kaiser rule (1 year): keeps noise; fixed %: ignores
+record length</td>
+</tr>
+<tr class="odd">
+<td align="left">Average over dredged subsets</td>
+<td align="left">delta AICc &lt;= 4; at most 5 modes</td>
+<td align="left">shrinks unsupported modes; carries model uncertainty
+into the interval</td>
+<td align="left">all-K model overfits; single best model ignores model
+uncertainty</td>
+</tr>
+<tr class="even">
+<td align="left">Full (zero-filled) average</td>
+<td align="left">–</td>
+<td align="left">a rarely chosen mode is not inflated; the curve is the
+weighted sum of model curves</td>
+<td align="left">conditional average inflates rarely chosen modes</td>
+</tr>
+<tr class="odd">
+<td align="left">Model set chosen once, on the posterior mean</td>
+<td align="left">–</td>
+<td align="left">a stable model set; per-draw selection would make the
+set random and cost 1000x</td>
+<td align="left">1000x run time, a random model set</td>
+</tr>
+<tr class="even">
+<td align="left">All draws in one matrix step</td>
+<td align="left">–</td>
+<td align="left">the design matrix is the same for every draw: exact and
+fast</td>
+<td align="left">refitting every draw: same answer, far slower</td>
+</tr>
+<tr class="odd">
+<td align="left">Blocked CV, averaging redone in every fold</td>
+<td align="left">blocks of 3 years</td>
+<td align="left">autocorrelation; choosing modes on all years would leak
+the test years</td>
+<td align="left">leave-one-out: optimistic</td>
+</tr>
+<tr class="even">
+<td align="left">Permutation by rotation and reversal</td>
+<td align="left">2n - 1 alignments</td>
+<td align="left">keeps each series’ autocorrelation; reversal halves the
+p floor</td>
+<td align="left">random shuffles break autocorrelation:
+anti-conservative</td>
+</tr>
+<tr class="odd">
+<td align="left">Permutation on the all-mode model</td>
+<td align="left">–</td>
+<td align="left">the same null hypothesis at a seventh of the run
+time</td>
+<td align="left">permuting the averaged procedure: more faithful, ~7x
+slower (an option)</td>
+</tr>
+<tr class="even">
+<td align="left">Holm across stages</td>
+<td align="left">–</td>
+<td align="left">several stages tried per river</td>
+<td align="left">inflated false positives</td>
+</tr>
+<tr class="odd">
+<td align="left">Penalized spline beside the modes</td>
+<td align="left">k = 20, REML</td>
+<td align="left">a different prior; agreement means the shape is in the
+data</td>
+<td align="left">–</td>
+</tr>
+<tr class="even">
+<td align="left">Common modes across rivers</td>
+<td align="left">90%, at most 10</td>
+<td align="left">coefficients comparable and poolable across rivers</td>
+<td align="left">rivers’ own modes cannot be pooled</td>
+</tr>
+<tr class="odd">
+<td align="left">Random slopes per river, REML</td>
+<td align="left">mgcv::gam</td>
+<td align="left">partial pooling: each river shrunk as far as it is
+uncertain</td>
+<td align="left">separate fits (noisy) or complete pooling (hides
+differences)</td>
+</tr>
+<tr class="even">
+<td align="left">IPM draws through the pooled models by linearity</td>
+<td align="left">–</td>
+<td align="left">exact given the variance components; one fit instead of
+a thousand</td>
+<td align="left">refitting per draw: slow</td>
+</tr>
+<tr class="odd">
+<td align="left">Same calendar block at every river in pooled CV</td>
+<td align="left">–</td>
+<td align="left">a shared wet or dry year cannot leak from training to
+test</td>
+<td align="left">river-specific folds leak shared years</td>
+</tr>
+<tr class="even">
+<td align="left">Group differences as fixed terms beside random
+slopes</td>
+<td align="left">–</td>
+<td align="left">the difference is judged against how much rivers vary
+within a group</td>
+<td align="left">separate fits per group give no test</td>
+</tr>
+<tr class="odd">
+<td align="left">Leave-one-river-out CV for group differences</td>
+<td align="left">–</td>
+<td align="left">with random slopes, year-block CV cannot see a group
+difference</td>
+<td align="left">year blocks: shared and group-specific models look
+identical</td>
+</tr>
+<tr class="even">
+<td align="left">bam (fREML) for 07b and 09</td>
+<td align="left">–</td>
+<td align="left">same estimates as gam, about twenty times faster
+here</td>
+<td align="left">gam: ~100 s per fit</td>
+</tr>
+<tr class="odd">
+<td align="left">Age-year axis for species</td>
+<td align="left">emergence_lag</td>
+<td align="left">the same water at the same age; stage names do not
+match across species</td>
+<td align="left">matching stage names: different kinds of year</td>
+</tr>
+<tr class="even">
+<td align="left">Interval width on recruitment</td>
+<td align="left">80% (CFG<span class="math inline">\(intervals);
+survival 95%              |the range the estimate most likely sits in;
+each end has a 10% chance of being wrong. Chosen for reading and
+decisions; the gate does not use it |95%: wider, and &#39;rules out&#39;
+a stricter (5%-level)
+statement                                                      |
+|Release windows: beta(t) summed, full covariance      |7/14/28 days; +1
+SD on every day (CFG\)</span>release)</td>
+<td align="left">the models are linear in the daily anomaly, so the sum
+is exact; one covariance gives every window its interval</td>
+<td align="left">adding daily intervals: overstates uncertainty; a new
+model per window: a test per question, and no shared curve</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>choice</em>: the decision.  
+<em>setting</em>: its value in config.R, where it has one.  
+<em>why</em>: the reason for it.   <em>alternative, and its cost</em>:
+what else could have been done, and why it was not.
+</div>
+</div>
+<div id="limits" class="section level2">
+<h2>18. What this does not establish</h2>
+<ul>
+<li><strong>The gate tests prediction, not causation.</strong> A
+validated curve predicts years the model has not seen; it does not
+identify the mechanism, or say whether the relation holds outside the
+observed flow range.</li>
+<li><strong>Life-history windows are provisional</strong> for both
+species until replaced with cited, river-specific dates.</li>
+<li><strong>Pooling assumes the common modes describe each river
+adequately.</strong> Where section 11 shows they do not, that river
+contributes to the Montana-wide curve through a poor description of its
+flow.</li>
+<li><strong>A few dozen years against 365 days.</strong> Seasonal
+statements are usually supportable; single days often are not.</li>
+<li><strong>Release windows are not release experiments.</strong> The
+7-, 14- and 28-day sums (section 10) translate the curves into “1 SD
+more for w days”; the record never held one window high on its own, so
+the dates are as sharp as the flow modes and the sizes assume a window
+acts alone.</li>
+</ul>
+</div>
+<div id="glossary" class="section level2">
+<h2>19. Glossary: every column header and abbreviation</h2>
+<table>
+<caption>Every column header and abbreviation used in the tables on this
+site.</caption>
+<colgroup>
+<col width="8%" />
+<col width="91%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">term</th>
+<th align="left">meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">site</td>
+<td align="left">the river reach; each reach is one population per
+species</td>
+</tr>
+<tr class="even">
+<td align="left">river</td>
+<td align="left">the river reach; each reach is one population per
+species</td>
+</tr>
+<tr class="odd">
+<td align="left">species</td>
+<td align="left">brown trout or rainbow trout; the two have separate
+IPMs and are analysed separately</td>
+</tr>
+<tr class="even">
+<td align="left">stage</td>
+<td align="left">the hydrograph year of a cohort’s life the curve is
+fitted to, named by the life stage the cohort is in during that calendar
+year (Methods 2)</td>
+</tr>
+<tr class="odd">
+<td align="left">lag</td>
+<td align="left">calendar years from that hydrograph to the year the
+recruits are counted (recruit year minus flow year)</td>
+</tr>
+<tr class="even">
+<td align="left">years before recruitment</td>
+<td align="left">the lag: calendar years from that hydrograph to the
+year the recruits are counted</td>
+</tr>
+<tr class="odd">
+<td align="left">age-year</td>
+<td align="left">calendar year relative to the year the fry emerge (0 =
+emergence year, -1 the year before, +1 the year after); lines the two
+species up (Methods 14)</td>
+</tr>
+<tr class="even">
+<td align="left">what flow could act on</td>
+<td align="left">the life events that fall in that calendar year for
+that species</td>
+</tr>
+<tr class="odd">
+<td align="left">ipm_selected</td>
+<td align="left">TRUE if this is the lag the IPM’s indicator-variable
+selection picked (on summer flow)</td>
+</tr>
+<tr class="even">
+<td align="left">n_years</td>
+<td align="left">recruit-years in the fit: years with fish data and a
+complete hydrograph for every stage</td>
+</tr>
+<tr class="odd">
+<td align="left">process</td>
+<td align="left">recruitment (log recruits per spawner) or adult
+survival</td>
+</tr>
+<tr class="even">
+<td align="left">form</td>
+<td align="left">the estimator: beta:fpc = weighted hydrograph built
+from the river’s flow modes (the main estimator); beta:penalized = a
+penalized spline in day of year (the check); seasonal = four seasonal
+means (the pre-registered anchor)</td>
+</tr>
+<tr class="odd">
+<td align="left">r2_insample</td>
+<td align="left">R-squared on the years the model was fitted to; always
+optimistic, and higher with more terms whether or not they mean
+anything</td>
+</tr>
+<tr class="even">
+<td align="left">r2_blocked</td>
+<td align="left">cross-validated R-squared: each block of consecutive
+years predicted by a model fitted without it (model averaging redone
+inside every fold). Negative = worse than predicting the average
+year</td>
+</tr>
+<tr class="odd">
+<td align="left">r2_blocked_stock</td>
+<td align="left">the same for spawner abundance alone, with no flow</td>
+</tr>
+<tr class="even">
+<td align="left">cv_gain</td>
+<td align="left">r2_blocked minus r2_blocked_stock: what flow adds to
+predicting unseen years beyond density dependence. Must be &gt; 0 to
+pass</td>
+</tr>
+<tr class="odd">
+<td align="left">p_value</td>
+<td align="left">share of wrong-year alignments of the same fish and
+flow series (every circular shift, forward and reversed) that fit at
+least as well in sample as the real one</td>
+</tr>
+<tr class="even">
+<td align="left">p_adj</td>
+<td align="left">p_value adjusted for trying several stages (Holm) or,
+for survival, several lags. Must be &lt;= 0.10 to pass</td>
+</tr>
+<tr class="odd">
+<td align="left">p_floor</td>
+<td align="left">the smallest p_adj this many years can produce; above
+0.10 the river cannot pass whatever its data say</td>
+</tr>
+<tr class="even">
+<td align="left">passes</td>
+<td align="left">TRUE = cv_gain &gt; 0 and p_adj &lt;= 0.10
+(validated)</td>
+</tr>
+<tr class="odd">
+<td align="left">verdict</td>
+<td align="left">validated = passes both tests; weak = predicts unseen
+years but not beyond chance alignments; too short = record too short for
+the permutation test; overfit = flow makes predictions of unseen years
+worse (Methods 10)</td>
+</tr>
+<tr class="even">
+<td align="left">cor_fpc_penalized</td>
+<td align="left">correlation over the 365 days between the flow-mode
+curve and the penalized-spline curve; near 1 = the two estimators put
+the effect in the same place</td>
+</tr>
+<tr class="odd">
+<td align="left">mode</td>
+<td align="left">a flow mode (functional principal component). FPC1,
+FPC2, … = this river’s own modes, numbered by the share of its flow
+variation they carry; M1, M2, … = one species’ common modes across its
+rivers (06); J1, J2, … = joint modes across both species’ rivers (09).
+FPC2 at one river is a different shape from FPC2 at another</td>
+</tr>
+<tr class="even">
+<td align="left">% of flow variation</td>
+<td align="left">share of the river’s year-to-year flow variation this
+mode carries, from the flow record alone</td>
+</tr>
+<tr class="odd">
+<td align="left">effect per SD</td>
+<td align="left">change in log(recruits/spawner) for a year 1 SD high on
+this mode’s score, averaged over models (Methods 5)</td>
+</tr>
+<tr class="even">
+<td align="left">importance w</td>
+<td align="left">summed weight of the averaged models that include this
+mode (0-1); near 1 = every plausible model uses it. Not a p-value: a
+mode can have w = 1 and a small effect</td>
+</tr>
+<tr class="odd">
+<td align="left">P(direction)</td>
+<td align="left">probability the effect has the sign shown (normal
+approximation to its total uncertainty); 0.5 = sign unknown, 0.95 =
+confident about the sign</td>
+</tr>
+<tr class="even">
+<td align="left">rank</td>
+<td align="left">position of the model by AICc (1 = best)</td>
+</tr>
+<tr class="odd">
+<td align="left">modes</td>
+<td align="left">the flow modes in that model; spawner abundance is in
+every model</td>
+</tr>
+<tr class="even">
+<td align="left">AICc</td>
+<td align="left">small-sample Akaike information criterion: fit
+penalized for the number of parameters; lower is better</td>
+</tr>
+<tr class="odd">
+<td align="left">delta</td>
+<td align="left">AICc minus the best model’s AICc; models with delta
+&lt;= 4 are averaged</td>
+</tr>
+<tr class="even">
+<td align="left">weight</td>
+<td align="left">Akaike weight among the averaged models (they sum to
+1): the relative support for each model</td>
+</tr>
+<tr class="odd">
+<td align="left">flow years</td>
+<td align="left">complete calendar years of daily flow (all 365
+days)</td>
+</tr>
+<tr class="even">
+<td align="left">modes kept</td>
+<td align="left">K, the number of flow modes retained for that river
+(Methods 4)</td>
+</tr>
+<tr class="odd">
+<td align="left">floor (%)</td>
+<td align="left">the minimum share of flow variation a mode must carry
+to be kept: 2 years’ worth, 100 x 2 / flow years</td>
+</tr>
+<tr class="even">
+<td align="left">% carried</td>
+<td align="left">share of the river’s flow variation the kept modes
+carry together</td>
+</tr>
+<tr class="odd">
+<td align="left">K at target</td>
+<td align="left">modes needed to reach 90% of flow variation</td>
+</tr>
+<tr class="even">
+<td align="left">K above floor</td>
+<td align="left">modes that individually clear the floor; K is the
+smaller of the two</td>
+</tr>
+<tr class="odd">
+<td align="left">captured_common</td>
+<td align="left">% of this river’s flow variation the common modes (M1,
+M2, …) carry</td>
+</tr>
+<tr class="even">
+<td align="left">captured_own</td>
+<td align="left">% carried by the river’s own modes (FPC1, FPC2, …), for
+comparison</td>
+</tr>
+<tr class="odd">
+<td align="left">K_own</td>
+<td align="left">number of the river’s own modes</td>
+</tr>
+<tr class="even">
+<td align="left">peak_to_base</td>
+<td align="left">highest / lowest day of the river’s typical
+(geometric-mean) hydrograph; low = flat, regulated flow</td>
+</tr>
+<tr class="odd">
+<td align="left">peak_doy</td>
+<td align="left">day of year of the typical hydrograph’s peak</td>
+</tr>
+<tr class="even">
+<td align="left">season</td>
+<td align="left">calendar quarter: winter Jan-Mar, runoff Apr-Jun,
+summer Jul-Sep, autumn Oct-Dec</td>
+</tr>
+<tr class="odd">
+<td align="left">window</td>
+<td align="left">a life-history window (spawning, incubation, …), on
+each species’ own dates in config.R – PLACEHOLDERS until cited</td>
+</tr>
+<tr class="even">
+<td align="left">effect</td>
+<td align="left">change in log(recruits/spawner) for a year whose mean
+flow anomaly over that season or window is 1 SD above normal</td>
+</tr>
+<tr class="odd">
+<td align="left">model</td>
+<td align="left">the fitted model the row comes from: A, A0, B, C =
+pooled within a species (07); R, R0, S, S0 = freestone vs tailwater
+(07b); D, D0, E, E0 = both species (09). Methods lists each</td>
+</tr>
+<tr class="even">
+<td align="left">R2 (within-population)</td>
+<td align="left">cross-validated R-squared of each river’s year-to-year
+variation (river means removed), with the same block of calendar years
+held out at every river at once</td>
+</tr>
+<tr class="odd">
+<td align="left">gain over site + stock</td>
+<td align="left">that R-squared minus the same for a model with no flow
+terms</td>
+</tr>
+<tr class="even">
+<td align="left">IPM lag</td>
+<td align="left">the flow lag the IPM’s indicator-variable selection
+picked, on summer flow</td>
+</tr>
+<tr class="odd">
+<td align="left">best stage (lag)</td>
+<td align="left">the lag whose daily-hydrograph curve has the largest CV
+gain</td>
+</tr>
+<tr class="even">
+<td align="left">its CV gain</td>
+<td align="left">that stage’s cv_gain</td>
+</tr>
+<tr class="odd">
+<td align="left">stages that pass</td>
+<td align="left">stages whose curve is validated at this river</td>
+</tr>
+<tr class="even">
+<td align="left">agree</td>
+<td align="left">TRUE if the IPM’s lag is the best stage</td>
+</tr>
+<tr class="odd">
+<td align="left">validate</td>
+<td align="left">rivers whose curve for that stage is validated, of
+those fitted</td>
+</tr>
+<tr class="even">
+<td align="left">median_cv_gain</td>
+<td align="left">median cv_gain over rivers</td>
+</tr>
+<tr class="odd">
+<td align="left">shape r</td>
+<td align="left">correlation over the 365 days between the two species’
+curves at this river and age-year</td>
+</tr>
+<tr class="even">
+<td align="left">Wald chi2</td>
+<td align="left">Wald statistic for ‘the two curves are the same’
+(approximate: model averaging makes coefficients a mixture)</td>
+</tr>
+<tr class="odd">
+<td align="left">df</td>
+<td align="left">degrees of freedom of the test: the number of
+difference terms tested</td>
+</tr>
+<tr class="even">
+<td align="left">p</td>
+<td align="left">p-value of the test</td>
+</tr>
+<tr class="odd">
+<td align="left">p (Holm)</td>
+<td align="left">p adjusted (Holm) over every river x age-year
+tested</td>
+</tr>
+<tr class="even">
+<td align="left">warrant</td>
+<td align="left">how many of the two curves being compared passed the
+gate; a difference between two arithmetic curves is arithmetic too</td>
+</tr>
+<tr class="odd">
+<td align="left">chi-squared</td>
+<td align="left">Wald statistic that every difference term in the model
+is zero; covariance includes IPM uncertainty</td>
+</tr>
+<tr class="even">
+<td align="left">held-out species</td>
+<td align="left">the species of the river held out</td>
+</tr>
+<tr class="odd">
+<td align="left">populations</td>
+<td align="left">rivers of that species held out in turn</td>
+</tr>
+<tr class="even">
+<td align="left">mean gain</td>
+<td align="left">mean over held-out rivers of the share of the river’s
+variation (after its own density dependence) explained by the flow
+response borrowed from all other rivers</td>
+</tr>
+<tr class="odd">
+<td align="left">median gain</td>
+<td align="left">median of the same</td>
+</tr>
+<tr class="even">
+<td align="left">rivers with gain &gt; 0</td>
+<td align="left">held-out rivers where the borrowed response beats no
+flow at all</td>
+</tr>
+<tr class="odd">
+<td align="left">AIC</td>
+<td align="left">Akaike information criterion of the model fitted to all
+rivers; comparable only among the models in the same table</td>
+</tr>
+<tr class="even">
+<td align="left">both</td>
+<td align="left">TRUE if both species are analysed at this river</td>
+</tr>
+<tr class="odd">
+<td align="left">pages</td>
+<td align="left">links to each species’ page for this river</td>
+</tr>
+<tr class="even">
+<td align="left">regime</td>
+<td align="left">tailwater (flow set by a dam upstream) or freestone
+(snowmelt-driven)</td>
+</tr>
+<tr class="odd">
+<td align="left">source</td>
+<td align="left">where the regime came from: REGIME_BY_SITE in
+config_local.R, or the river’s own flow record (peak:base ratio against
+the cut)</td>
+</tr>
+<tr class="even">
+<td align="left">peak:base</td>
+<td align="left">highest / lowest day of the river’s typical
+(geometric-mean) hydrograph; dams flatten the peak, so low =
+regulated</td>
+</tr>
+<tr class="odd">
+<td align="left">rivers</td>
+<td align="left">rivers in that group</td>
+</tr>
+<tr class="even">
+<td align="left">validated</td>
+<td align="left">rivers whose curve passed the gate</td>
+</tr>
+<tr class="odd">
+<td align="left">weak</td>
+<td align="left">rivers whose curve predicted unseen years, but not
+beyond chance alignments</td>
+</tr>
+<tr class="even">
+<td align="left">too short</td>
+<td align="left">rivers whose record is too short for the permutation
+test</td>
+</tr>
+<tr class="odd">
+<td align="left">overfit</td>
+<td align="left">rivers whose flow terms made predictions of unseen
+years worse</td>
+</tr>
+<tr class="even">
+<td align="left">median CV gain</td>
+<td align="left">median cv_gain over the rivers in the group</td>
+</tr>
+<tr class="odd">
+<td align="left">tailwater minus freestone</td>
+<td align="left">the regime difference: tailwater effect minus freestone
+effect, with its 80% interval</td>
+</tr>
+<tr class="even">
+<td align="left">freestone</td>
+<td align="left">effect in freestone rivers (80% interval)</td>
+</tr>
+<tr class="odd">
+<td align="left">tailwater</td>
+<td align="left">effect in tailwater rivers (80% interval)</td>
+</tr>
+<tr class="even">
+<td align="left">seasons</td>
+<td align="left">the same for the seasonal model</td>
+</tr>
+<tr class="odd">
+<td align="left">Item</td>
+<td align="left">what is described</td>
+</tr>
+<tr class="even">
+<td align="left">Value</td>
+<td align="left">its value here</td>
+</tr>
+<tr class="odd">
+<td align="left">Setting</td>
+<td align="left">the setting</td>
+</tr>
+<tr class="even">
+<td align="left">Step</td>
+<td align="left">the analysis step</td>
+</tr>
+<tr class="odd">
+<td align="left">Script</td>
+<td align="left">the script in R/ that does it</td>
+</tr>
+<tr class="even">
+<td align="left">figure</td>
+<td align="left">the figure’s name: the number of the script that makes
+it, then the figure</td>
+</tr>
+<tr class="odd">
+<td align="left">file</td>
+<td align="left">the image file found for this river, or MISSING if that
+script did not produce it here</td>
+</tr>
+<tr class="even">
+<td align="left">lo 80</td>
+<td align="left">lower end of the 80% interval; includes IPM
+(between-draw) and model (within-draw and between-model)
+uncertainty</td>
+</tr>
+<tr class="odd">
+<td align="left">hi 80</td>
+<td align="left">upper end of the 80% interval; includes IPM
+(between-draw) and model (within-draw and between-model)
+uncertainty</td>
+</tr>
+<tr class="even">
+<td align="left">change (80% range)</td>
+<td align="left">estimated change in recruits per spawner for a 1-SD
+wetter-than-normal season, and its 80% range (includes IPM
+uncertainty)</td>
+</tr>
+<tr class="odd">
+<td align="left">what the record says</td>
+<td align="left">where that range sits against +/-20%: ‘rules out a 20%
+change’ = the whole range is smaller than that; ‘20%+ change’ = the
+whole range is beyond it; ‘a change, size unclear’ = excludes no change
+but crosses the line; ‘can’t tell’ = includes no change and crosses the
+line</td>
+</tr>
+<tr class="even">
+<td align="left">detectable change (80% power)</td>
+<td align="left">the change this record would detect 80% of the time (a
+5% two-sided test of that one season); smaller = a more precise
+record</td>
+</tr>
+<tr class="odd">
+<td align="left">power for a 20% change</td>
+<td align="left">the chance this record would detect a change of exactly
+20% (fixed in advance, not the estimated change)</td>
+</tr>
+<tr class="even">
+<td align="left">cells</td>
+<td align="left">river x stage x season cells in each class</td>
+</tr>
+<tr class="odd">
+<td align="left">effect on log(R/S) (80% range)</td>
+<td align="left">the effect size: change in log(recruits/spawner) if
+every day of the window is +1 SD wetter than normal = the sum of beta(t)
+over the window, with its 80% range (includes IPM uncertainty)</td>
+</tr>
+<tr class="even">
+<td align="left">% change in R/S (80% range)</td>
+<td align="left">the same as a % change in recruits per spawner: 100 x
+(exp(effect) - 1), with its 80% range</td>
+</tr>
+<tr class="odd">
+<td align="left">days</td>
+<td align="left">window length: every day of this many days, centred on
+the date, is wetter</td>
+</tr>
+<tr class="even">
+<td align="left">date</td>
+<td align="left">best = the window where more water raises recruits per
+spawner most (or lowers them least); worst = where it lowers them most
+(or raises them least)</td>
+</tr>
+<tr class="odd">
+<td align="left">dates</td>
+<td align="left">first and last day of that window</td>
+</tr>
+<tr class="even">
+<td align="left">spline says</td>
+<td align="left">the same window summed from the penalized-spline curve
+(05), which is not built from the flow modes, as a % change. A different
+sign or size means the date depends on the modes, not the fish</td>
+</tr>
+<tr class="odd">
+<td align="left">acre-feet in +1 SD</td>
+<td align="left">water +1 SD adds over the window at this river’s
+typical flow (typical cfs x days x 1.9835 x the % that +1 SD is
+here)</td>
+</tr>
+<tr class="even">
+<td align="left">years that wet</td>
+<td align="left">% of the record’s years whose flow over that window
+averaged at least +1 SD above normal; below 10% the window is beyond the
+record and left out</td>
+</tr>
+<tr class="odd">
+<td align="left">modes see</td>
+<td align="left">% of the year-to-year variation in flow over that
+window that the flow modes reproduce; below 50%, beta(t) there is held
+near zero by the basis and the window is left out</td>
+</tr>
+</tbody>
+</table>
+<div
+style="font-size:85%;color:#555;margin:-.4em 0 1.4em 0;line-height:1.4;">
+<strong>What the columns mean.</strong> <em>term</em>: the header or
+abbreviation as it appears in a table.   <em>meaning</em>: what it
+means.
+</div>
+</div>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = false;
+    options.smoothScroll = false;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
